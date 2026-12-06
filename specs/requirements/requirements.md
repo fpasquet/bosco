@@ -1916,22 +1916,22 @@ Les tokens sont le contrat entre les maquettes et le code : ils se reprennent te
 |---|---|---|
 | `font-sans` | `"Instrument Sans", ui-sans-serif, system-ui, sans-serif` |  |
 | `font-display` | `"Instrument Sans", ui-sans-serif, system-ui, sans-serif` |  |
-| `font-mono` | `"JetBrains Mono", ui-monospace, monospace` | Surfaces : neutres légèrement teintés vers le vert d'eau de la marque |
+| `font-mono` | `"JetBrains Mono", ui-monospace, monospace` |  |
 | `color-canvas` | `#f3f6f5` |  |
 | `color-surface` | `#ffffff` |  |
 | `color-surface-alt` | `#ebf0ef` |  |
 | `color-line` | `#d9e1df` |  |
-| `color-line-strong` | `#7f8c88` | Texte |
+| `color-line-strong` | `#7f8c88` |  |
 | `color-ink` | `#142321` |  |
-| `color-muted` | `#52615d` | Navigation principale : barre latérale claire |
+| `color-muted` | `#52615d` |  |
 | `color-nav` | `#ffffff` |  |
 | `color-nav-ink` | `#142321` |  |
 | `color-nav-muted` | `#52615d` |  |
-| `color-nav-active` | `#dfeeeb` | Marque : vert d'eau réservé aux actions et à la sélection |
+| `color-nav-active` | `#dfeeeb` |  |
 | `color-primary` | `#0d6e66` |  |
 | `color-primary-hover` | `#0a5751` |  |
 | `color-primary-soft` | `#dfeeeb` |  |
-| `color-on-primary` | `#ffffff` | États : T'attend = warning, En cours = info, À relire = primary, Inactive = muted, Terminée = success, En échec = danger |
+| `color-on-primary` | `#ffffff` |  |
 | `color-success` | `#1f7a45` |  |
 | `color-success-soft` | `#e2f2e8` |  |
 | `color-warning` | `#8a5300` |  |
@@ -1940,11 +1940,11 @@ Les tokens sont le contrat entre les maquettes et le code : ils se reprennent te
 | `color-danger-soft` | `#fce8e6` |  |
 | `color-on-danger` | `#ffffff` |  |
 | `color-info` | `#1d5ba3` |  |
-| `color-info-soft` | `#e4effb` | Séries des graphiques (Usage) : dans cet ordre, validées pour les daltonismes ; légende et vue en tableau obligatoires, jamais pour un texte |
+| `color-info-soft` | `#e4effb` |  |
 | `color-series-1` | `#2a78d6` |  |
 | `color-series-2` | `#eb6834` |  |
 | `color-series-3` | `#1baf7a` |  |
-| `color-series-4` | `#eda100` | Formes, densité, relief |
+| `color-series-4` | `#eda100` |  |
 | `radius-control` | `0.375rem` |  |
 | `radius-card` | `0.625rem` |  |
 | `spacing-control` | `2.25rem` |  |
