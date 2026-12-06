@@ -1,4 +1,4 @@
-import { CircleCheckIcon, CircleIcon, ListChecksIcon, ListTodoIcon, LoaderCircleIcon } from 'lucide-react';
+import { ListChecksIcon, ListTodoIcon } from 'lucide-react';
 import {
   Trace,
   TraceCollapsible,
@@ -9,24 +9,12 @@ import {
   TraceTitle,
 } from '@/shared/ui/trace';
 import type { Todo } from '../../lib/conversation';
+import { TodoLine } from './todo-line';
 
 export interface PlanQueueProps {
   /** La session tourne : la tâche en cours tourne aussi */
   live: boolean;
   todos: Todo[];
-}
-
-function TodoLine({ live, todo }: { live: boolean; todo: Todo }) {
-  const running = live && todo.status === 'in_progress';
-  return (
-    <TraceLine status={running ? 'running' : undefined}>
-      <TraceIcon>
-        {running && <LoaderCircleIcon className="animate-spin motion-reduce:animate-none" />}
-        {!running && (todo.status === 'completed' ? <CircleCheckIcon /> : <CircleIcon />)}
-      </TraceIcon>
-      <TraceTitle className={todo.status === 'in_progress' ? 'text-ink' : undefined}>{todo.content}</TraceTitle>
-    </TraceLine>
-  );
 }
 
 /** Queue : le plan de l'agent, ce qui reste à faire (ouvert) puis ce qui est fait (replié). */

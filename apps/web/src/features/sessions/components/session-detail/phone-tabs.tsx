@@ -1,3 +1,4 @@
+import type { SessionDto } from '@bosco/domain';
 import { cn } from '@/lib/cn';
 
 /**
@@ -17,6 +18,27 @@ export function phoneTabsOf(several: boolean, sandboxed = false): PhoneTab[] {
 export function openTab(phone: boolean, chosen: PhoneTab, tabs: readonly PhoneTab[]): null | PhoneTab {
   if (!phone) return null;
   return tabs.includes(chosen) ? chosen : 'feed';
+}
+
+/**
+ * Volets du détail d'une session : ses onglets sur le téléphone, celui qui est ouvert, et les cartes affichées une fois
+ * la session et ses sources lues. Sur le poste, sans onglets, toutes les cartes de la session le sont.
+ */
+export function detailPanels(session: SessionDto | undefined, ready: boolean, phone: boolean, chosen: PhoneTab) {
+  // Une session à plusieurs projets a la carte « Projets », « Branches » en bac à sable
+  const several = Boolean(session && session.addedProjects.length > 0);
+  const sandboxed = Boolean(session?.pilot?.sandbox);
+  // Sur le téléphone, des onglets remplacent la colonne de droite ; « Projets » porte la carte et la reprise
+  const tabs = phoneTabsOf(several, sandboxed);
+  const shown = openTab(phone, chosen, tabs);
+  return {
+    several,
+    sandboxed,
+    tabs,
+    shown,
+    projectsShown: ready && several && (!shown || shown === 'projects'),
+    sandboxShown: ready && sandboxed && (!shown || shown === 'sandbox'),
+  };
 }
 
 /** Attributs du volet d'un onglet, sur le téléphone seulement. */

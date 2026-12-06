@@ -14,6 +14,9 @@ import { sourcesQuery } from '../../api/sources';
 import { useCopy } from '../../hooks/use-copy';
 import { useLiveEvents } from '../../hooks/use-live-events';
 import { usePermissionAnswers } from '../../hooks/use-permission-answers';
+import { usePilotActions } from '../../hooks/use-pilot-actions';
+import { useProjectsActions } from '../../hooks/use-projects-actions';
+import { useSandboxActions } from '../../hooks/use-sandbox-actions';
 import { useOffline } from '../../lib/connection';
 import { missingLiveTracking, profileOf, resumeCommand } from '../../lib/detail';
 import { profileMark, waitingSessions } from '../../lib/overview';
@@ -24,19 +27,19 @@ import { AllowDialog } from '../waiting';
 import { LiveTrackingOffer } from './live-tracking-offer';
 import { PendingMessage } from './pending-message';
 import { PermissionCard } from './permission-card';
-import { openTab, type PhoneTab, PhoneTabs, phoneTabsOf, tabPanel } from './phone-tabs';
+import { detailPanels, type PhoneTab, PhoneTabs, tabPanel } from './phone-tabs';
 import { PilotPanel } from './pilot-panel';
+import { ProjectsCard } from './projects-card';
 import { QuestionCard } from './question-card';
 import { ResumeCard } from './resume-card';
+import { SandboxCard } from './sandbox-card';
 import { SessionHeader } from './session-header';
-import { SessionProjects } from './session-projects';
-import { SessionSandbox } from './session-sandbox';
 import { SessionSide } from './session-side';
 
-/** Ce que l'agent a dit juste avant de demander l'autorisation. */
 /** Relecture du fil d'une session qui tourne : seules les lignes ajoutées au transcript sont lues. */
 const CONVERSATION_REFRESH_MS = 5000;
 
+/** Ce que l'agent a dit juste avant de demander l'autorisation. */
 function agentSays(journal: JournalEntryDto[], session: SessionDto): null | string {
   const since = session.waiting?.since;
   if (!since) return null;
@@ -65,7 +68,12 @@ export function SessionDetailScreen({ id }: { id: string }) {
     ...sessionConversationQuery(id),
     refetchInterval: running ? CONVERSATION_REFRESH_MS : false,
   });
-  const sandboxed = Boolean(data?.session.pilot?.sandbox);
+  const { several, sandboxed, tabs, shown, projectsShown, sandboxShown } = detailPanels(
+    data?.session,
+    Boolean(sources),
+    phone,
+    tab,
+  );
   const { data: refusals } = useQuery({
     ...sandboxRefusalsQuery(id),
     enabled: sandboxed,
@@ -78,6 +86,10 @@ export function SessionDetailScreen({ id }: { id: string }) {
       if (waitingSessions(sessions ?? []).some((session) => session.id !== answered.id)) router.push('/');
     },
   });
+  const pilot = usePilotActions(data?.session.id ?? id);
+  // Les cartes du bac à sable et des projets ne se lisent que quand elles sont affichées
+  const sandboxActions = useSandboxActions(data?.session, sandboxShown);
+  const projectsActions = useProjectsActions(data?.session, projectsShown);
   if (isError) {
     return (
       <div className="flex flex-col items-start gap-3 p-4 md:px-8 md:pt-6">
@@ -93,22 +105,26 @@ export function SessionDetailScreen({ id }: { id: string }) {
   // Effacée par Claude Code, la session ne se reprend plus ; en bac à sable, elle ne se reprend que dans Bosco
   const erased = !conversationPending && conversation === null;
   const resume = session.pilot?.sandbox || erased ? null : resumeCommand(session, sources.sources, sources.home);
-  // Une session à plusieurs projets a la carte « Projets », « Branches » en bac à sable
-  const several = session.addedProjects.length > 0;
   const untracked = missingLiveTracking(session, sources.sources);
-  // Sur le téléphone, des onglets remplacent la colonne de droite ; « Projets » porte la carte et la reprise
-  const tabs = phoneTabsOf(several, sandboxed);
-  const shown = openTab(phone, tab, tabs);
   const panel = (name: PhoneTab) => tabPanel(shown, name);
   const sandboxCard = session.pilot?.sandbox && (
-    <SessionSandbox
-      sessionId={session.id}
+    <SandboxCard
       sandbox={session.pilot.sandbox}
-      running={session.pilot.running}
-      several={several}
+      usage={sandboxActions.usage}
+      busy={sandboxActions.busy}
+      // Une session à plusieurs projets récupère ses branches dans la carte « Branches »
+      onRetrieve={several ? undefined : sandboxActions.retrieve}
+      onStop={sandboxActions.stop}
+      onRemove={sandboxActions.remove}
     />
   );
-  const projects = several ? <SessionProjects session={session} busy={Boolean(session.pilot?.running)} /> : undefined;
+  const projects = several ? (
+    <ProjectsCard
+      projects={projectsActions.projects}
+      busy={projectsActions.busy}
+      onRetrieve={projectsActions.retrieve}
+    />
+  ) : undefined;
   return (
     <div className="flex min-h-full flex-col gap-4 p-4 md:h-full md:px-8 md:pt-6">
       <ConnectionStatus />
@@ -172,7 +188,17 @@ export function SessionDetailScreen({ id }: { id: string }) {
                 )}
               </>
             }
-            footer={<PilotPanel key={session.id} session={session} erased={erased} />}
+            footer={
+              <PilotPanel
+                key={session.id}
+                session={session}
+                erased={erased}
+                onSend={pilot.send}
+                onSettingsSave={pilot.saveSettings}
+                onStop={pilot.stop}
+                suggest={pilot.suggest}
+              />
+            }
           />
         </div>
         {shown === 'projects' && (

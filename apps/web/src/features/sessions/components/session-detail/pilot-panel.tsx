@@ -1,11 +1,8 @@
 'use client';
-import { useQueryClient } from '@tanstack/react-query';
 import { Archive, Info, SquareTerminal } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import type { PilotSettingsDto, SessionDto } from '@bosco/domain';
-import { useNotices } from '@/shared/hooks/use-notices';
-import { interruptTurn, changeSettings as saveSettings, sendMessage, suggestions } from '../../api/pilot';
+import type { PilotMessageDto, PilotSettingsDto, SessionDto, SuggestionDto } from '@bosco/domain';
 import { useFullAccess } from '../../hooks/use-full-access';
 import { Composer, type ComposerValue, type ToolbarSettings } from '../composer';
 import { FullAccessDialog } from '../composer';
@@ -19,13 +16,25 @@ export function writable(session: SessionDto): boolean {
   return session.pilot !== null || session.state === 'ended' || session.state === 'inactive';
 }
 
+export interface PilotPanelProps {
+  /** Transcript effacé par Claude Code : la session se lit encore, mais ne se reprend plus */
+  erased?: boolean;
+  /** Envoie un message ; la promesse échoue s'il n'est pas parti, et il reste dans la zone de saisie */
+  onSend: (message: PilotMessageDto) => Promise<void>;
+  /** Garde les réglages d'une session pilotée ; la promesse échoue s'ils n'ont pas changé */
+  onSettingsSave: (settings: PilotSettingsDto) => Promise<void>;
+  /** Arrête le tour en cours */
+  onStop: () => void;
+  session: SessionDto;
+  /** Suggestions de « @ » et « / » pour cette session */
+  suggest: (kind: 'command' | 'file', query: string) => Promise<SuggestionDto[]>;
+}
+
 /**
  * Sous le fil d'une session : la zone de message d'une session pilotée ou close ; la bande
  * « Ouverte dans un terminal » sinon. Une session du worker se relit dans sa tâche : rien ici.
  */
-export function PilotPanel({ erased = false, session }: { erased?: boolean; session: SessionDto }) {
-  const client = useQueryClient();
-  const push = useNotices((state) => state.push);
+export function PilotPanel({ erased = false, onSend, onSettingsSave, onStop, session, suggest }: PilotPanelProps) {
   const [settings, setSettings] = useState<PilotSettingsDto>(session.pilot?.settings ?? DEFAULT_SETTINGS);
   const fullAccess = useFullAccess();
   const inTerminal = !writable(session);
@@ -54,29 +63,14 @@ export function PilotPanel({ erased = false, session }: { erased?: boolean; sess
   const place = session.project
     ? [session.project.name, session.project.folder].filter(Boolean).join('/')
     : session.projectPath;
-  const submit = async (value: ComposerValue) => {
-    try {
-      const status = await sendMessage(session.id, { ...value, settings });
-      await client.invalidateQueries({ queryKey: ['session', session.id] });
-      if (status === 'queued') push('Message en attente : il partira à la fin du tour.', 'info');
-      if (status === 'channel') push('Message envoyé dans le terminal par le canal de Bosco.', 'success');
-    } catch (error) {
-      push(error instanceof Error ? error.message : 'Le message n’est pas parti.', 'warning');
-      throw error;
-    }
-  };
+  const submit = (value: ComposerValue) => onSend({ ...value, settings });
   // Une session pilotée garde ses réglages tout de suite : le mode d'autorisations vaut aussi pour le tour en cours, et la
   // demande qui attend passe si le nouveau mode la couvre. Une session close les reçoit avec son prochain message
   const apply = (next: PilotSettingsDto) => {
     const previous = settings;
     setSettings(next);
     if (!session.pilot) return;
-    saveSettings(session.id, next)
-      .then(() => client.invalidateQueries({ queryKey: ['session', session.id] }))
-      .catch((error: unknown) => {
-        setSettings(previous);
-        push(error instanceof Error ? error.message : 'Le réglage n’a pas changé.', 'warning');
-      });
+    onSettingsSave(next).catch(() => setSettings(previous));
   };
   // Sur le poste, passer à l'accès complet ouvre la confirmation. Une session lancée n'a pas de « Défaut » à cocher pour
   // ses autorisations : son mode reste celui qu'elle a
@@ -85,11 +79,6 @@ export function PilotPanel({ erased = false, session }: { erased?: boolean; sess
     const toFullAccess = next.permissionMode === 'bypassPermissions' && settings.permissionMode !== next.permissionMode;
     if (toFullAccess && !session.pilot?.sandbox) fullAccess.ask(() => apply(next));
     else apply(next);
-  };
-  const stop = () => {
-    interruptTurn(session.id).catch((error: unknown) =>
-      push(error instanceof Error ? error.message : 'Le tour ne s’est pas arrêté.', 'warning'),
-    );
   };
   return (
     // Sur le téléphone, la page défile : la zone de message reste en bas de l’écran
@@ -114,9 +103,9 @@ export function PilotPanel({ erased = false, session }: { erased?: boolean; sess
           settings={settings}
           onSettingsChange={changeSettings}
           onSubmit={submit}
-          suggest={(kind, query) => suggestions({ sessionId: session.id }, kind, query)}
+          suggest={suggest}
           running={session.pilot?.running ?? false}
-          onStop={stop}
+          onStop={onStop}
           disabled={asking}
           textOnly={inTerminal ? 'Ouverte dans un terminal · ton message y arrive par le canal de Bosco' : undefined}
         />
