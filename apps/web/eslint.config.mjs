@@ -1,9 +1,8 @@
 import { next } from '@bosco/configs/eslint/next';
 import { designSystem } from './eslint.design-system.mjs';
 
-// Organisation (un composant par fichier, frontières, mises en page sans état) en avertissement le temps de la refonte
-// des fonctionnalités ; react/no-multi-comp vient de next(), d'où oneComponentPerFile: false ici
+// react/no-multi-comp vient de next(), avec les frontières et les mises en page sans état : d'où oneComponentPerFile: false
 export default [
-  ...next({ tsconfigRootDir: import.meta.dirname, ignores: ['storybook-static/**'], architecture: 'warn' }),
+  ...next({ tsconfigRootDir: import.meta.dirname, ignores: ['storybook-static/**'] }),
   ...designSystem({ entryPoint: 'src/app/globals.css', oneComponentPerFile: false }),
 ];
