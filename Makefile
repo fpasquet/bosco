@@ -147,6 +147,7 @@ specs-site: ## Assemble the static specs site in .specs-site, as the Specs workf
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
 	rm -rf .specs-site
 	node $(SKILLS)/specs-ui/scripts/stage.mjs $(SPECS) .specs-site --url https://specs.bosco.suitebase.dev
+	printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > .specs-site/_headers
 
 specs-deploy: specs-site ## Deploy the specs site to Cloudflare Pages (wrangler login, or CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)
 	pnpm --filter @bosco/docs exec wrangler pages deploy $(CURDIR)/.specs-site --project-name=$(SPECS_PROJECT) --branch=main

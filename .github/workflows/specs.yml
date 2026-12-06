@@ -46,6 +46,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
+          # Le job n'installe pas pnpm : sans cette option, setup-node active le cache de packageManager (package.json)
+          package-manager-cache: false
       # Skills de la chaîne aux versions de skills-lock.json
       - run: node scripts/install-skills.mjs
       # Une PR mélangée échoue ici ; seule une PR de specs a une preview. skills-lock.json ne compte ni pour les specs ni
@@ -117,6 +119,8 @@ jobs:
           node "$SKILLS/specs-ui/scripts/build.mjs" specs/ui "${changes[@]}" --status
           node "$SKILLS/requirements-doc/scripts/build.mjs" specs/requirements "${changes[@]}"
           node "$SKILLS/specs-ui/scripts/stage.mjs" specs "$RUNNER_TEMP/site" ${URL:+--url "$URL"} "${changes[@]}"
+          # Les specs ne servent qu'aux contributeurs : aucune page ne doit être indexée par les moteurs de recherche
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > "$RUNNER_TEMP/site/_headers"
       - name: Deploy to Cloudflare Pages
         if: steps.dest.outcome == 'success' && steps.secrets.outputs.ready == 'true'
         env:
