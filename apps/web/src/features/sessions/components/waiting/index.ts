@@ -1,3 +1,4 @@
 export { AllowDialog } from './allow-dialog';
-export { placeOf, WaitingActions, WaitingBanner } from './waiting-banner';
+export { WaitingActions } from './waiting-actions';
+export { placeOf, WaitingBanner } from './waiting-banner';
 export { WaitingSummary } from './waiting-summary';
