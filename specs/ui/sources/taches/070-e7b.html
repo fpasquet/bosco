@@ -1,0 +1,52 @@
+<section id="e7b" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E7b</span>Revue d'une tâche : rejet avec motif<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Rejeter abandonne la tâche : une fenêtre au-dessus de la revue demande pourquoi, et dit ce que cela provoque sur les suivantes. Pour faire reprendre le travail, on écrit plutôt à l'agent depuis la revue (<a href="#e7a" class="text-doc-accent hover:underline">E7a</a>) : la fenêtre le rappelle.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e7a" class="font-semibold text-doc-accent hover:underline">E7a</a> avec « Rejeter »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e5b" class="font-semibold text-doc-accent hover:underline">E5b</a> avec « Rejeter » · <a href="#e7a" class="font-semibold text-doc-accent hover:underline">E7a</a> avec « Écrire à l'agent » · <a href="#e7a" class="font-semibold text-doc-accent hover:underline">E7a</a> avec « Annuler »</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e7b-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink">
+      <div data-use="backdrop-e7a" data-backdrop></div>
+<div class="modal modal-open absolute overflow-visible"><div class="modal-box max-w-none overflow-visible w-[560px] p-6">
+        <div class="flex items-center"><h2 class="font-display text-lg font-semibold">Rejeter T-12 ?</h2><span class="ml-auto grid size-8 place-items-center rounded-control text-muted"><i data-lucide="x" class="size-4"></i></span></div>
+        <div class="relative mt-4"><p class="mb-1 text-xs font-medium text-muted">Motif <span class="font-normal">(obligatoire)</span></p>
+          <div class="flex h-24 items-start rounded-control border border-line-strong bg-surface px-3 py-2.5">Le passage de minuit (23:30 → 00:30) n'est pas géré : ajoute-le, avec un test.</div><span class="anno -top-3 -right-3">1</span></div>
+        <div class="relative mt-4 flex items-start gap-2.5 rounded-control border border-line px-3 py-2.5"><i data-lucide="message-square" class="mt-0.5 size-4 shrink-0 text-muted"></i><div><p class="font-medium">Tu veux qu'elle reprenne plutôt ?</p><p class="mt-0.5 text-xs text-muted">Écris à l'agent depuis la revue : il reprend sur la même branche, dans la même conversation. <a class="font-medium text-primary underline underline-offset-2">Écrire à l'agent</a></p></div><span class="anno top-0 -right-3">2</span></div>
+        <div class="relative mt-4 flex items-start gap-2 rounded-control border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><i data-lucide="triangle-alert" class="mt-0.5 size-4 shrink-0 text-warning"></i><p>T-12 passe « Rejetée » ; T-13 et T-15, qui l'attendent, échouent en cascade.</p><span class="anno -top-3 -right-3">3</span></div>
+        <div class="mt-6 flex items-center justify-end gap-2"><button type="button" class="btn btn-ghost text-muted">Annuler</button><div class="relative"><button type="button" class="btn btn-error next-step whitespace-nowrap"><i data-lucide="x" class="size-4"></i>Rejeter T-12</button><span class="anno -top-3 -right-3">4</span></div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e7b-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900">
+          <div class="absolute inset-0" data-use="mobile-pushed" data-slot-back="Tâches" data-slot-title="T-12" data-backdrop>
+            <div class="border-b border-line bg-surface px-4 py-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-soft badge-primary gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span><span class="font-mono text-[11px] whitespace-nowrap text-muted">api-tarifs · Worker · 14:56</span></div><p class="mt-2 font-medium">Ajouter les créneaux de nuit à la grille de tarifs</p></div>
+            <div class="mx-3 mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="text-xs font-semibold text-muted">Compte rendu de l'agent</p><p class="mt-1 text-[13px]">Créneau de nuit ajouté à la grille et test de tarif écrit. <b class="font-semibold">À vérifier</b> : le passage de minuit (23:30 → 00:30).</p></div>
+          </div>
+<div class="modal modal-open absolute modal-bottom overflow-visible"><div class="modal-box max-w-none overflow-visible p-4">
+            <span class="mx-auto block h-1 w-10 rounded-full bg-line-strong"></span>
+            <h2 class="mt-3 font-display text-lg font-semibold">Rejeter T-12 ?</h2>
+            <div class="relative mt-3"><p class="mb-1 text-xs font-medium text-muted">Motif <span class="font-normal">(obligatoire)</span></p>
+              <div class="flex h-24 items-start rounded-control border border-line-strong bg-surface px-3 py-2.5">Le passage de minuit (23:30 → 00:30) n'est pas géré : ajoute-le, avec un test.</div><span class="anno -top-3 -right-1">1</span></div>
+            <div class="relative mt-3 flex items-start gap-2.5 rounded-control border border-line px-3 py-2"><i data-lucide="message-square" class="mt-0.5 size-4 shrink-0 text-muted"></i><p class="pr-5 text-xs text-muted">Pour qu'elle reprenne, écris plutôt à l'agent. <a class="font-medium text-primary underline underline-offset-2">Écrire à l'agent</a></p><span class="anno top-0 -right-1">2</span></div>
+            <div class="relative mt-3 flex items-start gap-2 rounded-control border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><i data-lucide="triangle-alert" class="mt-0.5 size-4 shrink-0 text-warning"></i><p>T-12 passe « Rejetée » ; T-13 et T-15, qui l'attendent, échouent en cascade.</p><span class="anno -top-3 -right-1">3</span></div>
+            <div class="mt-4 flex flex-col gap-2"><div class="relative"><button type="button" class="btn btn-error btn-block next-step h-11"><i data-lucide="x" class="size-4"></i>Rejeter T-12</button><span class="anno -top-3 -right-1">4</span></div><button type="button" class="btn btn-ghost btn-block h-11 text-muted">Annuler</button></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Le motif est obligatoire : sans lui, le bouton reste inactif. Il est gardé dans le journal de la tâche et à la fin de son fil.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Rejeter n'est plus le moyen de faire reprendre une tâche : on écrit à l'agent depuis la revue (<a href="#e7a" class="text-doc-accent hover:underline">E7a</a>, règle 10), et il reprend sur la même branche, dans la même conversation. « Écrire à l'agent » ferme la fenêtre et place le curseur dans la zone de message.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>La tâche passe « Rejetée » et celles qui l'attendent échouent en cascade (règle 3) : l'encadré les nomme avant le clic.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>« Rejeter T-12 » est une action destructrice, en rouge. La tâche sort de la liste des tâches actives et rejoint l'onglet Terminées ; sa branche reste dans le dépôt, à supprimer soi-même.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : la fenêtre devient une feuille qui monte du bas, au-dessus de la revue ; les boutons font 44 px de haut et sont empilés, « Rejeter T-12 » en premier.</p>
+    </div>
+  </div>
+</section>

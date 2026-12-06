@@ -24,9 +24,10 @@
   - [2.2 Rôles et permissions](#22-roles-et-permissions)
 - [3. Spécifications fonctionnelles et UI](#3-specifications-fonctionnelles-et-ui)
   - [3.1 Sessions](#31-sessions)
-  - [3.2 Projets, groupes et contexte](#32-projets-groupes-et-contexte)
-  - [3.3 Applications](#33-applications)
-  - [3.4 Réglages](#34-reglages)
+  - [3.2 Tâches](#32-taches)
+  - [3.3 Projets, groupes et contexte](#33-projets-groupes-et-contexte)
+  - [3.4 Applications](#34-applications)
+  - [3.5 Réglages](#35-reglages)
 - [4. Interface et identité visuelle](#4-interface-et-identite-visuelle)
   - [4.1 Principes](#41-principes)
   - [4.2 Logo](#42-logo)
@@ -61,13 +62,14 @@
   - [8.8 Sauvegardes et reprise](#88-sauvegardes-et-reprise)
   - [8.9 Sécurité de l'infrastructure](#89-securite-de-linfrastructure)
   - [8.10 Coûts estimés](#810-couts-estimes)
+- [9. Évolutions](#9-evolutions)
+  - [9.1 Retour des tâches et du worker](#91-retour-des-taches-et-du-worker)
 - [10. Risques et points ouverts](#10-risques-et-points-ouverts)
   - [10.1 Risques](#101-risques)
   - [10.2 Points ouverts des specs](#102-points-ouverts-des-specs)
 - [11. Annexes](#11-annexes)
   - [11.1 Inventaire des écrans](#111-inventaire-des-ecrans)
   - [11.2 Décisions produit](#112-decisions-produit)
-  - [11.3 Identifiants mis de côté avec les tâches](#113-identifiants-mis-de-cote-avec-les-taches)
 
 ## <a id="1-presentation-du-projet"></a>1. Présentation du projet
 
@@ -276,6 +278,40 @@ Règles de l'écran :
 #### <a id="e2"></a>E2 · Détail d'une session
 
 [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
+
+##### <a id="e2c"></a>E2c · Détail d'une session : à relire, usage et diff
+
+Une session sans terminal vient de se terminer : l'écran sert à relire son travail. Le compte rendu de l'agent dit ce qui reste à vérifier, les onglets donnent les fichiers modifiés et un diff lisible, avec le résultat des tests tel que l'agent le déclare. Pour une session liée à une tâche, la relecture se fait dans la revue de la tâche.
+
+- **Depuis** [E1B](#e1b) au clic sur une session « À relire » · [E3A](#e3a)
+- **Ensuite** [E7A](#e7a) après « Ouvrir la revue »
+
+Règles de l'écran :
+
+1. « À relire » est posé automatiquement quand une session sans terminal se termine, ou à la main sur n'importe quelle session (règle 2).
+2. Le diff est calculé depuis le point de départ de la branche : lignes ajoutées en vert, retirées en rouge, avec le numéro de ligne. Les blocs suivants se lisent en défilant.
+3. « Ouvrir la revue » mène à la revue de la tâche T-12 ([E7a](#e7a)) : pour une session liée à une tâche, la relecture se fait dans la revue. « Marquer comme relue » n'existe que pour une session sans tâche : elle passe alors en Terminée, quitte la vue d'ensemble et reste consultable dans l'historique ([E3A](#e3a)).
+4. Usage détaillé : tokens par type (entrée, sortie, cache lu, cache écrit), coût estimé au tarif public (règle 5) et durée. Une seule ligne de modèle ici, plusieurs s'il y en avait.
+5. « Copier la reprise » copie la commande de reprise, par exemple pour traiter le point « À vérifier » : une session du worker doit être réinstallée dans le profil, d'où bosco resume. Pour une session interactive close, la commande affichée est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso. Sur téléphone, pas de copie : on ne colle rien dans un terminal depuis le téléphone.
+
+**Mobile** : écran poussé ; les onglets (Modifications, Fil, Usage) passent en haut. La liste des fichiers précède le diff, en pleine largeur, dont le code défile horizontalement. « Ouvrir la revue » reste dans la barre du bas.
+
+##### <a id="e2d"></a>E2d · Détail d'une session : en échec
+
+Une session du worker s'est arrêtée avant la fin. L'écran dit pourquoi en tête, garde le fil entier pour comprendre où elle en était, et propose soit de reprendre la session dans un terminal, soit d'ouvrir la tâche pour la relancer.
+
+- **Depuis** [E3a](#e3a) au clic sur une session « En échec » · [E5b](#e5b)
+- **Ensuite** [E13b](#e13b) au clic sur « Voir la tâche » · [E11b](#e11b) depuis le refus réseau
+
+Règles de l'écran :
+
+1. Le bandeau donne la raison de l'arrêt. Les raisons possibles : quota de l'abonnement atteint (seuil d'arrêt dépassé), plafond de tours atteint, limite de l'abonnement Claude atteinte, erreur de l'agent, interruption par toi, session coupée (poste éteint ou Docker arrêté). Le même motif apparaît sous le titre dans l'historique ([E3a](#e3a)).
+2. Le fil reste entier, jusqu'à la ligne d'arrêt : on voit où la session en était. Les onglets « Modifications » et « Usage » fonctionnent comme dans [E2c](#e2c).
+3. Un refus de sortie réseau est signalé dans le fil, à l'heure où il s'est produit, avec un lien vers la liste des domaines autorisés ([E11b](#e11b)), où on peut l'ajouter si c'était voulu.
+4. « Voir la tâche » ouvre la tâche T-9 ([E13b](#e13b)), où on la relance, de la branche ou de zéro, une fois le quota repassé sous le seuil d'attente. Ce bouton n'existe que pour une session du worker : une session interactive en échec n'a pas de tâche et n'a que « Copier la reprise ».
+5. « Copier la reprise » copie la commande qui poursuit la session : pour une session du worker, bosco resume la réinstalle dans le profil. Pour une session interactive close, la commande affichée est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso. La reprise reste possible après un échec, tant que Claude Code n'a pas effacé la session (règle 10). Sur téléphone, pas de copie : on ne colle rien dans un terminal depuis le téléphone.
+
+**Mobile** : écran poussé ; les onglets (Fil, Modifications, Usage) passent en haut. Le bandeau de raison précède le fil, et la barre du bas garde « Voir la tâche ».
 
 ##### <a id="e2a"></a>E2a · Détail d'une session : en cours
 
@@ -839,7 +875,405 @@ Règles de l'écran :
 - **CA-SESS-197** · [E16b](#e16b) · Étant donné une session en bac à sable, quand la personne choisit un worktree dans « Partir de », alors la copie part de la branche du worktree (de son commit s'il est détaché) et l'aide le dit ; sans choix, de la branche de départ réglée pour le projet, sinon de la branche active (RF-SESS-19, RF-SESS-12).
 - **CA-SESS-198** · [E16a](#e16a) · Étant donné une nouvelle session dont la personne n'a choisi ni les autorisations, ni le modèle, ni l'effort, quand elle ouvre leur menu, alors la première option, « Défaut : Demander », « Défaut : Sonnet 5.5 » ou « Défaut : élevé », est cochée, avec dessous le niveau de Bosco qui la règle (« défaut du groupe », « défaut du projet api-tarifs », « défaut en bac à sable ») et sans origine pour une valeur lue dans le profil Claude Code, rien ne s'écrivant à côté des puces ; choisir une autre valeur en fait le choix de la session, et revenir à « Défaut » rend la valeur par défaut (RF-SESS-16).
 
-### <a id="32-projets-groupes-et-contexte"></a>3.2 Projets, groupes et contexte
+##### E2 · Détail d'une session (mis de côté avec les tâches)
+
+- **CA-SESS-38** · [E2c](#e2c) · Étant donné une session sans terminal qui se termine, quand elle passe À relire, alors son compte rendu, les fichiers modifiés et un diff apparaissent, avec lignes ajoutées en vert, retirées en rouge et numéro de ligne.
+- **CA-SESS-39** · [E2c](#e2c) · Étant donné une session À relire liée à une tâche, quand la personne clique sur « Ouvrir la revue », alors la revue de la tâche T-12 ([E7a](#e7a)) s'ouvre et « Marquer comme relue » n'est pas proposé.
+- **CA-SESS-40** · [E2c](#e2c) · Étant donné une session À relire sans tâche, quand la personne clique sur « Marquer comme relue », alors la session passe Terminée, quitte la vue d'ensemble et reste consultable dans l'historique ([E3a](#e3a)).
+- **CA-SESS-41** · [E2c](#e2c) · Étant donné l'onglet Usage, quand la personne le consulte, alors il montre les tokens par type (entrée, sortie, cache lu, cache écrit), le coût estimé au tarif public et la durée (RF-SESS-05).
+- **CA-SESS-42** · [E2c](#e2c) · Étant donné une session interactive close, quand la personne clique sur « Copier la reprise », alors la commande est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso, et pour une session du worker c'est bosco resume ; sur téléphone, la copie n'existe pas (RF-SESS-09).
+- **CA-SESS-43** · [E2d](#e2d) · Étant donné une session du worker en échec, quand la personne ouvre son détail, alors un bandeau en tête donne la raison de l'arrêt (quota de l’abonnement atteint, nombre de tours atteint, limite de l'abonnement Claude atteinte, erreur de l'agent, interruption par toi, session coupée) et le fil reste entier jusqu'à la ligne d'arrêt.
+- **CA-SESS-44** · [E2d](#e2d) · Étant donné un refus de sortie réseau pendant la session, quand la personne lit le fil, alors il est signalé à l'heure où il s'est produit avec un lien vers la liste des domaines autorisés ([E11b](#e11b)).
+- **CA-SESS-45** · [E2d](#e2d) · Étant donné une session du worker en échec, quand la personne clique sur « Voir la tâche », alors la tâche T-9 ([E13b](#e13b)) s'ouvre ; une session interactive en échec n'a pas ce bouton et n'a que « Copier la reprise ».
+- **CA-SESS-46** · [E2d](#e2d) · Étant donné une session en échec que Claude Code n'a pas encore effacée, quand la personne clique sur « Copier la reprise », alors la commande de reprise est copiée ; une session effacée par Claude Code ne se reprend plus (RF-SESS-09, RF-SESS-10).
+
+### <a id="32-taches"></a>3.2 Tâches
+
+#### Règles fonctionnelles de la fonctionnalité
+
+- **RF-TACH-01** · **1. Une tâche a un dépôt, une consigne et un mode** : Worker (sans terminal, dans une copie jetable du dépôt, sur une branche dédiée rapatriée dans le dépôt à la fin) ou Ma session (elle attend qu'une session Claude Code interactive la prenne, dans le dépôt, sous tes yeux). Un lien de contexte (ticket, PR, décision) est facultatif.
+- **RF-TACH-02** · **2. Une tâche a un seul état** : En file, Bloquée (attend ses préalables), En attente d'une session (mode Ma session), En cours, À relire, Validée, Rejetée, En échec, Annulée.
+- **RF-TACH-03** · **3. Une tâche peut attendre d'autres tâches**, de n'importe quel dépôt : elle part quand **toutes** ses préalables sont validées. Une préalable en échec, rejetée ou annulée fait échouer celles qui l'attendent, en cascade. On ne peut pas attendre une tâche déjà en échec.
+- **RF-TACH-04** · **4. Même dépôt : la suite part du travail précédent**. Si une seule préalable du même dépôt n'est pas encore fusionnée, la tâche part de sa branche ; s'il y en a plusieurs, elle attend leur fusion. Dans un autre dépôt, seul l'ordre compte.
+- **RF-TACH-05** · **5. Les garde-fous se resserrent de haut en bas, et le quota de l'abonnement protège tes sessions** : réglages généraux, puis dépôt, puis tâche. Une tâche peut restreindre les outils de son dépôt, jamais les dépasser ; le nombre de tours est un plafond de sécurité, 200 par défaut, réglé dans les droits (général, puis dépôt). Le dépôt fixe aussi combien d'agents travaillent en même temps. Le worker ne lance une tâche que s'il lui reste une place, assez de mémoire, et si l'abonnement Claude de la tâche reste sous ses seuils d'attente : 50 % de la fenêtre de 5 h et 70 % de la semaine par défaut. Au-delà des seuils d'arrêt (80 % et 90 % par défaut), l'agent en cours s'arrête et la tâche passe en échec, relançable. Les seuils se règlent une fois, dans l'isolation du worker, et valent pour toutes les tâches. Il n'y a plus de budget en dollars : le coût reste affiché, comme une estimation. Ces garde-fous ne valent que pour le worker : en mode Ma session, ce sont les réglages de la session qui s'appliquent.
+- **RF-TACH-06** · **6. Rien n'est fusionné sans toi** : valider une tâche débloque les suivantes, mais Bosco ne fusionne jamais. Selon le réglage du dépôt, la validation peut aussi **pousser la branche et ouvrir une PR en brouillon** : Jamais (par défaut), Demander à chaque fois ou Toujours. Seule la branche de la tâche est poussée, jamais la branche principale, avec git et GitHub CLI du poste : l'ouverture de PR est réservée aux dépôts GitHub.
+- **RF-TACH-07** · **7. Une tâche peut être annulée à tout moment** : le worker arrête l'agent en quelques secondes ; une session interactive est prévenue qu'elle doit s'arrêter.
+- **RF-TACH-08** · **8. Une tâche se modifie tant qu'elle n'a pas démarré, et se relance après un échec** : la relance repart de sa branche ou de zéro, avec un budget revu si besoin. Annuler une tâche fait échouer celles qui l'attendent, après confirmation.
+- **RF-TACH-09** · **9. Un ticket GitHub peut tenir lieu de consigne** : une tâche liée à un ticket GitHub n'a pas besoin de consigne écrite. Bosco lit le ticket au lancement et le transmet à l'agent comme consigne ; la copie transmise est gardée dans le journal de la tâche, même si le ticket change ensuite. Sans ticket, la consigne reste obligatoire.
+- **RF-TACH-10** · **10. Une tâche se lit comme une session** : une tâche est une session de Claude Code avec une consigne, un contexte, des garde-fous et une revue. Son écran est celui d'une session : la consigne transmise ouvre le fil, puis tout ce que fait l'agent jusqu'à son compte rendu ; la tâche (préalables, garde-fous, consommation, ressources, suites, journal) est à droite ([E13](#e13a), [E7](#e7a)). Pendant le travail, l'agent du worker travaille seul : on peut annuler la tâche, pas lui écrire. Une fois la tâche à relire, on peut lui écrire : le message relance un tour dans la même conversation, sur la même branche, dans le budget et les tours qui restent ; « Rejeter » abandonne la tâche. Une tâche en mode Ma session montre le fil de la session qui l'a prise. La session d'une tâche, ouverte depuis la vue d'ensemble ou l'historique, mène à l'écran de la tâche.
+
+#### <a id="e5"></a>E5 · File de tâches
+
+[specs](https://specs.bosco.suitebase.dev/ui/taches/e5.html) · `taches/e5.html` · implémentation : **Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.)**
+
+##### <a id="e5a"></a>E5a · File de tâches : vide
+
+Premier usage, aucune tâche préparée. L'écran explique en une phrase à quoi servent les tâches et présente les deux façons de les confier à Claude Code, avant de proposer d'en créer une.
+
+- **Depuis** l'entrée « Tâches » de la navigation, tant qu'aucune tâche n'existe
+- **Ensuite** [E6a](#e6a) avec « Nouvelle tâche » · [E5b](#e5b) une fois la tâche créée
+
+Règles de l'écran :
+
+1. Deux modes pour confier une tâche (règle 1). Worker : un agent sans terminal travaille dans une copie jetable du dépôt, puis tu relis sa branche. Ma session : la tâche attend qu'une session Claude Code interactive la prenne, sous tes yeux.
+2. Le mode Worker est grisé tant que Docker ou l'accès à l'abonnement Claude manque (règle 12 de la fonctionnalité « Projets, groupes et contexte »). La carte renvoie alors vers l'isolation du worker pour le régler ([E11b](#e11b)).
+3. Une session Claude Code peut aussi créer une tâche. Elle apparaît dans la file avec la mention « créée par une session » et passe par les mêmes droits que les autres.
+4. Tant qu'un dépôt n'a pas ses propres droits, les réglages généraux s'appliquent aux tâches qu'on y crée. Ce lien ouvre les droits des agents ([E8a](#e8a)).
+
+**Mobile** : même état vide, les deux cartes sont empilées. Le bouton flottant « + » crée une tâche ([E6a](#e6a)).
+
+##### <a id="e5b"></a>E5b · File de tâches : avec dépendances
+
+Tout le travail préparé pour Claude Code, du plus urgent au plus lointain : d'abord ce qui attend ta relecture, puis ce qui attend une session, puis ce qui est bloqué. L'enchaînement à droite montre pourquoi une tâche ne part pas encore.
+
+- **Depuis** l'entrée « Tâches » de la navigation · [E5a](#e5a) après la première tâche
+- **Ensuite** [E6a](#e6a) avec « Nouvelle tâche » · [E13a](#e13a) en ouvrant une ligne · [E7a](#e7a) avec « Relire » · [E5c](#e5c) si le worker est indisponible
+
+Règles de l'écran :
+
+1. Le worker fait travailler au plus 4 agents à la fois, tous dépôts confondus, et chaque dépôt peut fixer sa propre limite (1 pour api-tarifs, voir [E8a](#e8a)). Il lui faut aussi assez de mémoire libre et un quota d'abonnement sous les seuils d'attente ([E11a](#e11a)) : l'indicateur rappelle l'usage de l'abonnement par défaut (ici pro : fenêtre de 5 h et semaine). Une tâche prête mais sans place, sans mémoire suffisante ou dont l'abonnement a dépassé le seuil (T-17 : « Quota de l'abonnement : 5 h à 52 % ») reste « En file », avec la raison, et part dès que c'est possible, à la remise à zéro de la fenêtre ou quand l'usage baisse (règle 5). Quand un agent travaille, l'indicateur ouvre le panneau des conteneurs ([E19a](#e19a)).
+2. « Attend » liste les tâches préalables avec leur état. Une tâche part quand toutes sont validées (règle 3). Si une préalable échoue, est rejetée ou est annulée, la tâche passe « En échec » avec le motif « Préalable T-… en échec », et celles qui l'attendent aussi.
+3. L'enchaînement dessine les tâches actives liées entre elles : une flèche va d'une préalable à la tâche qui l'attend, et les tâches se rangent seules de haut en bas, sans se chevaucher. Au survol d'une ligne de la liste, sa chaîne se met en évidence : ses tâches sont entourées, ses flèches colorées, et les autres tâches et flèches s'estompent ; un clic sur une tâche du dessin ouvre son détail ([E13a](#e13a)). « même branche » sur une flèche : T-13 est dans le même dépôt que T-12 et partira de sa branche tant que celle-ci n'est pas fusionnée (règle 4). T-15 est dans un autre dépôt : seul l'ordre compte.
+4. Une tâche « Ma session » attend qu'une session Claude Code la prenne : on demande dans la session « prends la prochaine tâche Bosco », dans le bon dépôt. La session reçoit la consigne et le contexte, signale ses étapes (visibles en direct ici), puis clôt la tâche, qui passe « À relire ». Deux sessions ne prennent jamais la même tâche.
+5. Coût estimé de la tâche, sans plafond (la limite est le quota de l'abonnement). Toute ligne ouvre le détail de la tâche ([E13a](#e13a)) ; « Relire » ouvre directement sa revue ([E7a](#e7a)). La même tâche apparaît dans la vue d'ensemble comme une session du profil worker « À relire » ([E2c](#e2c)). Tri de la liste : à relire, en attente d'une session, en cours, en file, bloquées ; puis la plus ancienne en premier.
+6. Le dessin se déplace en le faisant glisser et se zoome à la molette ou avec + et − ; « Recentrer » remet les tâches en vue, comme à l'ouverture de la page. Le cadre prend la hauteur de l'enchaînement, et le dessin ne se réduit jamais au point de rendre les tâches illisibles : un enchaînement trop large pour le cadre se parcourt en le déplaçant. Les tâches ne se déplacent pas à la main : leur place suit l'enchaînement.
+
+**Mobile** : la liste devient des cartes dans le même ordre ; l'enchaînement est remplacé par les puces « Attend » sur chaque carte. Le bouton flottant crée une tâche ([E6a](#e6a)). Une tâche « Ma session » ne peut pas être prise depuis le téléphone, d'où la mention « À prendre depuis Claude Code sur le poste ».
+
+##### <a id="e5c"></a>E5c · File de tâches : worker indisponible
+
+Docker ne répond plus : le worker ne peut pas lancer d'agent. L'écran le dit clairement, rassure sur ce qui n'est pas perdu et laisse utilisable tout ce qui ne dépend pas du worker.
+
+- **Depuis** [E5b](#e5b) quand Docker s'arrête de répondre
+- **Ensuite** [E5b](#e5b) dès que Docker répond de nouveau · [E13b](#e13b) pour une tâche en échec
+
+Règles de l'écran :
+
+1. Aucune tâche n'échoue parce que Docker est indisponible : les tâches du worker restent en file ou bloquées, avec la raison « Worker indisponible », et rien n'est perdu. L'indicateur du haut passe en rouge. Le même état s'applique si l'accès à l'abonnement Claude manque (règle 12 de la fonctionnalité « Projets, groupes et contexte ») : les tâches du worker attendent, avec la même raison.
+2. Bosco revérifie seul : dès que Docker répond, le bandeau disparaît et les tâches prêtes partent selon la place et la mémoire (règle 5). « Réessayer » force la vérification tout de suite.
+3. Les tâches « Ma session » ne dépendent pas de Docker : elles se prennent depuis Claude Code comme d'habitude (T-14). « Relire » et « Valider » restent possibles aussi.
+4. Une tâche en cours au moment de la coupure passe « En échec » (motif « Docker ne répond pas »). Elle apparaît dans l'onglet Échecs et se relance depuis son détail ([E13b](#e13b)), une fois Docker revenu.
+
+**Mobile** : le même bandeau en tête de liste, avec « Réessayer » en 44 px, puis les cartes dans le même ordre. L'enchaînement n'existe pas sur mobile. Pas de pastille 4 : l'onglet Échecs n'est pas montré sur cette capture.
+
+#### <a id="e6"></a>E6 · Nouvelle tâche
+
+[specs](https://specs.bosco.suitebase.dev/ui/taches/e6.html) · `taches/e6.html` · implémentation : **Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : modèle et effort ne se choisissent pas encore.)**
+
+##### <a id="e6a"></a>E6a · Nouvelle tâche : formulaire
+
+Le formulaire pour préparer du travail à Claude Code : où, quoi, comment, après quoi, et dans quelles limites. Le récapitulatif de droite annonce quand la tâche partira et où en est le quota de l'abonnement, avant de la créer. Les valeurs montrent la tâche T-16.
+
+- **Depuis** [E5b](#e5b) ou [E5a](#e5a) avec « Nouvelle tâche »
+- **Ensuite** [E5b](#e5b) avec « Créer la tâche » · [E6b](#e6b) si le formulaire contient des erreurs
+
+Règles de l'écran :
+
+1. Les dépôts proposés sont ceux des sources surveillées. Le dossier de travail est facultatif : par défaut, la racine du dépôt.
+2. Un mode par tâche (règle 1). Worker : sans terminal, dans une copie jetable du dépôt. Ma session : la tâche attend qu'une session Claude Code la prenne dans le dépôt.
+3. Une tâche part quand toutes ses préalables sont validées, de n'importe quel dépôt (règle 3). Si une préalable du même dépôt n'est pas encore fusionnée, la tâche part de sa branche et le champ « Branche de départ » est grisé ; sinon elle part de la branche principale du dépôt (règle 4).
+4. Il n'y a plus de budget ni de nombre de tours à saisir : la tâche est limitée par le quota de l'abonnement (seuils réglés une fois dans [E11a](#e11a), état rappelé dans le récapitulatif) et par le plafond de 200 tours des droits du dépôt (règle 5). Les garde-fous sont plafonnés par les droits du dépôt : une tâche peut les resserrer, jamais les dépasser. Modèle et effort sont hérités tant qu'on n'en choisit pas d'autres ; les outils sont ceux du dépôt, qu'on peut restreindre. Voir les droits dans [E8a](#e8a). Si le mode « Ma session » est choisi, le bloc Garde-fous disparaît, remplacé par « Les réglages de ta session s'appliquent. »
+5. Le contexte (ticket, PR, décision) est facultatif : il est transmis à l'agent avec la consigne. Quand un ticket GitHub est lié, la consigne devient facultative : Bosco transmet à l'agent le contenu du ticket comme consigne, et en garde une copie dans le journal de la tâche ; une consigne écrite le complète (dossier, contraintes, ce qui n'est pas à faire) (règle 9).
+6. La tâche part dès que ses conditions sont remplies : préalables validées, puis une place dans le worker (plafond d'agents du worker et du dépôt, mémoire au-delà de la marge gardée libre, [E11a](#e11a)). La ligne dit ce qui la retiendra, avec la place disponible maintenant : « 2 / 4 agents » ou « api-tarifs : 1 agent sur 1, attend une place ». Elle n'apparaît que pour le worker. Pas de programmation à une heure donnée : elle est écartée de cette version.
+
+**Mobile** : le formulaire tient en une colonne dans un écran poussé. Le mode devient un sélecteur à deux segments ; le dossier (racine du dépôt) n'est pas affiché et la branche de départ est rappelée sous les préalables ; les garde-fous sont repliés derrière un résumé « Sonnet 5.5 · effort moyen · outils du dépôt ». Le bouton « Créer la tâche » est collé en bas, à 44 px de haut.
+
+##### <a id="e6b"></a>E6b · Nouvelle tâche : erreurs
+
+Le même formulaire après un clic sur « Créer la tâche » avec deux erreurs : un outil que le dépôt n'autorise pas et une préalable déjà en échec. Il n'y a plus d'erreur de budget ni de tours : ces limites ne se saisissent plus. Chaque message dit quoi corriger et comment. Les valeurs sont celles de T-16, modifiées pour l'exemple.
+
+- **Depuis** [E6a](#e6a) avec « Créer la tâche »
+- **Ensuite** [E8a](#e8a) avec le lien vers les droits du dépôt · [E5b](#e5b) une fois les erreurs corrigées
+
+Règles de l'écran :
+
+1. Le bandeau récapitule les erreurs, chaque point renvoie à son champ. Le focus se place sur le premier champ en erreur. « Créer la tâche » reste actif : il relance la vérification.
+2. Un outil hors des droits du dépôt est refusé (règle 5) : le message cite ce que le dépôt autorise.
+3. On ne peut pas attendre une tâche déjà en échec (règle 3). Il faut la relancer ou retirer la préalable.
+4. La vérification est refaite au lancement : si les droits du dépôt se sont resserrés depuis la création, le surplus est écarté et noté dans le journal de la tâche.
+
+**Mobile** : le bandeau est en haut, chaque message sous son champ, le bouton « Créer la tâche » collé en bas. Le formulaire est défilé jusqu'aux erreurs, les garde-fous sont dépliés et le bandeau reste en haut.
+
+#### <a id="e7"></a>E7 · Revue d'une tâche
+
+[specs](https://specs.bosco.suitebase.dev/ui/taches/e7.html) · `taches/e7.html` · implémentation : **Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écarts à reprendre au retour : « Voir le texte transmis » déplie le texte dans le fil au lieu d'ouvrir E9f ; pas de puces de contexte sur la consigne ; sur le téléphone, la revue se lit en une colonne, sans onglets ; le lien de la PR ne rejoint pas encore la session.)**
+
+##### <a id="e7a"></a>E7a · Revue d'une tâche : à relire
+
+Une tâche se lit comme une session : la consigne transmise ouvre le fil, puis tout ce que l'agent a fait, jusqu'à son compte rendu. C'est le même écran que le détail d'une tâche ([E13](#e13a)), dans l'état « À relire » : on juge le travail dans le fil ou dans l'onglet Modifications, on demande une correction à l'agent, ou on valide. À droite : ce que la tâche a consommé, ce que la validation débloque et ce qu'elle poussera.
+
+- **Depuis** [E5b](#e5b) avec « Relire » · [E13d](#e13d) quand l'agent a fini · [E2c](#e2c)
+- **Ensuite** [E7b](#e7b) avec « Rejeter » · [E7c](#e7c) après « Valider » (dépôt réglé sur « Demander à chaque fois »), sinon [E5b](#e5b) · [E13d](#e13d) en demandant une correction
+
+Règles de l'écran :
+
+1. Le fil est celui de la session de l'agent, complet, comme dans le détail d'une session ([E2](#e2a)) : la consigne transmise en tête, avec son contexte (décisions, socles, droits du dépôt, ticket), puis chaque lecture, modification, commande et sortie réseau refusée, jusqu'au compte rendu de l'agent, encadré, dont le point « À vérifier » est en gras. « Voir le texte transmis » ouvre l'aperçu exact ([E9f](#e9f)). Le résultat des tests est celui que l'agent déclare : Bosco ne relance pas les tests.
+2. L'onglet Modifications montre les fichiers et le diff calculé depuis le point de départ de la branche : lignes ajoutées en vert, retirées en rouge. Chaque modification du fil s'y ouvre aussi d'un clic.
+3. La consommation montre le coût estimé (une estimation au tarif public, sans plafond), les tours rapportés au plafond de sécurité et la part utilisée de la fenêtre de 5 h de l'abonnement, qui limite les tâches (règle 5). « Droits appliqués » ouvre les droits effectifs du dépôt ([E8a](#e8a)).
+4. Valider débloque les tâches suivantes (règle 3) : T-13 part tout de suite, sur la branche de T-12 (règle 4) ; T-15 attend encore T-14. Une fois la tâche validée, sa session passe « Terminée ».
+5. Bosco ne fusionne jamais (règle 6). Selon le réglage du dépôt ([E8a](#e8a)), la validation peut pousser la branche et ouvrir une PR en brouillon : ici « Demander à chaque fois », donc « Valider » ouvre la confirmation [E7c](#e7c). La commande de fusion reste à copier pour fusionner soi-même.
+6. « Rejeter » abandonne la tâche, avec un motif ([E7b](#e7b)). Pour faire reprendre le travail, on écrit plutôt à l'agent (7). « Liens » ouvre les liens de la tâche ([E10b](#e10b)) ; sur mobile, depuis le menu de l'en-tête.
+7. Une tâche à relire accepte un message, comme une session (règle 10) : il relance un tour dans la même conversation, sur la même branche, dans les tours qui restent. La tâche repasse « En cours » ([E13d](#e13d)), puis revient « À relire » ; le journal garde la demande. Si les 200 tours sont épuisés ou si le quota de l'abonnement a atteint son seuil d'arrêt, la zone le dit : la relance attend alors que le quota repasse sous le seuil d'attente. Pendant le travail, on ne peut pas écrire à l'agent : il travaille seul.
+
+**Mobile** : écran poussé avec trois onglets (Fil, Modifications, Tâche). Le fil se lit comme celui d'une session, avec la zone de message en bas ; l'onglet Tâche réunit consommation, suites, PR et journal. « Rejeter » et « Valider » restent dans la barre du bas, sous le pouce.
+
+##### <a id="e7b"></a>E7b · Revue d'une tâche : rejet avec motif
+
+Rejeter abandonne la tâche : une fenêtre au-dessus de la revue demande pourquoi, et dit ce que cela provoque sur les suivantes. Pour faire reprendre le travail, on écrit plutôt à l'agent depuis la revue ([E7a](#e7a)) : la fenêtre le rappelle.
+
+- **Depuis** [E7a](#e7a) avec « Rejeter »
+- **Ensuite** [E5b](#e5b) avec « Rejeter » · [E7a](#e7a) avec « Écrire à l'agent » · [E7a](#e7a) avec « Annuler »
+
+Règles de l'écran :
+
+1. Le motif est obligatoire : sans lui, le bouton reste inactif. Il est gardé dans le journal de la tâche et à la fin de son fil.
+2. Rejeter n'est plus le moyen de faire reprendre une tâche : on écrit à l'agent depuis la revue ([E7a](#e7a), règle 10), et il reprend sur la même branche, dans la même conversation. « Écrire à l'agent » ferme la fenêtre et place le curseur dans la zone de message.
+3. La tâche passe « Rejetée » et celles qui l'attendent échouent en cascade (règle 3) : l'encadré les nomme avant le clic.
+4. « Rejeter T-12 » est une action destructrice, en rouge. La tâche sort de la liste des tâches actives et rejoint l'onglet Terminées ; sa branche reste dans le dépôt, à supprimer soi-même.
+
+**Mobile** : la fenêtre devient une feuille qui monte du bas, au-dessus de la revue ; les boutons font 44 px de haut et sont empilés, « Rejeter T-12 » en premier.
+
+##### <a id="e7c"></a>E7c · Revue d'une tâche : valider et ouvrir une PR brouillon
+
+Le dépôt api-tarifs est réglé sur « Demander à chaque fois » : avant de valider, Bosco montre exactement ce qu'il va pousser et la PR qu'il va ouvrir, en brouillon. On peut aussi valider sans rien pousser.
+
+- **Depuis** [E7a](#e7a) avec « Valider »
+- **Ensuite** [E5b](#e5b) une fois validée, avec ou sans PR · [E7a](#e7a) avec « Annuler »
+
+Règles de l'écran :
+
+1. Cette question n'apparaît que si le dépôt est réglé sur « Demander à chaque fois » ([E8a](#e8a), règle 6). Réglé sur « Jamais » (par défaut), « Valider » valide sans question et sans rien pousser. Réglé sur « Toujours », « Valider » pousse et ouvre la PR directement, puis un message bref donne le lien.
+2. Seule la branche de la tâche est poussée, jamais la branche principale, et la PR est toujours ouverte en brouillon vers la branche de départ de la tâche (ici develop).
+3. Titre et description sont préremplis avec le titre de la tâche et le compte rendu de l'agent ; on peut les modifier avant d'envoyer. Sur mobile, seul le titre se modifie.
+4. Bosco pousse avec git et GitHub CLI de ce poste : aucun jeton n'est demandé ni conservé. Si GitHub CLI n'est pas connecté ou si le dépôt n'est pas sur GitHub, seule « Valider sans pousser » reste proposée. Si l'envoi échoue (droits, branche déjà existante, réseau), la tâche reste validée, un message explique la cause et propose « Réessayer ».
+5. Après l'envoi, le lien de la PR s'ajoute à la tâche (revue, file, historique) et à la session correspondante. « Valider sans pousser » valide seulement : la branche reste locale, la commande de fusion est toujours disponible dans la revue.
+
+**Mobile** : feuille en bas de l'écran, les trois actions empilées en 44 px. Pas de pastille 2 ni 4 sur mobile : la branche et la destination sont résumées sur une ligne, et la règle d'accès est la même.
+
+#### <a id="e8"></a>E8 · Droits des agents
+
+[specs](https://specs.bosco.suitebase.dev/ui/taches/e8.html) · `taches/e8.html` · implémentation : **Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : l'effort n'est pas réglable.)**
+
+##### <a id="e8a"></a>E8a · Droits des agents d'un dépôt
+
+Ce qu'un agent peut faire dans un dépôt, ligne par ligne : la valeur générale, celle du dépôt et celle qui s'applique vraiment, avec son origine. On y modifie une valeur du dépôt ou on revient au général.
+
+- **Depuis** [E5a](#e5a) · [E6a](#e6a) · [E6b](#e6b) · [E7a](#e7a)
+
+Règles de l'écran :
+
+1. Les droits se resserrent de haut en bas : réglages généraux, puis dépôt, puis tâche (règle 5). Une tâche peut restreindre les outils et le plafond de tours de son dépôt, jamais les dépasser. Il n'y a plus de budget en dollars : les tâches sont limitées par le quota de l'abonnement, dont les seuils se règlent une fois pour toutes dans l'isolation du worker ([E11a](#e11a)). Le plafond de tours est un garde-fou de sécurité : 200 au général, que le dépôt peut baisser (ici 100). Le dépôt fixe aussi combien d'agents travaillent en même temps. Le sélecteur de dépôt propose aussi « Réglages généraux », qui règle la colonne Général.
+2. La colonne « Effectif » donne la valeur qui s'applique et son origine : « dépôt », « général » ou « général + dépôt » pour les interdits, qui s'additionnent. Une valeur sans réglage propre au dépôt s'affiche « hérité » en gris.
+3. « Modifier » change la valeur du dépôt. « Revenir au général » supprime la valeur propre au dépôt, qui reprend alors celle des réglages généraux ; il n'apparaît que si le dépôt a sa propre valeur.
+4. Ces réglages sont réservés à l'humain : une session ou un agent ne peut ni les lire ni les changer pour s'accorder plus de droits. Les interdits déjà écrits dans les réglages Claude Code du dépôt s'appliquent aussi.
+5. Quand les droits se resserrent, ils s'appliquent au lancement des tâches déjà créées : le surplus est écarté et noté dans leur journal ([E6b](#e6b)).
+6. Sur mobile, les droits se lisent mais ne se modifient pas.
+7. « PR brouillon à la validation » a trois valeurs : **Jamais** (réglage général par défaut), **Demander à chaque fois** (confirmation à chaque validation, [E7c](#e7c)) et **Toujours** (la validation pousse et ouvre la PR sans question). Seule la branche de la tâche est poussée, toujours en brouillon (règle 6). Ce réglage est réservé aux dépôts GitHub.
+8. « Abonnement Claude » : le profil Claude Code dont les tâches du worker de ce dépôt prennent l'abonnement, parmi les profils surveillés qui ont un accès, chacun avec son compte. Sans valeur propre au dépôt, c'est l'abonnement par défaut de l'isolation du worker ([E11b](#e11b)). Les tâches comptent dans les limites de l'abonnement choisi (règle 12).
+9. « Compte GitHub » : le compte de GitHub CLI du poste avec lequel Bosco pousse la branche d'une tâche, ouvre sa PR en brouillon et lit les liens GitHub de ses tâches. Les comptes proposés sont ceux connectés à GitHub CLI sur le poste ; sans valeur propre au dépôt, c'est le compte par défaut ([E11b](#e11b)). Il n'est jamais transmis à l'agent.
+
+**Mobile** : écran poussé en lecture seule. Le tableau devient une liste de réglages : valeur effective, origine, et valeur générale pour comparer. Aucun bouton de modification ; la mention « Modifiable depuis le poste » l'explique.
+
+#### <a id="e13"></a>E13 · Détail d'une tâche
+
+[specs](https://specs.bosco.suitebase.dev/ui/taches/e13.html) · `taches/e13.html` · implémentation : **Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.)**
+
+##### <a id="e13a"></a>E13a · Détail d'une tâche : bloquée
+
+Une tâche n'est qu'une session avec une consigne, un contexte, des garde-fous et une revue : son écran est celui d'une session, le fil de ce que fait l'agent au centre, la tâche à droite. Une tâche qui n'a pas encore démarré a un fil à peine commencé : la consigne qui sera transmise, puis l'attente. On voit ce qu'elle attend et de quelle branche elle partira ; tant qu'elle n'a pas démarré, on peut la modifier ou l'annuler.
+
+- **Depuis** [E5b](#e5b) en ouvrant une ligne
+- **Ensuite** [E13c](#e13c) avec « Annuler la tâche » · [E6a](#e6a) avec « Modifier » · [E7a](#e7a) avec « Voir T-12 »
+
+Règles de l'écran :
+
+1. Le même écran sert à toutes les tâches, de En file à En cours, et il garde la disposition du détail d'une session. À la fin, la revue ([E7a](#e7a)) en est l'état « À relire », et l'échec ([E13b](#e13b)) un autre. Le worker travaille seul : pendant le travail, il n'y a pas de zone de message ; on pourra écrire à l'agent à la relecture.
+2. « Elle attend » liste les tâches préalables avec leur état : une tâche part quand toutes sont validées (règle 3). T-13 est dans le même dépôt que T-12 : elle partira de sa branche, et T-15, qui l'attend à son tour, viendra ensuite (règle 4). « Voir T-12 » ouvre sa revue. « Départ » donne la branche de départ et les garde-fous qui s'appliqueront.
+3. « Modifier » ouvre le formulaire de la tâche prérempli ([E6a](#e6a)) tant qu'elle n'a pas démarré (règle 8). Une fois démarrée, le bouton disparaît ; il reste l'annulation.
+4. Le journal de la tâche garde chaque changement d'état avec son heure : création, attente, départ, relances, échec, validation. Il ne se vide jamais, même après une relance.
+5. « Annuler la tâche » ouvre la confirmation ([E13c](#e13c)) : T-15 attend T-13 et passerait En échec (règle 7).
+6. L'écran d'une tâche est celui d'une session : le fil s'ouvre sur la consigne transmise à l'agent, avec son contexte (décisions, socles, droits, ticket). « Voir le texte transmis » ouvre le texte exact envoyé ([E9f](#e9f)). Tant que l'agent n'a pas démarré, le fil n'a que cette consigne et l'attente, et l'onglet Modifications est grisé.
+
+**Mobile** : écran poussé avec trois onglets (Fil, Modifications, Tâche). Le fil est sur l'onglet actif ; « Elle attend », le départ, les garde-fous et le journal sont dans l'onglet Tâche. « Modifier » et « Annuler la tâche » restent dans la barre du bas, sous le pouce.
+
+##### <a id="e13b"></a>E13b · Détail d'une tâche : en échec et relance
+
+Une tâche du worker s'est arrêtée avant la fin. Comme pour une session, le fil montre tout ce que l'agent a fait jusqu'à l'arrêt ; à droite, la tâche propose de la relancer, avec si besoin une consigne en plus. Ici l'agent a été arrêté par le quota de l'abonnement.
+
+- **Depuis** [E5b](#e5b) (onglet Échecs) · [E2d](#e2d) avec « Voir la tâche »
+- **Ensuite** [E5b](#e5b) avec « Relancer la tâche »
+
+Règles de l'écran :
+
+1. La cause est dite en toutes lettres dans la dernière ligne du fil : quota de l'abonnement atteint, plafond de tours dépassé, erreur de l'agent, interruption ou session coupée. Le fil est celui de la session de la tâche, du départ à l'arrêt, avec les sorties réseau refusées à l'heure où l'agent les a tentées ; il n'y a pas de zone de message, puisque l'agent est arrêté.
+2. Repartir de la branche garde le travail déjà fait (proposé par défaut tant que la branche existe) ; repartir de zéro reprend une copie propre du dépôt, au point de départ de la tâche.
+3. Il n'y a pas de budget à revoir : le formulaire de relance ne demande que le point de départ et une consigne. Une phrase dit que la tâche repart quand le quota de l'abonnement repasse sous le seuil d'attente (50 % pour la fenêtre de 5 h, 70 % pour la semaine, réglés dans [E11a](#e11a)) ; d'ici là, elle attend en file avec la raison « Quota de l'abonnement ».
+4. Relancer ne crée pas de nouvelle tâche : T-9 repasse « En file », avec le même numéro, et le journal garde l'échec (règle 8). Elle part dès qu'une place et assez de mémoire sont libres.
+5. Si des tâches attendaient celle-ci et ont échoué en cascade (règle 3), elles se relancent avec elle et redeviennent « Bloquées » ; la ligne sous le journal les nomme.
+
+**Mobile** : écran poussé avec trois onglets (Fil, Modifications, Tâche). Le fil est sur l'onglet actif ; le formulaire de relance, la consommation et le journal sont dans l'onglet Tâche, et « Relancer la tâche » reste dans la barre du bas. Pas de pastille 3 ni 5 ici : le quota et la cascade se lisent dans l'onglet Tâche, la cascade étant signalée par un message après la relance.
+
+##### <a id="e13c"></a>E13c · Détail d'une tâche : annulation
+
+Annuler une tâche dont d'autres dépendent a un effet en cascade : la confirmation le dit avant de le faire. Une tâche que personne n'attend s'annule directement.
+
+- **Depuis** [E13a](#e13a) avec « Annuler la tâche »
+- **Ensuite** [E5b](#e5b) une fois annulée (onglet Terminées) · [E13a](#e13a) avec « Garder la tâche »
+
+Règles de l'écran :
+
+1. Annuler une tâche fait échouer en cascade celles qui l'attendent, avec le motif « Préalable T-13 annulée » (règle 3). L'encadré les nomme avant que tu confirmes.
+2. La confirmation n'apparaît que si des tâches attendent celle-ci. Sinon l'annulation est directe, suivie d'un message bref avec « Annuler l'annulation » pendant quelques secondes : la tâche revient dans la file, comme avant. Une tâche déjà démarrée ne se rétablit pas ainsi, son agent est arrêté : elle se relance (règle 8).
+3. Une tâche déjà démarrée dans le worker : l'agent s'arrête en quelques secondes et la branche reste disponible pour la relire ou la reprendre (règle 7).
+4. Une tâche prise par une session interactive : la session est prévenue à sa prochaine étape qu'elle doit s'arrêter (règle 7). Elle n'est pas coupée de force.
+5. La tâche passe « Annulée » et rejoint l'onglet Terminées de la file ([E5b](#e5b)), barrée. Le journal garde l'annulation et son motif.
+
+**Mobile** : feuille en bas de l'écran, boutons empilés en 44 px. Les deux cas d'une tâche déjà démarrée sont résumés en une phrase, donc pas de pastille 4.
+
+##### <a id="e13d"></a>E13d · Détail d'une tâche : en cours, avec ses ressources
+
+Une tâche du worker au travail : le fil montre en direct ce que fait l'agent, et la colonne de droite ce que consomment son agent et ses services de test, sans ouvrir le panneau des conteneurs. L'agent travaille seul, dans les limites du quota de l'abonnement : on ne peut pas lui écrire avant la relecture.
+
+- **Depuis** [E5b](#e5b) en ouvrant une tâche en cours · [E19a](#e19a) avec « Voir la tâche »
+- **Ensuite** [E19a](#e19a) avec « Tous les conteneurs » · [E13c](#e13c) avec « Annuler la tâche »
+
+Règles de l'écran :
+
+1. Le même écran qu'[E13a](#e13a), pour une tâche en cours : le fil est celui de la session de la tâche, en direct, et la tâche est dans la colonne de droite. « Modifier » a disparu ; « Annuler la tâche » arrête l'agent ([E13c](#e13c)). La consommation (coût estimé, tours sur 200 et part utilisée de la fenêtre de 5 h de l'abonnement) et les ressources sont mises à jour en continu.
+2. « Ressources » ne concerne qu'une tâche du worker en cours : processeur et mémoire de son agent, mémoire de chacun de ses services, rapportés à leur plafond et mis à jour toutes les 5 s, avec les mêmes jauges et le même orange à 80 % que le panneau des conteneurs. « Tous les conteneurs » ouvre ce panneau ([E19a](#e19a)), où se redémarre un service.
+3. Le journal note le départ avec la place prise (au plus 1 agent pour api-tarifs, 4 pour le worker), le temps de démarrage de chaque service, et, s'il y en a, chaque redémarrage de service fait depuis [E19b](#e19b), avec l'heure.
+4. À la fin, les conteneurs sont supprimés et le bloc disparaît. Le journal garde le pic de mémoire de l'agent et de chaque service : c'est ce qui permet d'ajuster les plafonds ([E11a](#e11a), [E12a](#e12a)).
+5. À la place de la zone de message, une barre grise rappelle que l'agent travaille seul, dans le quota de l'abonnement : une tâche du worker ne reçoit pas de message pendant le travail. On pourra lui écrire à la relecture ([E7a](#e7a)). « Annuler la tâche » reste à portée.
+6. En-tête du fil comme celui d'une session en cours : la pastille animée dit que le fil se met à jour en direct, et la dernière étape, « Modifie README.md », tourne tant qu'elle n'est pas finie.
+
+**Mobile** : écran poussé avec trois onglets (Fil, Modifications, Tâche) ; la pastille animée de l'onglet Fil dit qu'il est en direct. La consommation, les ressources (la mémoire des services sur une ligne, « Tous les conteneurs » vers l'écran poussé d'[E19a](#e19a)) et le journal sont dans l'onglet Tâche. « Annuler la tâche » reste dans la barre du bas. Pas de pastilles 3 ni 4 : la mention du pic se lit dans le journal une fois la tâche finie.
+
+#### Critères d'acceptation
+
+##### E5 · File de tâches
+
+- **CA-TACH-01** · [E5a](#e5a) · Étant donné qu'aucune tâche n'existe, quand la personne ouvre l'entrée « Tâches » de la navigation, alors l'écran explique en une phrase à quoi servent les tâches, présente les deux modes Worker et Ma session et propose « Nouvelle tâche » (RF-TACH-01).
+- **CA-TACH-02** · [E5a](#e5a) · Étant donné que Docker ou l'accès à l'abonnement Claude manque, quand la personne consulte les deux modes, alors le mode Worker est grisé et la carte renvoie vers l'isolation du worker pour le régler.
+- **CA-TACH-03** · [E5a](#e5a) · Étant donné qu'une session Claude Code crée une tâche, quand la personne consulte la file, alors la tâche apparaît avec la mention « créée par une session » et passe par les mêmes droits que les autres.
+- **CA-TACH-04** · [E5a](#e5a) · Étant donné un dépôt qui n'a pas ses propres droits, quand une tâche y est créée, alors les réglages généraux s'appliquent et un lien ouvre les droits des agents (RF-TACH-05).
+- **CA-TACH-05** · [E5b](#e5b) · Étant donné plusieurs tâches dans des états différents, quand la personne ouvre la file, alors elles sont triées ainsi : à relire, en attente d'une session, en cours, en file, bloquées, puis la plus ancienne en premier.
+- **CA-TACH-06** · [E5b](#e5b) · Étant donné 4 agents déjà au travail, tous dépôts confondus, ou une mémoire libre insuffisante, quand une tâche est prête, alors elle reste « En file » avec la raison et part dès qu'une place et assez de mémoire se libèrent (RF-TACH-05).
+- **CA-TACH-07** · [E5b](#e5b) · Étant donné un dépôt qui fixe sa propre limite d'agents simultanés (1 pour api-tarifs), quand une tâche de ce dépôt est prête alors qu'un agent y travaille déjà, alors elle attend une place (RF-TACH-05).
+- **CA-TACH-08** · [E5b](#e5b) · Étant donné une tâche qui attend d'autres tâches, quand la personne lit « Attend », alors chaque préalable est listée avec son état et la tâche ne part que lorsque toutes sont validées (RF-TACH-03).
+- **CA-TACH-09** · [E5b](#e5b) · Étant donné une préalable en échec, rejetée ou annulée, quand la file est affichée, alors la tâche qui l'attend est « En échec » avec le motif « Préalable T-… en échec », et celles qui l'attendent aussi (RF-TACH-03).
+- **CA-TACH-10** · [E5b](#e5b) · Étant donné une tâche du même dépôt que sa préalable non fusionnée, quand la personne survole la tâche, alors sa chaîne est mise en évidence dans l'enchaînement et la tâche partira de la branche de la préalable, alors que pour une préalable d'un autre dépôt seul l'ordre compte (RF-TACH-04).
+- **CA-TACH-11** · [E5b](#e5b) · Étant donné une tâche « Ma session » en attente, quand la personne demande dans une session Claude Code, dans le bon dépôt, « prends la prochaine tâche Bosco », alors la session reçoit la consigne et le contexte, ses étapes sont visibles en direct, la tâche passe « À relire » à sa clôture, et deux sessions ne prennent jamais la même tâche (RF-TACH-01).
+- **CA-TACH-12** · [E5b](#e5b) · Étant donné une tâche « Ma session » sur mobile, quand la personne l'affiche, alors la mention « À prendre depuis Claude Code sur le poste » est visible et la tâche ne peut pas être prise depuis le téléphone.
+- **CA-TACH-13** · [E5b](#e5b) · Étant donné une tâche à relire, quand la personne clique sur « Relire », alors la revue de la tâche s'ouvre directement ; un clic sur toute autre ligne ouvre le détail de la tâche.
+- **CA-TACH-14** · [E5c](#e5c) · Étant donné que Docker ne répond plus, quand la personne ouvre la file, alors un bandeau le dit, l'indicateur du haut est rouge et les tâches du worker restent en file ou bloquées avec la raison « Worker indisponible », sans rien perdre.
+- **CA-TACH-15** · [E5c](#e5c) · Étant donné que l'accès à l'abonnement Claude manque, quand la personne ouvre la file, alors les tâches du worker attendent avec la même raison « Worker indisponible ».
+- **CA-TACH-16** · [E5c](#e5c) · Étant donné le bandeau « Worker indisponible », quand Docker répond de nouveau ou que la personne clique sur « Réessayer », alors le bandeau disparaît et les tâches prêtes partent selon la place et la mémoire (RF-TACH-05).
+- **CA-TACH-17** · [E5c](#e5c) · Étant donné que Docker est indisponible, quand la personne utilise les tâches « Ma session », « Relire » et « Valider », alors ces actions restent possibles.
+- **CA-TACH-18** · [E5c](#e5c) · Étant donné une tâche en cours au moment de la coupure de Docker, quand la personne ouvre la file, alors la tâche est « En échec » avec le motif « Docker ne répond pas », visible dans l'onglet Échecs, et se relance depuis son détail une fois Docker revenu.
+- **CA-TACH-73** · [E5b](#e5b) · Étant donné des tâches actives liées, quand la personne lit l'enchaînement, alors une flèche va de chaque préalable à la tâche qui l'attend (T-15 en reçoit deux, de T-13 et de T-14), les tâches sont rangées seules de haut en bas sans se chevaucher, et « même branche » est écrit sur la flèche d'une préalable du même dépôt pas encore fusionnée (RF-TACH-03, RF-TACH-04).
+- **CA-TACH-74** · [E5b](#e5b) · Étant donné l'enchaînement, quand la personne fait glisser le dessin, zoome à la molette ou avec + et −, ou clique sur « Recentrer », alors le dessin se déplace, change d'échelle ou remet toutes les tâches en vue comme à l'ouverture de la page ; les tâches elles-mêmes ne se déplacent pas à la main.
+- **CA-TACH-75** · [E5b](#e5b) · Étant donné une tâche du dessin de l'enchaînement, quand la personne clique dessus, alors son détail s'ouvre ([E13a](#e13a)).
+- **CA-TACH-76** · [E5b](#e5b) · Étant donné qu'un agent du worker travaille, quand la personne clique sur l'indicateur du worker, alors le panneau des conteneurs s'ouvre ([E19a](#e19a)).
+- **CA-TACH-77** · [E5c](#e5c) · Étant donné que Docker ne répond pas, quand la personne lit l'enchaînement, alors il est dessiné comme en [E5b](#e5b) et son résumé dit qu'une tâche débloquée ne partira qu'au retour de Docker.
+- **CA-TACH-83** · [E5b](#e5b) · Étant donné un enchaînement plus large que son cadre, quand la personne ouvre la file, alors le cadre prend la hauteur du dessin, qui ne se réduit pas au point de rendre les tâches illisibles et se parcourt en le déplaçant ; au survol d'une ligne de la liste, les tâches hors de sa chaîne et leurs flèches s'estompent, sans perdre le contraste de leur texte (RF-TACH-03, NF-18).
+
+##### E6 · Nouvelle tâche
+
+- **CA-TACH-19** · [E6a](#e6a) · Étant donné le formulaire de nouvelle tâche, quand la personne choisit le dépôt, alors seuls les dépôts des sources surveillées sont proposés et le dossier de travail, facultatif, vaut par défaut la racine du dépôt.
+- **CA-TACH-20** · [E6a](#e6a) · Étant donné le formulaire, quand la personne choisit un mode, alors elle ne peut en choisir qu'un par tâche : Worker (sans terminal, dans une copie jetable du dépôt) ou Ma session (la tâche attend qu'une session Claude Code la prenne) (RF-TACH-01).
+- **CA-TACH-21** · [E6a](#e6a) · Étant donné une préalable du même dépôt pas encore fusionnée, quand la personne la sélectionne, alors la tâche partira de sa branche et le champ « Branche de départ » est grisé ; sans telle préalable, la tâche part de la branche principale du dépôt (RF-TACH-04).
+- **CA-TACH-22** · [E6a](#e6a) · Étant donné des préalables de n'importe quel dépôt, quand la personne les sélectionne, alors la tâche partira quand toutes seront validées (RF-TACH-03).
+- ~~**CA-TACH-23** · [E6a](#e6a) · Étant donné le mode Worker, quand la personne règle les garde-fous, alors elle peut restreindre les outils, le budget et le nombre de tours du dépôt sans les dépasser, et le modèle et l'effort sont hérités tant qu'elle n'en choisit pas d'autres (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget ni de tours dans le formulaire : remplacé par CA-TACH-96).
+- **CA-TACH-24** · [E6a](#e6a) · Étant donné le mode « Ma session » choisi, quand la personne regarde le formulaire, alors le bloc Garde-fous disparaît, remplacé par « Les réglages de ta session s'appliquent. » (RF-TACH-05).
+- **CA-TACH-25** · [E6a](#e6a) · Étant donné un lien de contexte (ticket, PR, décision) renseigné, quand la tâche part, alors il est transmis à l'agent avec la consigne ; il reste facultatif (RF-TACH-01).
+- **CA-TACH-26** · [E6a](#e6a) · Étant donné le formulaire, quand la personne cherche à programmer une heure de départ, alors aucune programmation n'est proposée et la tâche part dès que ses conditions sont remplies.
+- ~~**CA-TACH-27** · [E6b](#e6b) · Étant donné un budget au-dessus du plafond du dépôt, quand la personne clique sur « Créer la tâche », alors le message donne le plafond et les deux issues : corriger la valeur ou relever le plafond dans les droits du dépôt (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget en dollars).
+- **CA-TACH-28** · [E6b](#e6b) · Étant donné un outil que le dépôt n'autorise pas, quand la personne clique sur « Créer la tâche », alors l'outil est refusé et le message cite ce que le dépôt autorise (RF-TACH-05).
+- **CA-TACH-29** · [E6b](#e6b) · Étant donné une préalable déjà en échec, quand la personne clique sur « Créer la tâche », alors le message demande de la relancer ou de retirer la préalable (RF-TACH-03).
+- **CA-TACH-30** · [E6b](#e6b) · Étant donné un formulaire avec des erreurs, quand la personne clique sur « Créer la tâche », alors un bandeau récapitule les erreurs avec un renvoi vers chaque champ, le focus se place sur le premier champ en erreur et « Créer la tâche » reste actif pour relancer la vérification.
+- **CA-TACH-31** · [E6b](#e6b) · Étant donné des droits du dépôt resserrés depuis la création de la tâche, quand elle se lance, alors le surplus est écarté et noté dans le journal de la tâche.
+- **CA-TACH-78** · [E6a](#e6a) · Étant donné le formulaire, quand la personne le lit, alors la ligne du bas dit ce qui retiendra la tâche (ses préalables, puis une place dans le worker : plafond d'agents du worker et du dépôt, mémoire au-delà de la marge gardée libre) avec la capacité du moment (« maintenant : 0 / 4 agents, 28 Go disponibles ») ; sur mobile, « Après T-12, s'il y a de la place · maintenant 0 / 4 agents ».
+- **CA-TACH-84** · [E6a](#e6a) · Étant donné une tâche liée à un ticket GitHub, quand la personne la crée sans consigne, alors la tâche est acceptée et l'agent reçoit le contenu du ticket comme consigne ; sans ticket lié, la consigne reste obligatoire (RF-TACH-09).
+- **CA-TACH-85** · [E6a](#e6a) · Étant donné une tâche lancée avec un ticket GitHub pour consigne, quand le ticket change ensuite, alors le journal de la tâche garde la copie transmise à l'agent au lancement (RF-TACH-09).
+
+##### E7 · Revue d'une tâche
+
+- ~~**CA-TACH-32** · [E7a](#e7a) · Étant donné une tâche du worker à relire, quand la personne ouvre la revue, alors la consigne (repliée sur deux lignes) et le compte rendu de l'agent sont côte à côte, le point « À vérifier » est en gras, suivis des fichiers modifiés, du diff et des tests.~~ Retiré (16/11/2026, la revue montre le fil de l'agent : remplacé par CA-TACH-86 et CA-TACH-87).
+- **CA-TACH-33** · [E7a](#e7a) · Étant donné le diff, quand la personne le lit, alors il est calculé depuis le point de départ de la branche, avec les lignes ajoutées en vert et retirées en rouge, et le résultat des tests est celui que l'agent déclare : Bosco ne relance pas les tests.
+- ~~**CA-TACH-34** · [E7a](#e7a) · Étant donné la colonne de droite, quand la personne la lit, alors la consommation est rapportée au budget et au nombre de tours prévus, et le coût est une estimation au tarif public (RF-TACH-05).~~ Retiré (16/11/2026, la consommation se lit sans budget : remplacé par CA-TACH-97).
+- **CA-TACH-35** · [E7a](#e7a) · Étant donné une tâche à relire dont d'autres tâches dépendent, quand la personne la valide, alors les tâches suivantes sont débloquées (T-13 part tout de suite sur la branche de T-12, T-15 attend encore T-14) et la session de la tâche passe « Terminée » (RF-TACH-03, RF-TACH-04, RF-TACH-06).
+- **CA-TACH-36** · [E7a](#e7a) · Étant donné un dépôt réglé sur « Jamais », quand la personne clique sur « Valider », alors la tâche est validée sans question et rien n'est poussé ; Bosco ne fusionne jamais et la commande de fusion reste à copier (RF-TACH-06).
+- **CA-TACH-37** · [E7a](#e7a) · Étant donné un dépôt réglé sur « Demander à chaque fois », quand la personne clique sur « Valider », alors la confirmation de validation s'ouvre (RF-TACH-06).
+- ~~**CA-TACH-38** · [E7a](#e7a) · Étant donné la revue, quand la personne clique sur « Rejeter », alors la fenêtre de rejet avec un motif s'ouvre ; « Voir la session » mène au détail de la session correspondante et « Liens » ouvre les liens de la tâche.~~ Retiré (16/11/2026, « Voir la session » disparaît, le fil est dans la revue : remplacé par CA-TACH-88).
+- **CA-TACH-39** · [E7b](#e7b) · Étant donné la fenêtre de rejet, quand le motif est vide, alors le bouton reste inactif ; une fois le motif saisi, il est transmis à l'agent et gardé dans le journal de la tâche.
+- ~~**CA-TACH-40** · [E7b](#e7b) · Étant donné la case de relance cochée par défaut, quand la personne clique sur « Rejeter et relancer », alors le motif s'ajoute à la consigne, la tâche repart sur la même branche et une nouvelle session du profil worker apparaît dans la vue d'ensemble (RF-TACH-08).~~ Retiré (16/11/2026, une tâche reprend par un message à l'agent, plus par le rejet : remplacé par CA-TACH-89 et CA-TACH-90).
+- ~~**CA-TACH-41** · [E7b](#e7b) · Étant donné la case de relance décochée, quand la personne clique sur « Rejeter », alors la tâche passe « Rejetée », sort de la liste des tâches actives et celles qui l'attendent échouent en cascade (RF-TACH-03).~~ Retiré (16/11/2026, plus de case de relance : remplacé par CA-TACH-91).
+- **CA-TACH-42** · [E7b](#e7b) · Étant donné la fenêtre de rejet, quand la personne la lit, alors l'encadré annonce la conséquence en cascade avant le clic.
+- **CA-TACH-43** · [E7c](#e7c) · Étant donné le dépôt api-tarifs réglé sur « Demander à chaque fois », quand la personne clique sur « Valider », alors Bosco montre ce qu'il va pousser et la PR qu'il va ouvrir en brouillon, vers la branche de départ de la tâche (ici develop), et seule la branche de la tâche est poussée, jamais la branche principale (RF-TACH-06).
+- **CA-TACH-44** · [E7c](#e7c) · Étant donné la confirmation de PR, quand la personne la lit, alors titre et description sont préremplis avec le titre de la tâche et le compte rendu de l'agent et peuvent être modifiés avant l'envoi ; sur mobile, seul le titre se modifie.
+- **CA-TACH-45** · [E7c](#e7c) · Étant donné un dépôt réglé sur « Toujours », quand la personne clique sur « Valider », alors la branche est poussée et la PR en brouillon ouverte directement, puis un message bref donne le lien (RF-TACH-06).
+- **CA-TACH-46** · [E7c](#e7c) · Étant donné que GitHub CLI n'est pas connecté ou que le dépôt n'est pas sur GitHub, quand la confirmation s'affiche, alors seule « Valider sans pousser » est proposée, et aucun jeton n'est demandé ni conservé (RF-TACH-06).
+- **CA-TACH-47** · [E7c](#e7c) · Étant donné un échec de l'envoi (droits, branche déjà existante, réseau), quand la personne valide, alors la tâche reste validée, un message explique la cause et propose « Réessayer ».
+- **CA-TACH-48** · [E7c](#e7c) · Étant donné une PR ouverte, quand la personne consulte la tâche, alors le lien de la PR figure dans la revue, la file, l'historique et la session correspondante ; avec « Valider sans pousser », la branche reste locale et la commande de fusion reste disponible dans la revue.
+
+##### E8 · Droits des agents
+
+- **CA-TACH-49** · [E8a](#e8a) · Étant donné le sélecteur de dépôt, quand la personne choisit « Réglages généraux », alors elle règle la colonne Général ; pour un dépôt, chaque ligne montre la valeur générale, celle du dépôt et la valeur effective (RF-TACH-05).
+- **CA-TACH-50** · [E8a](#e8a) · Étant donné la colonne « Effectif », quand la personne la lit, alors elle donne la valeur qui s'applique et son origine : « dépôt », « général » ou « général + dépôt » pour les interdits, qui s'additionnent ; une valeur sans réglage propre au dépôt s'affiche « hérité » en gris.
+- **CA-TACH-51** · [E8a](#e8a) · Étant donné une valeur propre au dépôt, quand la personne clique sur « Revenir au général », alors cette valeur est supprimée et la valeur des réglages généraux s'applique ; le bouton n'apparaît que si le dépôt a sa propre valeur.
+- **CA-TACH-52** · [E8a](#e8a) · Étant donné « PR brouillon à la validation », quand la personne règle le dépôt, alors elle choisit entre Jamais (réglage général par défaut), Demander à chaque fois et Toujours, réglage réservé aux dépôts GitHub (RF-TACH-06).
+- **CA-TACH-53** · [E8a](#e8a) · Étant donné une session ou un agent, quand il tente de lire ou de changer ces réglages, alors il ne le peut pas, et les interdits écrits dans les réglages Claude Code du dépôt s'appliquent aussi.
+- **CA-TACH-54** · [E8a](#e8a) · Étant donné des droits resserrés, quand une tâche déjà créée se lance, alors le surplus est écarté et noté dans son journal.
+- **CA-TACH-55** · [E8a](#e8a) · Étant donné un mobile, quand la personne ouvre les droits d'un dépôt, alors ils sont en lecture seule, sans bouton de modification, avec la mention « Modifiable depuis le poste ».
+
+##### E13 · Détail d'une tâche
+
+- ~~**CA-TACH-56** · [E13a](#e13a) · Étant donné une tâche En file, Bloquée, En attente d'une session ou En cours, quand la personne ouvre sa ligne, alors le même écran s'affiche ; pour une tâche en cours, l'en-tête donne le lien vers la session et le fil en direct (RF-TACH-02).~~ Retiré (16/11/2026, l'écran d'une tâche est celui d'une session : remplacé par CA-TACH-92).
+- **CA-TACH-57** · [E13a](#e13a) · Étant donné une tâche bloquée, quand la personne lit « Elle attend », alors les préalables sont listées avec leur état et « Voir T-12 » ouvre sa revue ; T-13, du même dépôt que T-12, partira de sa branche, et T-15 viendra ensuite (RF-TACH-03, RF-TACH-04).
+- **CA-TACH-58** · [E13a](#e13a) · Étant donné une tâche qui n'a pas démarré, quand la personne clique sur « Modifier », alors le formulaire de la tâche s'ouvre prérempli ; une fois la tâche démarrée, le bouton disparaît et seule l'annulation reste (RF-TACH-08).
+- **CA-TACH-59** · [E13a](#e13a) · Étant donné une tâche, quand la personne lit son journal, alors chaque changement d'état figure avec son heure (création, attente, départ, relances, échec, validation) et il ne se vide jamais, même après une relance.
+- **CA-TACH-60** · [E13a](#e13a) · Étant donné une tâche que d'autres attendent (T-15 attend T-13), quand la personne clique sur « Annuler la tâche », alors la confirmation d'annulation s'ouvre (RF-TACH-07).
+- ~~**CA-TACH-61** · [E13b](#e13b) · Étant donné une tâche du worker en échec, quand la personne ouvre son détail, alors la cause est dite en toutes lettres (budget atteint, nombre de tours dépassé, erreur de l'agent, interruption ou session coupée) et « Voir la session » ouvre le fil complet.~~ Retiré (16/11/2026, « Voir la session » disparaît : remplacé par CA-TACH-93).
+- **CA-TACH-62** · [E13b](#e13b) · Étant donné une branche qui existe encore, quand la personne prépare la relance, alors « repartir de la branche » est proposé par défaut et garde le travail déjà fait ; « repartir de zéro » reprend une copie propre du dépôt au point de départ de la tâche (RF-TACH-08).
+- ~~**CA-TACH-63** · [E13b](#e13b) · Étant donné un budget de relance supérieur à 2,00 $, quand la personne le saisit, alors le champ est refusé avec un message sous le champ (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget en dollars).
+- **CA-TACH-64** · [E13b](#e13b) · Étant donné une tâche en échec, quand la personne clique sur « Relancer la tâche », alors la même tâche (T-9) repasse « En file » sous le même numéro, le journal garde l'échec, et elle part dès qu'une place et assez de mémoire sont libres (RF-TACH-08).
+- **CA-TACH-65** · [E13b](#e13b) · Étant donné des tâches échouées en cascade parce qu'elles attendaient cette tâche, quand la personne la relance, alors elles se relancent avec elle et redeviennent « Bloquées » (RF-TACH-03).
+- **CA-TACH-66** · [E13c](#e13c) · Étant donné une tâche que d'autres attendent, quand la personne confirme l'annulation, alors les tâches qui l'attendent échouent en cascade avec le motif « Préalable T-13 annulée », nommées dans l'encadré avant la confirmation (RF-TACH-03, RF-TACH-08).
+- **CA-TACH-67** · [E13c](#e13c) · Étant donné une tâche que personne n'attend, quand la personne clique sur « Annuler la tâche », alors l'annulation est directe, sans confirmation, suivie d'un message bref avec « Annuler l'annulation » pendant quelques secondes (RF-TACH-07).
+- **CA-TACH-68** · [E13c](#e13c) · Étant donné une tâche déjà démarrée dans le worker, quand elle est annulée, alors l'agent s'arrête en quelques secondes et la branche reste disponible pour la relire ou la reprendre (RF-TACH-07).
+- **CA-TACH-69** · [E13c](#e13c) · Étant donné une tâche prise par une session interactive, quand elle est annulée, alors la session est prévenue à sa prochaine étape qu'elle doit s'arrêter, sans être coupée de force (RF-TACH-07).
+- **CA-TACH-70** · [E13c](#e13c) · Étant donné une tâche annulée, quand la personne ouvre la file, alors elle est « Annulée », barrée, dans l'onglet Terminées, et son journal garde l'annulation et son motif ; « Garder la tâche » ramène au détail sans rien changer.
+- **CA-TACH-71** · [E13c](#e13c) · Étant donné une tâche qui n'avait pas démarré, annulée directement, quand la personne clique sur « Annuler l'annulation » tant que le message est affiché (8 secondes), alors la tâche revient dans la file avec son état d'avant et son journal le note ; une tâche déjà démarrée, ou dont l'annulation a fait échouer d'autres tâches, ne se rétablit pas ainsi et se relance (RF-TACH-07, RF-TACH-08).
+- ~~**CA-TACH-79** · [E13d](#e13d) · Étant donné une tâche du worker en cours, quand la personne ouvre son détail, alors « Modifier » a disparu, « Voir la session » ouvre son fil en direct, et le bloc « Ressources » donne le processeur et la mémoire de l'agent et la mémoire de chaque service, rapportés à leur plafond, mis à jour toutes les 5 s, en orange avec « Proche du plafond » à partir de 80 %.~~ Retiré (16/11/2026, « Voir la session » disparaît : remplacé par CA-TACH-94).
+- **CA-TACH-80** · [E13d](#e13d) · Étant donné le bloc « Ressources », quand la personne clique sur « Tous les conteneurs », alors le panneau des conteneurs s'ouvre ([E19a](#e19a)) ; sur mobile, son écran poussé.
+- **CA-TACH-81** · [E13d](#e13d) · Étant donné une tâche du worker lancée, quand la personne lit son journal, alors il note le départ avec la place prise (« 1 agent sur 1 pour api-tarifs, 2 / 4 »), le temps de démarrage de chaque service et chaque redémarrage de service fait depuis [E19b](#e19b), avec l'heure.
+- **CA-TACH-82** · [E13d](#e13d) · Étant donné une tâche du worker qui se termine, quand la personne rouvre son détail, alors ses conteneurs ont été supprimés, le bloc « Ressources » a disparu et le journal garde le pic de mémoire de l'agent et de chaque service.
+- **CA-TACH-72** · [E8a](#e8a) · Étant donné les lignes « Abonnement Claude » et « Compte GitHub » d'un dépôt, quand la personne en choisit un, alors les tâches du worker de ce dépôt prennent cet abonnement, et Bosco pousse leur branche, ouvre leur PR en brouillon et lit leurs liens GitHub avec ce compte ; seuls les profils qui ont un accès et les comptes connectés à GitHub CLI sont proposés, et « Revenir au général » reprend ceux par défaut de [E11b](#e11b) (RF-TACH-05, RF-TACH-06).
+
+##### E7, E13 · Une tâche se lit comme une session
+
+- **CA-TACH-86** · [E7a](#e7a) · Étant donné une tâche du worker à relire, quand la personne ouvre son écran, alors le fil de la session de l'agent s'affiche comme dans le détail d'une session : la consigne transmise en tête avec son contexte et « Voir le texte transmis », puis chaque étape de l'agent, jusqu'à son compte rendu encadré dont le point « À vérifier » est en gras (RF-TACH-10).
+- **CA-TACH-87** · [E7a](#e7a) · Étant donné une tâche à relire, quand la personne ouvre l'onglet Modifications ou clique sur une modification du fil, alors les fichiers et le diff depuis le point de départ de la branche s'affichent (RF-TACH-10).
+- **CA-TACH-88** · [E7a](#e7a) · Étant donné la revue, quand la personne clique sur « Rejeter », alors la fenêtre de rejet s'ouvre ; « Liens » ouvre les liens de la tâche, et aucun renvoi vers un autre écran n'est nécessaire pour lire le fil.
+- **CA-TACH-89** · [E7a](#e7a) · Étant donné une tâche à relire avec des tours restants, quand la personne écrit à l'agent, alors un tour reprend dans la même conversation, sur la même branche, la tâche repasse « En cours », le journal garde la demande, puis la tâche revient « À relire » (RF-TACH-10).
+- ~~**CA-TACH-90** · [E7a](#e7a) · Étant donné une tâche à relire dont le budget ou les tours sont épuisés, quand la personne veut écrire à l'agent, alors la zone le dit et propose de les augmenter, dans les limites du dépôt, avant d'envoyer (RF-TACH-05, RF-TACH-10).~~ Retiré (16/11/2026, plus de budget : remplacé par CA-TACH-98).
+- **CA-TACH-91** · [E7b](#e7b) · Étant donné la fenêtre de rejet avec un motif, quand la personne clique sur « Rejeter T-12 », alors la tâche passe « Rejetée », sort des tâches actives, le motif est gardé dans son journal et à la fin de son fil, sa branche reste dans le dépôt, et celles qui l'attendent échouent en cascade ; « Écrire à l'agent » ferme la fenêtre et place le curseur dans la zone de message (RF-TACH-03, RF-TACH-10).
+- **CA-TACH-92** · [E13a](#e13a) · Étant donné une tâche En file, Bloquée, En attente d'une session, En cours ou À relire, quand la personne l'ouvre, alors le même écran s'affiche, à la disposition d'une session : le fil au centre, avec la consigne qui sera ou a été transmise en tête, et la tâche à droite ; avant le départ, le fil dit ce qu'elle attend et l'onglet Modifications est inactif (RF-TACH-02, RF-TACH-10).
+- **CA-TACH-93** · [E13b](#e13b) · Étant donné une tâche du worker en échec, quand la personne ouvre son écran, alors la cause est dite en toutes lettres (quota de l’abonnement atteint, nombre de tours dépassé, erreur de l'agent, interruption ou session coupée), et le fil de sa session se termine par la ligne d'arrêt, à son heure (RF-TACH-08, RF-TACH-10).
+- **CA-TACH-94** · [E13d](#e13d) · Étant donné une tâche du worker en cours, quand la personne ouvre son écran, alors le fil est en direct, « Modifier » a disparu, la zone de message est remplacée par « L'agent travaille seul » avec « Annuler la tâche », et le bloc « Ressources » donne le processeur et la mémoire de l'agent et la mémoire de chaque service, rapportés à leur plafond (RF-TACH-10, RF-CONT-13).
+- **CA-TACH-95** · [E13a](#e13a) · Étant donné la session d'une tâche du worker, quand la personne l'ouvre depuis la vue d'ensemble ou l'historique, alors l'écran de la tâche s'ouvre ; une tâche en mode Ma session montre le fil de la session qui l'a prise (RF-TACH-10).
+
+##### E5b, E6a, E7a, E8a, E13 · Quota de l'abonnement et plafond de tours
+
+- **CA-TACH-96** · [E6a](#e6a) · Étant donné le mode Worker, quand la personne règle les garde-fous d'une tâche, alors elle peut restreindre les outils du dépôt sans les dépasser, choisir le modèle et l'effort, et le formulaire n'a ni budget ni tours ; il dit l'état du quota de l'abonnement de la tâche (« Abonnement pro : 5 h à 36 %, partira sous 50 % ») (RF-TACH-05).
+- **CA-TACH-97** · [E7a](#e7a) · Étant donné la colonne de droite d'une tâche, quand la personne la lit, alors la consommation donne le coût estimé au tarif public, sans plafond, les tours sur le plafond (« 14 tours sur 200 ») et le quota de 5 h de son abonnement (RF-TACH-05).
+- **CA-TACH-98** · [E7a](#e7a) · Étant donné une tâche à relire dont les tours atteignent le plafond, quand la personne veut écrire à l'agent, alors la zone le dit et propose de relever le plafond de cette tâche, dans la limite du dépôt (RF-TACH-05, RF-TACH-10).
+- **CA-TACH-99** · [E5b](#e5b) · Étant donné un abonnement à 52 % de sa fenêtre de 5 h, au-dessus du seuil d'attente de 50 %, quand une tâche de cet abonnement est prête, alors le worker ne la lance pas, la file dit « Quota de l'abonnement : 5 h à 52 % » avec l'heure de reprise, et elle part dès que la fenêtre repasse sous le seuil ou se remet à zéro ; de même pour la semaine au-delà de 70 % (RF-TACH-05).
+- **CA-TACH-100** · [E13b](#e13b) · Étant donné un agent du worker au travail, quand un tour signale l'abonnement au-delà d'un seuil d'arrêt (80 % de la fenêtre de 5 h ou 90 % de la semaine), alors l'agent s'arrête, la tâche passe En échec avec la cause « Quota de l'abonnement atteint : fenêtre de 5 h à 81 % », et sa relance attend que le quota repasse sous le seuil d'attente (RF-TACH-05, RF-TACH-08).
+- **CA-TACH-101** · [E8a](#e8a) · Étant donné les droits, quand la personne lit le plafond de tours, alors il vaut 200 par défaut dans les réglages généraux, un dépôt peut le baisser sans le dépasser, et un agent qui l'atteint s'arrête avec « Nombre de tours atteint » (RF-TACH-05).
+- **CA-TACH-102** · [E5b](#e5b) · Étant donné la file des tâches, quand la personne lit l'indicateur du worker, alors il montre aussi le quota de l'abonnement par défaut (« Abonnement pro · 5 h 36 % · semaine 14 % ») ; un abonnement jamais lu ne montre pas de pourcentage.
+
+### <a id="33-projets-groupes-et-contexte"></a>3.3 Projets, groupes et contexte
 
 #### Règles fonctionnelles de la fonctionnalité
 
@@ -940,6 +1374,27 @@ Règles de l'écran :
 5. La barre latérale ne montre que les projets épinglés et ceux qui ont une session ouverte, puis « Tous les projets » ([E20a](#e20a)), qui les liste tous. Un projet qu'on vient d'ajouter n'est pas épinglé : il y apparaît dès qu'il a une session ouverte, et s'épingle par ce menu. Le projet dont la page est ouverte y apparaît aussi le temps de la visite, ligne active. « Hors projet » ouvre « Tous les projets » sur sa section « Hors projet ». « Désépingler » ne retire rien : le projet quitte seulement la barre latérale, tant qu'aucune session n'y est ouverte.
 
 **Mobile** : l'onglet « Projets » ([E20a](#e20a)) ouvre une feuille du bas sur un projet : « Nouvelle session », « Sessions », « Contexte » et « Réglages » (en lecture seule). Ni retrait ni ajout à un groupe depuis le téléphone (règle 24).
+
+#### <a id="e10"></a>E10 · Liens d'une tâche
+
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e10.html) · `contexte/e10.html` · implémentation : **Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).)**
+
+##### <a id="e10b"></a>E10b · Liens d'une tâche
+
+Les décisions, tickets, pages et PR liés à une tâche, ajoutés en collant une adresse. Bosco reconnaît le service, lit le titre et l'état d'une PR ou d'une page, puis transmet le tout à l'agent avec sa consigne ; les tickets Jira et les pages Confluence, l'agent les lit lui-même.
+
+- **Depuis** [E7a](#e7a) (revue de T-12)
+- **Ensuite** [E7a](#e7a) une fois le lien ajouté · [E11b](#e11b) avec « Non rafraîchi »
+
+Règles de l'écran :
+
+1. On colle une adresse : tout lien est accepté, ceux de GitHub, Jira et Confluence sont reconnus automatiquement et le service s'affiche avant l'ajout (règle 4). Une adresse non reconnue s'ajoute aussi, avec le titre de la page seulement.
+2. Pour un lien GitHub, Bosco affiche les informations lues : titre, état, auteur, et l'heure de la dernière lecture, relues toutes les heures. Un ticket Jira est reconnu à son adresse (un site *.atlassian.net, /browse/CLÉ) : Bosco n'en garde que la clé et le marque « Lu par l'agent », sans titre ni état.
+3. Une page Confluence est reconnue à son adresse (/wiki/) : son titre est tiré de l'adresse quand elle le contient, sinon c'est l'adresse qui s'affiche. Bosco ne la lit pas ; l'agent du worker la lit par ton connecteur Atlassian de claude.ai si la lecture est activée ([E11b](#e11b), règle 14). Un lien GitHub dont la connexion est en erreur reste dans la liste, signalé « Non rafraîchi », avec ses dernières informations connues, et un renvoi au compte GitHub par défaut ([E11b](#e11b)), dont la liste dit si GitHub CLI est connecté. Les liens sont relus toutes les heures, sans action à mener.
+4. L'agent reçoit les liens avec sa consigne : titre, état et adresse. Il ne reçoit ni le contenu des pages ni les accès aux intégrations de Bosco (règles 1 et 5) ; il lit lui-même les tickets Jira et les pages Confluence, liés ou cités, si la lecture est activée (règle 14).
+5. Les liens s'ajoutent de la même façon sur une session ou sur une décision ; ce panneau ne concerne que la tâche. Retirer un lien (croix) ne le supprime que de cette tâche.
+
+**Mobile** : feuille modale en bas de l'écran, au-dessus de la revue de la tâche. Le bouton « Ajouter » est pleine largeur (44 px) ; le retrait d'un lien se fait sur le poste, ainsi que la pastille 5.
 
 #### <a id="e21"></a>E21 · Page d'un projet
 
@@ -1341,7 +1796,27 @@ Remplacé par les groupes (E22) ; E14a, E14b et E14c sont gardés pour ne pas ê
 - ~~**CA-CONT-65** · E14c · Étant donné un socle existant, quand la personne clique sur « Modifier le socle », alors le formulaire du nouveau socle s'ouvre prérempli (nom, portée, héritage, dépôts) ; une fois enregistré, les prochains agents des dépôts qu'il couvre désormais reçoivent ses décisions (RF-CONT-03).~~ Retiré (17/11/2026, socles remplacés par les groupes, lot 5).
 - ~~**CA-CONT-66** · E14c · Étant donné une décision d'un socle écrite et acceptée d'emblée, ou changée par une nouvelle version, quand la personne enregistre, alors la même confirmation compte les dépôts concernés, socles qui en héritent compris ; une décision seulement proposée s'enregistre sans confirmation (RF-CONT-03, RF-CONT-11).~~ Retiré (17/11/2026, socles remplacés par les groupes, lot 5).
 
-### <a id="33-applications"></a>3.3 Applications
+##### E10a · Intégrations : connexions (retiré le 16/11/2026)
+
+- ~~**CA-CONT-29** · E10a · Étant donné les intégrations GitHub, Jira et Confluence, quand la personne ouvre l'écran, alors chaque ligne indique ce qui est reconnu et lu dans un lien (titre, état, auteur ou responsable, selon le service) et le nombre de liens déjà ajoutés aux tâches, sessions et décisions (RF-CONT-04).~~ Retiré (16/11/2026, Bosco ne lit plus Jira ni Confluence ; remplacé par CA-CONT-88).
+- ~~**CA-CONT-30** · E10a · Étant donné une connexion Confluence en échec, quand la personne ouvre l'écran, alors la ligne passe en erreur avec la cause et la conséquence : 3 liens Confluence ne sont plus rafraîchis mais restent affichés avec leurs dernières informations connues, « Renouveler le jeton » est proposé et le reste continue de fonctionner (RF-CONT-04).~~ Retiré (16/11/2026, plus de jeton Jira ni Confluence ; remplacé par CA-CONT-89).
+- ~~**CA-CONT-31** · E10a · Étant donné des liens rafraîchis toutes les heures, quand la personne clique sur « Rafraîchir maintenant », alors la lecture est relancée sans attendre, et un lien dont les informations ne peuvent pas être lues est gardé tel quel, avec son adresse (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
+- ~~**CA-CONT-32** · E10a · Étant donné l'adresse d'un service non configuré ou inconnu, quand elle est ajoutée, alors elle est acceptée et gardée avec le titre de la page seulement, sans état ni auteur (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
+- ~~**CA-CONT-33** · E10a · Étant donné les accès aux intégrations, quand un agent est lancé, alors il ne reçoit que le titre, l'état et l'adresse d'un lien et jamais les accès, et aucune session ni aucun agent ne peut modifier ces réglages (RF-CONT-05, RF-CONT-09).~~ Retiré (16/11/2026, écran E10a retiré).
+- ~~**CA-CONT-88** · E10a · Étant donné les intégrations, quand la personne ouvre l'écran, alors la ligne GitHub indique ce qui est lu dans un lien (titre, état, auteur) et le nombre de liens, et une ligne « Jira et Confluence » dit qu'ils sont reconnus à leur adresse et lus par les agents, avec le nombre de liens et un renvoi à la lecture par les agents ([E11b](#e11b)), sans connexion ni jeton à régler (RF-CONT-04, RF-CONT-14).~~ Retiré (16/11/2026, écran E10a retiré).
+- ~~**CA-CONT-89** · E10a · Étant donné la connexion GitHub en échec (GitHub CLI déconnecté), quand la personne ouvre l'écran, alors la ligne passe en erreur avec la cause et la conséquence, et les liens GitHub restent affichés avec leurs dernières informations connues (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
+
+##### E10b · Liens d'une tâche
+
+- **CA-CONT-34** · [E10b](#e10b) · Étant donné une adresse GitHub, Jira ou Confluence collée, quand la personne la saisit, alors le service est reconnu et affiché avant l'ajout (RF-CONT-04).
+- **CA-CONT-35** · [E10b](#e10b) · Étant donné une adresse non reconnue, quand la personne l'ajoute, alors le lien est ajouté avec le titre de la page seulement (RF-CONT-04).
+- ~~**CA-CONT-36** · [E10b](#e10b) · Étant donné un lien ajouté, quand la personne consulte la liste, alors elle voit pour chaque lien le titre, l'état, l'auteur ou responsable et l'heure de la dernière lecture, relues toutes les heures (RF-CONT-04).~~ Retiré (16/11/2026, les liens Jira et Confluence ne sont plus lus par Bosco ; remplacé par CA-CONT-90).
+- ~~**CA-CONT-37** · [E10b](#e10b) · Étant donné un lien dont l'intégration est en erreur, quand la personne consulte la liste, alors il reste dans la liste, signalé « Non rafraîchi », avec ses dernières informations connues, et le renvoi mène aux connexions (E10a) (RF-CONT-04).~~ Retiré (16/11/2026, le renvoi mène au compte GitHub ; remplacé par CA-CONT-97).
+- **CA-CONT-38** · [E10b](#e10b) · Étant donné un lien retiré par la croix, quand la personne confirme le retrait, alors il n'est supprimé que de cette tâche, et l'agent reçoit les liens avec sa consigne : titre, état et adresse, sans le contenu des pages ni les accès aux intégrations (RF-CONT-01, RF-CONT-05).
+- **CA-CONT-90** · [E10b](#e10b) · Étant donné des liens ajoutés, quand la personne consulte la liste, alors un lien GitHub montre son titre, son état, son auteur et l'heure de la dernière lecture, relues toutes les heures ; un ticket Jira (site `*.atlassian.net`, `/browse/CLÉ`) montre sa clé, et une page Confluence (`/wiki/`) le titre tiré de son adresse, ou l'adresse, tous deux marqués « Lu par l'agent », sans état ni lecture par Bosco (RF-CONT-04).
+- **CA-CONT-97** · [E10b](#e10b) · Étant donné un lien GitHub dont la lecture échoue (GitHub CLI déconnecté), quand la personne consulte la liste, alors il reste dans la liste, signalé « Non rafraîchi » avec la cause et ses dernières informations connues, et le renvoi mène au compte GitHub par défaut ([E11b](#e11b)) (RF-CONT-04).
+
+### <a id="34-applications"></a>3.4 Applications
 
 #### Règles fonctionnelles de la fonctionnalité
 
@@ -1499,7 +1974,7 @@ Règles de l'écran :
 - **CA-APPS-08** · [E18d](#e18d) · Étant donné « Rester connecté en arrière-plan » activé (désactivé par défaut), quand l'application est fermée sur le réseau du poste, alors une notification permanente « Bosco suit tes sessions » le signale et les notifications de Bosco arrivent ; « Autoriser » depuis une notification demande la confirmation du téléphone ; « Oublier ce poste » révoque l'accès, sur le poste aussi.
 - **CA-APPS-12** · [E18b](#e18b) · Étant donné l'application Android, quand elle ouvre l'interface, alors elle donne sa version à la page (« BoscoAndroid/0.3.0 »), que l'onglet À propos affiche, et ses réglages la montrent.
 
-### <a id="34-reglages"></a>3.4 Réglages
+### <a id="35-reglages"></a>3.5 Réglages
 
 #### Règles fonctionnelles de la fonctionnalité
 
@@ -1559,6 +2034,18 @@ Règles de l'écran :
 
 **Mobile** : l'installation se fait sur le poste, pas sur le téléphone. L'écran mobile renvoie à l'ordinateur et montre seulement l'état du suivi des trois sources (pas de bouton d'installation ni de désinstallation).
 
+#### <a id="e11"></a>E11 · Bac à sable et abonnement
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+
+##### <a id="e11b"></a>E11b · Sortie réseau et secretsMis de côté
+
+Ancien second sous-onglet de l'isolation du worker. L'identifiant est gardé pour ne pas le réutiliser.
+
+#### <a id="e4"></a>E4 · Sources, téléphone et données
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+
 ##### <a id="e4c"></a>E4c · Téléphone : accès depuis le téléphone
 
 Onglet « Téléphone » des Réglages : l'interrupteur « Accès depuis le téléphone », l'adresse et les téléphones appairés (aucun ici). « Appairer un téléphone » ouvre une fenêtre, au-dessus de l'onglet, qui donne l'adresse à ouvrir sur le téléphone, par copie ou par QR code, et un code à saisir. Le code vaut 5 minutes et une seule fois. Sur le téléphone, un écran plein ne demande que ce code.
@@ -1575,6 +2062,44 @@ Règles de l'écran :
 5. Sur ce téléphone, « Autoriser » demande ensuite une confirmation avant d'envoyer la réponse à l'agent ([E2b](#e2b)).
 
 **Mobile** : l'écran de gauche est celui qui s'ouvre sur le téléphone à l'adresse affichée par le poste, sans les onglets de l'application, puisqu'elle n'est pas encore accessible. Un champ de six chiffres et un bouton « Appairer » de 44 px suffisent.
+
+#### <a id="e19"></a>E19 · Conteneurs en cours
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` · implémentation : **Livré**
+
+##### <a id="e19b"></a>E19b · Conteneurs en cours : redémarrer un service de testMis de côté
+
+Ancien écran de redémarrage d'un service de test. L'identifiant est gardé pour ne pas le réutiliser.
+
+##### <a id="e19d"></a>E19d · Conteneurs en cours : restés après une tâcheMis de côté
+
+Ancien écran des conteneurs restés après leur tâche. L'identifiant est gardé pour ne pas le réutiliser.
+
+#### <a id="e12"></a>E12 · Environnement de test
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e12.html) · `reglages/e12.html` · implémentation : **Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).)**
+
+##### <a id="e12a"></a>E12a · Environnement de test d'un projet
+
+Ce qui est lancé autour de l'agent pour tester un projet : l'image de l'agent et les services de test (base de données, cache), avec ce qui est écarté et pourquoi.
+
+- **Depuis** l'onglet « Environnements de test » des Réglages · le pied de [E11a](#e11a)
+- **Ensuite** le choix « Choisir » ouvre la sélection des services · [E8a](#e8a) pour les droits du projet
+
+Règles de l'écran :
+
+1. Les services de test sont lus dans le fichier des services de test du projet, à la branche de départ (ici develop), jamais dans la branche d'une tâche non relue : un agent ne peut pas se donner des services en modifiant ce fichier.
+2. « Automatique » lance les services qui ont une image, sauf l'application elle-même et les images exclues par défaut. « Choisir » permet de cocher les services un à un ; « Aucun » désactive les services de test.
+3. Certaines options de lancement sont retirées par sécurité : ports publiés, volumes nommés. Rien n'est publié sur le poste et les données sont jetables (règle 8).
+4. Les services tournent sur un réseau privé sans Internet. L'agent les joint par leur nom (database, redis), pas par une adresse.
+5. Chaque service est limité en mémoire et en processeur, et l'attente est bornée. Si un service ne démarre pas à temps, la tâche continue sans services et l'agent en est prévenu : l'échec n'est pas bloquant.
+6. L'image de l'agent se choisit par projet ; sans choix, l'image par défaut décrite dans [E11a](#e11a) s'applique. Les images privées sont téléchargées par le worker avec son propre accès, que l'agent ne voit pas.
+
+**Mobile** : écran poussé en lecture seule, cartes « Lancés », « Écartés » et « Dernier lancement ». Aucune modification possible ; la mention « Modifiable depuis le poste » l'explique.
+
+#### <a id="e4"></a>E4 · Sources, téléphone et données
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
 
 ##### <a id="e4d"></a>E4d · Réglages : dépôts découvertsRetiré
 
@@ -1884,6 +2409,45 @@ Règles de l'écran :
 - **CA-CONT-80** · [E19c](#e19c) · Étant donné que Docker ne répond plus, quand la personne regarde la barre latérale, alors « Conteneurs » reste affiché, en orange, avec « Docker ne répond pas ».
 - **CA-CONT-81** · [E19c](#e19c) · Étant donné le panneau ouvert pendant la panne, quand la personne le lit, alors un encadré dit depuis quand Docker ne répond pas et ce qui ne marche plus, et les dernières mesures restent visibles, grisées et datées, leurs actions désactivées.
 - **CA-CONT-82** · [E19c](#e19c) · Étant donné la panne, quand la personne clique sur « Réessayer », alors la connexion est retentée tout de suite ; sinon Bosco réessaie toutes les 30 s, et dès que Docker répond, le panneau revient à [E19a](#e19a) avec des valeurs à jour.
+
+##### E11b · Isolation du worker : sortie réseau et secrets
+
+- **CA-CONT-43** · [E11b](#e11b) · Étant donné la liste par défaut, quand la personne consulte les domaines, alors ils sont verrouillés et ne se retirent pas (RF-CONT-07).
+- **CA-CONT-44** · [E11b](#e11b) · Étant donné un domaine ajouté par nom, ou par `*.domaine` pour ses sous-domaines, quand la personne le retire d'un clic, alors il disparaît de la liste, et tout domaine absent de la liste est refusé (RF-CONT-07).
+- **CA-CONT-45** · [E11b](#e11b) · Étant donné un accès refusé, quand la personne consulte les refus, alors chaque refus est visible avec l'heure, la tâche et le domaine, et « Autoriser ce domaine » l'ajoute à la liste sans relancer la tâche (RF-CONT-07).
+- **CA-CONT-46** · [E11b](#e11b) · Étant donné le filtrage par nom de domaine, quand la personne ouvre l'écran, alors l'avertissement reste affiché : un domaine autorisé reste une sortie possible pour un agent qui voudrait y envoyer des données (RF-CONT-07).
+- **CA-CONT-47** · [E11b](#e11b) · Étant donné une tâche terminée, quand la personne consulte son dossier temporaire, alors les copies de l'accès Claude et du .npmrc ont été supprimées avec lui, et les accès des intégrations et les réglages du poste n'ont jamais été transmis (RF-CONT-05).
+- **CA-CONT-48** · [E11b](#e11b) · Étant donné une tâche du worker, quand elle tourne, alors elle compte dans les limites de l'abonnement Claude du profil choisi (RF-CONT-12).
+- **CA-CONT-67** · [E11b](#e11b) · Étant donné plusieurs profils surveillés, quand la personne clique sur « Modifier » à côté de l'abonnement Claude, alors seuls les profils qui ont un accès sont proposés, chacun avec son compte ; le profil choisi s'affiche avec son compte et vaut pour les tâches suivantes (RF-CONT-12).
+- **CA-CONT-68** · [E11b](#e11b) · Étant donné un .npmrc au chemin choisi (`~/.npmrc` par défaut), quand une tâche démarre, alors elle en reçoit une copie en lecture seule, les domaines de ses registres sont autorisés d'office et listés par scope, et ses jetons ne s'affichent jamais ; un chemin relatif est refusé (RF-CONT-05).
+- **CA-CONT-69** · [E11b](#e11b) · Étant donné plusieurs comptes connectés à GitHub CLI sur le poste, quand la personne regarde le compte GitHub par défaut, alors c'est le compte actif de GitHub CLI tant qu'elle n'en choisit pas un autre parmi les comptes connectés ; ce compte sert à Bosco sur le poste et n'est jamais transmis à l'agent (RF-CONT-05).
+- **CA-CONT-91** · [E11b](#e11b) · Étant donné la lecture Jira et Confluence désactivée, ce qui est le cas par défaut, quand une tâche du worker démarre, alors son agent n'a aucun connecteur claude.ai ni serveur MCP, et `mcp-proxy.anthropic.com` n'est pas dans la liste des domaines (RF-CONT-14).
+- **CA-CONT-92** · [E11b](#e11b) · Étant donné la lecture activée, quand une tâche du worker démarre, alors son agent peut appeler les seuls outils de lecture du connecteur Atlassian (ticket, liens distants d'un ticket, recherche JQL, page, sous-pages, recherche CQL, sites accessibles) ; tout autre outil de ce connecteur, et tout autre connecteur, lui est refusé, et aucun accès n'est copié dans son conteneur (RF-CONT-14).
+- **CA-CONT-93** · [E11b](#e11b) · Étant donné la lecture activée, quand la personne consulte les domaines, alors `mcp-proxy.anthropic.com` figure dans la liste par défaut, verrouillé ; désactivée, il n'y figure plus (RF-CONT-07, RF-CONT-14).
+- **CA-CONT-94** · [E11b](#e11b) · Étant donné un agent qui lit un ticket, une page ou lance une recherche par le connecteur, quand la personne ouvre le journal de la tâche, alors chaque lecture y est notée avec ce qui a été lu (clé du ticket, page ou recherche) (RF-CONT-14).
+- **CA-CONT-95** · [E11b](#e11b) · Étant donné la lecture activée et un compte claude.ai sans connecteur Atlassian branché, quand une tâche démarre, alors le journal de la tâche dit que le connecteur est indisponible et la tâche continue sans lui (RF-CONT-14).
+- **CA-CONT-96** · [E11b](#e11b) · Étant donné l'interrupteur de lecture, quand la personne le change sur le poste, alors le choix vaut pour les tâches qui démarrent ensuite ; sur le téléphone, il est en lecture seule, et aucune session ni aucun agent ne peut le changer (RF-CONT-09, RF-CONT-14).
+
+##### E12a · Environnement de test d'un projet
+
+- **CA-CONT-49** · [E12a](#e12a) · Étant donné le projet et sa branche de départ (ici develop), quand la personne consulte l'écran, alors les services de test sont lus dans le fichier des services de test de cette branche, jamais dans celle d'une tâche non relue (RF-CONT-08).
+- **CA-CONT-50** · [E12a](#e12a) · Étant donné le choix « Automatique », quand les services sont lancés, alors ceux qui ont une image le sont, sauf l'application elle-même et les images exclues par défaut ; « Choisir » permet de cocher les services un à un et « Aucun » désactive les services de test (RF-CONT-08).
+- **CA-CONT-51** · [E12a](#e12a) · Étant donné des options de lancement retirées par sécurité, quand la personne consulte les services écartés, alors elle voit les ports publiés et les volumes nommés écartés, rien n'est publié sur le poste et les données sont jetables (RF-CONT-08).
+- **CA-CONT-52** · [E12a](#e12a) · Étant donné des services de test lancés, quand l'agent les joint, alors ils sont sur un réseau privé sans Internet, joints par leur nom (database, redis) et non par une adresse (RF-CONT-08).
+- **CA-CONT-53** · [E12a](#e12a) · Étant donné un service qui ne démarre pas à temps, quand la tâche est lancée, alors elle continue sans services, l'agent en est prévenu et l'échec n'est pas bloquant (RF-CONT-08).
+- **CA-CONT-54** · [E12a](#e12a) · Étant donné un projet sans image choisie, quand une tâche est lancée, alors l'image par défaut décrite dans [E11a](#e11a) s'applique (RF-CONT-06).
+
+##### E19b · Conteneurs en cours : redémarrer un service de test
+
+- **CA-CONT-77** · [E19b](#e19b) · Étant donné un service de test, quand la personne clique sur « Redémarrer », alors la confirmation nomme la tâche qui l'utilise et ce qu'elle perd ; « Garder le service » ferme sans rien faire ; un agent n'a pas d'action « Redémarrer ».
+- **CA-CONT-78** · [E19b](#e19b) · Étant donné la confirmation, quand la personne redémarre le service, alors il redémarre sans être recréé (ses données de test restent), sa ligne affiche « Redémarrage… » puis ses valeurs reviennent dès que sa vérification d'état répond, et le journal de la tâche note le redémarrage avec l'heure ; l'agent n'est pas prévenu.
+- **CA-CONT-79** · [E19b](#e19b) · Étant donné un service qui ne répond pas dans les 180 s après son redémarrage, quand l'attente se termine, alors sa ligne passe « En échec » et le journal de la tâche le note.
+
+##### E19d · Conteneurs en cours : restés après une tâche
+
+- **CA-CONT-83** · [E19d](#e19d) · Étant donné un conteneur dont la tâche est finie (validée, rejetée, en échec, annulée), resté après un arrêt brutal de Bosco ou une suppression qui a échoué, quand la personne ouvre le panneau, alors il figure en tête dans « Restés après leur tâche », avec l'heure de la prochaine suppression automatique.
+- **CA-CONT-84** · [E19d](#e19d) · Étant donné des conteneurs restés, quand Bosco démarre puis toutes les heures, alors il les supprime ; « Supprimer » et « Tout supprimer maintenant » les suppriment tout de suite, sans confirmation.
+- **CA-CONT-85** · [E19d](#e19d) · Étant donné des conteneurs restés, quand la personne lit les totaux, alors ils ne comptent ni dans le processeur, ni dans la mémoire, ni dans la capacité du worker, ni dans le résumé de la barre latérale ; seule la place prise sur le disque est indiquée.
 
 ## <a id="4-interface-et-identite-visuelle"></a>4. Interface et identité visuelle
 
@@ -2513,6 +3077,19 @@ Exigences NF-11 à NF-16. Agents sans droits, `no-new-privileges`, capacités re
 
 Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, sans facturation supplémentaire, dans ses limites.
 
+## <a id="9-evolutions"></a>9. Évolutions
+
+<!-- Produit existant découpé par fonctionnalités, sans estimation (requirements.json → "estimates": false) : ce qui reste à livrer, regroupé en évolutions. Chaque écran à livrer est cité par une évolution (check.mjs). Partie supprimée quand tous les écrans sont livrés. -->
+
+### <a id="91-retour-des-taches-et-du-worker"></a>9.1 Retour des tâches et du worker
+
+- **Objectif** : rendre les tâches et le worker, mis de côté le 17/11/2026 (DT-40, DT-43), en les faisant tourner sur le bac à sable d'une session (DT-37).
+- **Fonctionnalités** : Tâches, et les états qui en dépendent dans Sessions, Projets, groupes et contexte et Réglages.
+- **États à livrer** : Tâches : [E5a](#e5a), [E5b](#e5b), [E5c](#e5c), [E6a](#e6a), [E6b](#e6b), [E7a](#e7a), [E7b](#e7b), [E7c](#e7c), [E8a](#e8a), [E13a](#e13a), [E13b](#e13b), [E13c](#e13c), [E13d](#e13d) ; Sessions : [E2c](#e2c), [E2d](#e2d) ; Projets, groupes et contexte : [E10b](#e10b) ; Réglages : [E11b](#e11b), [E12a](#e12a), [E19b](#e19b), [E19d](#e19d).
+- **Règles touchées** : celles de la fonctionnalité Tâches (RF-TACH), et RF-CONT-05, RF-CONT-08, RF-CONT-12 et RF-CONT-14, mises de côté avec elles.
+- **Où elle en est** : specs rétablies en brouillon (reprises de la PR brouillon fpasquet/specs#21, dépôt supprimé), à retravailler : la session S4, l'état « À relire » et la source « worker » restent à reprendre sur un bac à sable de session. Code : PR brouillon fpasquet/bosco#48.
+- **Critères de fin** : les états ci-dessus livrés ou retirés, leurs critères CA couverts par des tests, et la partie « mis de côté » vide.
+
 ## <a id="10-risques-et-points-ouverts"></a>10. Risques et points ouverts
 
 ### <a id="101-risques"></a>10.1 Risques
@@ -2542,6 +3119,7 @@ Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, san
 | Fonctionnalité | Question | Recommandé | À trancher par | Écrans |
 |---|---|---|---|---|
 | Sessions | Comment relire les modifications d'une session (diff des fichiers, branche d'un bac à sable) ? L'écran qui les montrait (E2c) est parti avec les tâches, et « Voir le diff » avec lui. | Un onglet « Modifications » sur le détail d'une session, à côté du fil, comme pour une tâche : fichiers modifiés et diff, projet par projet pour une session à plusieurs projets ; à maquetter dans une prochaine itération. | Toi | [E2j](#e2j), [E2k](#e2k) |
+| Tâches | Le formulaire dit deux fois ce qui retient une tâche : « Partira quand T-12 sera validée » dans le récapitulatif, puis « Départ dès que les préalables sont validées, s'il y a de la place » dans la ligne du bas. Faut-il fusionner les deux ? | Garder « Partira quand… » dans le récapitulatif, et ne laisser à la ligne du bas que la place dans le worker : « S'il y a de la place · maintenant : 0 / 4 agents, 28 Go disponibles ». | Toi | [E6a](#e6a) |
 
 ## <a id="11-annexes"></a>11. Annexes
 
@@ -2550,12 +3128,18 @@ Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, san
 | Fonctionnalité | Écran | Titre | États | Implémentation | Specs |
 |---|---|---|---|---|---|
 | Sessions | E1 | Vue d'ensemble | [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E1f](#e1f), [E1g](#e1g) | Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` |
-| Sessions | E2 | Détail d'une session | [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` |
+| Sessions | E2 | Détail d'une session | [E2c](#e2c), [E2d](#e2d), [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` |
 | Sessions | E3 | Historique | [E3a](#e3a), [E3b](#e3b) | Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` |
 | Sessions | E15 | Notifications | [E15a](#e15a), [E15b](#e15b), [E15c](#e15c) | Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` |
 | Sessions | E16 | Nouvelle session | [E16a](#e16a), [E16b](#e16b), [E16c](#e16c), [E16d](#e16d), [E16e](#e16e) | Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` |
 | Sessions | E23 | Usage | [E23a](#e23a), [E23b](#e23b) | Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` |
+| Tâches | E5 | File de tâches | [E5a](#e5a), [E5b](#e5b), [E5c](#e5c) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e5.html) · `taches/e5.html` |
+| Tâches | E6 | Nouvelle tâche | [E6a](#e6a), [E6b](#e6b) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : modèle et effort ne se choisissent pas encore.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e6.html) · `taches/e6.html` |
+| Tâches | E7 | Revue d'une tâche | [E7a](#e7a), [E7b](#e7b), [E7c](#e7c) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écarts à reprendre au retour : « Voir le texte transmis » déplie le texte dans le fil au lieu d'ouvrir E9f ; pas de puces de contexte sur la consigne ; sur le téléphone, la revue se lit en une colonne, sans onglets ; le lien de la PR ne rejoint pas encore la session.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e7.html) · `taches/e7.html` |
+| Tâches | E8 | Droits des agents | [E8a](#e8a) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : l'effort n'est pas réglable.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e8.html) · `taches/e8.html` |
+| Tâches | E13 | Détail d'une tâche | [E13a](#e13a), [E13b](#e13b), [E13c](#e13c), [E13d](#e13d) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e13.html) · `taches/e13.html` |
 | Projets, groupes et contexte | E20 | Projets | [E20a](#e20a), [E20b](#e20b), [E20c](#e20c), [E20d](#e20d) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` |
+| Projets, groupes et contexte | E10 | Liens d'une tâche | [E10b](#e10b) | Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e10.html) · `contexte/e10.html` |
 | Projets, groupes et contexte | E21 | Page d'un projet | [E21c](#e21c), [E21a](#e21a), [E21b](#e21b) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` |
 | Projets, groupes et contexte | E22 | Page d'un groupe | [E22d](#e22d), [E22a](#e22a), [E22b](#e22b), [E22c](#e22c) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` |
 | Projets, groupes et contexte | E9 | Contexte d'un projet | [E9a](#e9a), [E9b](#e9b), [E9c](#e9c), [E9d](#e9d), [E9e](#e9e), [E9f](#e9f) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` |
@@ -2563,8 +3147,9 @@ Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, san
 | Applications | E17 | Application desktop | [E17a](#e17a), [E17b](#e17b), [E17c](#e17c), [E17d](#e17d) | Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.) | [specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` |
 | Applications | E18 | Application Android | [E18a](#e18a), [E18b](#e18b), [E18c](#e18c), [E18d](#e18d) | Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.) | [specs](https://specs.bosco.suitebase.dev/ui/apps/e18.html) · `apps/e18.html` |
 | Réglages | E4 | Sources, téléphone et données | [E4a](#e4a), [E4b](#e4b), [E4c](#e4c), [E4d](#e4d), [E4f](#e4f), [E4g](#e4g), [E4h](#e4h), [E4i](#e4i), [E4j](#e4j), [E4k](#e4k) | Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` |
-| Réglages | E11 | Bac à sable et abonnement | [E11a](#e11a), [E11c](#e11c) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` |
-| Réglages | E19 | Conteneurs en cours | [E19a](#e19a), [E19c](#e19c) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` |
+| Réglages | E11 | Bac à sable et abonnement | [E11b](#e11b), [E11a](#e11a), [E11c](#e11c) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` |
+| Réglages | E19 | Conteneurs en cours | [E19b](#e19b), [E19d](#e19d), [E19a](#e19a), [E19c](#e19c) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` |
+| Réglages | E12 | Environnement de test | [E12a](#e12a) | Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e12.html) · `reglages/e12.html` |
 
 ### <a id="112-decisions-produit"></a>11.2 Décisions produit
 
@@ -2591,175 +3176,3 @@ Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, san
 | 18/11/2026 | Versions publiées par un workflow Release, en stable ou en bêta, avec un journal des versions ; onglet À propos, version plus récente signalée, AppImage qui se met à jour seule (DT-49) |
 | 19/11/2026 | Chaque session choisit la branche ou le worktree de chaque projet, la branche active par défaut ; sur le poste, une autre branche reçoit son worktree plutôt que de changer la branche du dossier du projet (DT-50) |
 | 19/11/2026 | Sans choix, le modèle et l'effort d'une nouvelle session affichent « Défaut : … » et leur menu coche cette option, l'origine passant dessous ; la page d'un profil dit « Défaut : … » à la place de « Celui du profil Claude Code » (demande de l'utilisateur) |
-
-### <a id="113-identifiants-mis-de-cote-avec-les-taches"></a>11.3 Identifiants mis de côté avec les tâches
-
-Les tâches et le worker sont sortis des specs le 17/11/2026 (DT-43). Leurs règles et leurs critères ne s'appliquent plus, mais leurs identifiants restent réservés : le code et les tests en citent encore une partie. La branche `docs/tasks-return` du dépôt de specs (PR brouillon) les rétablit.
-
-#### Règles du lot Tâches
-
-- ~~**RF-TACH-01** · **1. Une tâche a un dépôt, une consigne et un mode** : Worker (sans terminal, dans une copie jetable du dépôt, sur une branche dédiée rapatriée dans le dépôt à la fin) ou Ma session (elle attend qu'une session Claude Code interactive la prenne, dans le dépôt, sous tes yeux). Un lien de contexte (ticket, PR, décision) est facultatif.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-02** · **2. Une tâche a un seul état** : En file, Bloquée (attend ses préalables), En attente d'une session (mode Ma session), En cours, À relire, Validée, Rejetée, En échec, Annulée.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-03** · **3. Une tâche peut attendre d'autres tâches**, de n'importe quel dépôt : elle part quand **toutes** ses préalables sont validées. Une préalable en échec, rejetée ou annulée fait échouer celles qui l'attendent, en cascade. On ne peut pas attendre une tâche déjà en échec.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-04** · **4. Même dépôt : la suite part du travail précédent**. Si une seule préalable du même dépôt n'est pas encore fusionnée, la tâche part de sa branche ; s'il y en a plusieurs, elle attend leur fusion. Dans un autre dépôt, seul l'ordre compte.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-05** · **5. Les garde-fous se resserrent de haut en bas, et le quota de l'abonnement protège tes sessions** : réglages généraux, puis dépôt, puis tâche. Une tâche peut restreindre les outils de son dépôt, jamais les dépasser ; le nombre de tours est un plafond de sécurité, 200 par défaut, réglé dans les droits (général, puis dépôt). Le dépôt fixe aussi combien d'agents travaillent en même temps. Le worker ne lance une tâche que s'il lui reste une place, assez de mémoire, et si l'abonnement Claude de la tâche reste sous ses seuils d'attente : 50 % de la fenêtre de 5 h et 70 % de la semaine par défaut. Au-delà des seuils d'arrêt (80 % et 90 % par défaut), l'agent en cours s'arrête et la tâche passe en échec, relançable. Les seuils se règlent une fois, dans l'isolation du worker, et valent pour toutes les tâches. Il n'y a plus de budget en dollars : le coût reste affiché, comme une estimation. Ces garde-fous ne valent que pour le worker : en mode Ma session, ce sont les réglages de la session qui s'appliquent.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-06** · **6. Rien n'est fusionné sans toi** : valider une tâche débloque les suivantes, mais Bosco ne fusionne jamais. Selon le réglage du dépôt, la validation peut aussi **pousser la branche et ouvrir une PR en brouillon** : Jamais (par défaut), Demander à chaque fois ou Toujours. Seule la branche de la tâche est poussée, jamais la branche principale, avec git et GitHub CLI du poste : l'ouverture de PR est réservée aux dépôts GitHub.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-07** · **7. Une tâche peut être annulée à tout moment** : le worker arrête l'agent en quelques secondes ; une session interactive est prévenue qu'elle doit s'arrêter.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-08** · **8. Une tâche se modifie tant qu'elle n'a pas démarré, et se relance après un échec** : la relance repart de sa branche ou de zéro, avec un budget revu si besoin. Annuler une tâche fait échouer celles qui l'attendent, après confirmation.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-09** · **9. Un ticket GitHub peut tenir lieu de consigne** : une tâche liée à un ticket GitHub n'a pas besoin de consigne écrite. Bosco lit le ticket au lancement et le transmet à l'agent comme consigne ; la copie transmise est gardée dans le journal de la tâche, même si le ticket change ensuite. Sans ticket, la consigne reste obligatoire.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-- ~~**RF-TACH-10** · **10. Une tâche se lit comme une session** : une tâche est une session de Claude Code avec une consigne, un contexte, des garde-fous et une revue. Son écran est celui d'une session : la consigne transmise ouvre le fil, puis tout ce que fait l'agent jusqu'à son compte rendu ; la tâche (préalables, garde-fous, consommation, ressources, suites, journal) est à droite (E13, E7). Pendant le travail, l'agent du worker travaille seul : on peut annuler la tâche, pas lui écrire. Une fois la tâche à relire, on peut lui écrire : le message relance un tour dans la même conversation, sur la même branche, dans le budget et les tours qui restent ; « Rejeter » abandonne la tâche. Une tâche en mode Ma session montre le fil de la session qui l'a prise. La session d'une tâche, ouverte depuis la vue d'ensemble ou l'historique, mène à l'écran de la tâche.~~ Mise de côté avec les tâches (17/11/2026, DT-43).
-
-#### Critères
-
-- ~~**CA-SESS-38** · E2c · Étant donné une session sans terminal qui se termine, quand elle passe À relire, alors son compte rendu, les fichiers modifiés et un diff apparaissent, avec lignes ajoutées en vert, retirées en rouge et numéro de ligne.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-39** · E2c · Étant donné une session À relire liée à une tâche, quand la personne clique sur « Ouvrir la revue », alors la revue de la tâche T-12 (E7a) s'ouvre et « Marquer comme relue » n'est pas proposé.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-40** · E2c · Étant donné une session À relire sans tâche, quand la personne clique sur « Marquer comme relue », alors la session passe Terminée, quitte la vue d'ensemble et reste consultable dans l'historique (E3a).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-41** · E2c · Étant donné l'onglet Usage, quand la personne le consulte, alors il montre les tokens par type (entrée, sortie, cache lu, cache écrit), le coût estimé au tarif public et la durée (RF-SESS-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-42** · E2c · Étant donné une session interactive close, quand la personne clique sur « Copier la reprise », alors la commande est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso, et pour une session du worker c'est bosco resume ; sur téléphone, la copie n'existe pas (RF-SESS-09).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-43** · E2d · Étant donné une session du worker en échec, quand la personne ouvre son détail, alors un bandeau en tête donne la raison de l'arrêt (quota de l’abonnement atteint, nombre de tours atteint, limite de l'abonnement Claude atteinte, erreur de l'agent, interruption par toi, session coupée) et le fil reste entier jusqu'à la ligne d'arrêt.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-44** · E2d · Étant donné un refus de sortie réseau pendant la session, quand la personne lit le fil, alors il est signalé à l'heure où il s'est produit avec un lien vers la liste des domaines autorisés (E11b).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-45** · E2d · Étant donné une session du worker en échec, quand la personne clique sur « Voir la tâche », alors la tâche T-9 (E13b) s'ouvre ; une session interactive en échec n'a pas ce bouton et n'a que « Copier la reprise ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-SESS-46** · E2d · Étant donné une session en échec que Claude Code n'a pas encore effacée, quand la personne clique sur « Copier la reprise », alors la commande de reprise est copiée ; une session effacée par Claude Code ne se reprend plus (RF-SESS-09, RF-SESS-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-29** · E10a · Étant donné les intégrations GitHub, Jira et Confluence, quand la personne ouvre l'écran, alors chaque ligne indique ce qui est reconnu et lu dans un lien (titre, état, auteur ou responsable, selon le service) et le nombre de liens déjà ajoutés aux tâches, sessions et décisions (RF-CONT-04).~~ Retiré (16/11/2026, Bosco ne lit plus Jira ni Confluence ; remplacé par CA-CONT-88).
-- ~~**CA-CONT-30** · E10a · Étant donné une connexion Confluence en échec, quand la personne ouvre l'écran, alors la ligne passe en erreur avec la cause et la conséquence : 3 liens Confluence ne sont plus rafraîchis mais restent affichés avec leurs dernières informations connues, « Renouveler le jeton » est proposé et le reste continue de fonctionner (RF-CONT-04).~~ Retiré (16/11/2026, plus de jeton Jira ni Confluence ; remplacé par CA-CONT-89).
-- ~~**CA-CONT-31** · E10a · Étant donné des liens rafraîchis toutes les heures, quand la personne clique sur « Rafraîchir maintenant », alors la lecture est relancée sans attendre, et un lien dont les informations ne peuvent pas être lues est gardé tel quel, avec son adresse (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
-- ~~**CA-CONT-32** · E10a · Étant donné l'adresse d'un service non configuré ou inconnu, quand elle est ajoutée, alors elle est acceptée et gardée avec le titre de la page seulement, sans état ni auteur (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
-- ~~**CA-CONT-33** · E10a · Étant donné les accès aux intégrations, quand un agent est lancé, alors il ne reçoit que le titre, l'état et l'adresse d'un lien et jamais les accès, et aucune session ni aucun agent ne peut modifier ces réglages (RF-CONT-05, RF-CONT-09).~~ Retiré (16/11/2026, écran E10a retiré).
-- ~~**CA-CONT-88** · E10a · Étant donné les intégrations, quand la personne ouvre l'écran, alors la ligne GitHub indique ce qui est lu dans un lien (titre, état, auteur) et le nombre de liens, et une ligne « Jira et Confluence » dit qu'ils sont reconnus à leur adresse et lus par les agents, avec le nombre de liens et un renvoi à la lecture par les agents (E11b), sans connexion ni jeton à régler (RF-CONT-04, RF-CONT-14).~~ Retiré (16/11/2026, écran E10a retiré).
-- ~~**CA-CONT-89** · E10a · Étant donné la connexion GitHub en échec (GitHub CLI déconnecté), quand la personne ouvre l'écran, alors la ligne passe en erreur avec la cause et la conséquence, et les liens GitHub restent affichés avec leurs dernières informations connues (RF-CONT-04).~~ Retiré (16/11/2026, écran E10a retiré).
-- ~~**CA-CONT-34** · E10b · Étant donné une adresse GitHub, Jira ou Confluence collée, quand la personne la saisit, alors le service est reconnu et affiché avant l'ajout (RF-CONT-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-35** · E10b · Étant donné une adresse non reconnue, quand la personne l'ajoute, alors le lien est ajouté avec le titre de la page seulement (RF-CONT-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-36** · E10b · Étant donné un lien ajouté, quand la personne consulte la liste, alors elle voit pour chaque lien le titre, l'état, l'auteur ou responsable et l'heure de la dernière lecture, relues toutes les heures (RF-CONT-04).~~ Retiré (16/11/2026, les liens Jira et Confluence ne sont plus lus par Bosco ; remplacé par CA-CONT-90).
-- ~~**CA-CONT-37** · E10b · Étant donné un lien dont l'intégration est en erreur, quand la personne consulte la liste, alors il reste dans la liste, signalé « Non rafraîchi », avec ses dernières informations connues, et le renvoi mène aux connexions (E10a) (RF-CONT-04).~~ Retiré (16/11/2026, le renvoi mène au compte GitHub ; remplacé par CA-CONT-97).
-- ~~**CA-CONT-38** · E10b · Étant donné un lien retiré par la croix, quand la personne confirme le retrait, alors il n'est supprimé que de cette tâche, et l'agent reçoit les liens avec sa consigne : titre, état et adresse, sans le contenu des pages ni les accès aux intégrations (RF-CONT-01, RF-CONT-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-90** · E10b · Étant donné des liens ajoutés, quand la personne consulte la liste, alors un lien GitHub montre son titre, son état, son auteur et l'heure de la dernière lecture, relues toutes les heures ; un ticket Jira (site `*.atlassian.net`, `/browse/CLÉ`) montre sa clé, et une page Confluence (`/wiki/`) le titre tiré de son adresse, ou l'adresse, tous deux marqués « Lu par l'agent », sans état ni lecture par Bosco (RF-CONT-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-97** · E10b · Étant donné un lien GitHub dont la lecture échoue (GitHub CLI déconnecté), quand la personne consulte la liste, alors il reste dans la liste, signalé « Non rafraîchi » avec la cause et ses dernières informations connues, et le renvoi mène au compte GitHub par défaut (E11b) (RF-CONT-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-43** · E11b · Étant donné la liste par défaut, quand la personne consulte les domaines, alors ils sont verrouillés et ne se retirent pas (RF-CONT-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-44** · E11b · Étant donné un domaine ajouté par nom, ou par `*.domaine` pour ses sous-domaines, quand la personne le retire d'un clic, alors il disparaît de la liste, et tout domaine absent de la liste est refusé (RF-CONT-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-45** · E11b · Étant donné un accès refusé, quand la personne consulte les refus, alors chaque refus est visible avec l'heure, la tâche et le domaine, et « Autoriser ce domaine » l'ajoute à la liste sans relancer la tâche (RF-CONT-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-46** · E11b · Étant donné le filtrage par nom de domaine, quand la personne ouvre l'écran, alors l'avertissement reste affiché : un domaine autorisé reste une sortie possible pour un agent qui voudrait y envoyer des données (RF-CONT-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-47** · E11b · Étant donné une tâche terminée, quand la personne consulte son dossier temporaire, alors les copies de l'accès Claude et du .npmrc ont été supprimées avec lui, et les accès des intégrations et les réglages du poste n'ont jamais été transmis (RF-CONT-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-48** · E11b · Étant donné une tâche du worker, quand elle tourne, alors elle compte dans les limites de l'abonnement Claude du profil choisi (RF-CONT-12).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-67** · E11b · Étant donné plusieurs profils surveillés, quand la personne clique sur « Modifier » à côté de l'abonnement Claude, alors seuls les profils qui ont un accès sont proposés, chacun avec son compte ; le profil choisi s'affiche avec son compte et vaut pour les tâches suivantes (RF-CONT-12).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-68** · E11b · Étant donné un .npmrc au chemin choisi (`~/.npmrc` par défaut), quand une tâche démarre, alors elle en reçoit une copie en lecture seule, les domaines de ses registres sont autorisés d'office et listés par scope, et ses jetons ne s'affichent jamais ; un chemin relatif est refusé (RF-CONT-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-69** · E11b · Étant donné plusieurs comptes connectés à GitHub CLI sur le poste, quand la personne regarde le compte GitHub par défaut, alors c'est le compte actif de GitHub CLI tant qu'elle n'en choisit pas un autre parmi les comptes connectés ; ce compte sert à Bosco sur le poste et n'est jamais transmis à l'agent (RF-CONT-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-91** · E11b · Étant donné la lecture Jira et Confluence désactivée, ce qui est le cas par défaut, quand une tâche du worker démarre, alors son agent n'a aucun connecteur claude.ai ni serveur MCP, et `mcp-proxy.anthropic.com` n'est pas dans la liste des domaines (RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-92** · E11b · Étant donné la lecture activée, quand une tâche du worker démarre, alors son agent peut appeler les seuls outils de lecture du connecteur Atlassian (ticket, liens distants d'un ticket, recherche JQL, page, sous-pages, recherche CQL, sites accessibles) ; tout autre outil de ce connecteur, et tout autre connecteur, lui est refusé, et aucun accès n'est copié dans son conteneur (RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-93** · E11b · Étant donné la lecture activée, quand la personne consulte les domaines, alors `mcp-proxy.anthropic.com` figure dans la liste par défaut, verrouillé ; désactivée, il n'y figure plus (RF-CONT-07, RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-94** · E11b · Étant donné un agent qui lit un ticket, une page ou lance une recherche par le connecteur, quand la personne ouvre le journal de la tâche, alors chaque lecture y est notée avec ce qui a été lu (clé du ticket, page ou recherche) (RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-95** · E11b · Étant donné la lecture activée et un compte claude.ai sans connecteur Atlassian branché, quand une tâche démarre, alors le journal de la tâche dit que le connecteur est indisponible et la tâche continue sans lui (RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-96** · E11b · Étant donné l'interrupteur de lecture, quand la personne le change sur le poste, alors le choix vaut pour les tâches qui démarrent ensuite ; sur le téléphone, il est en lecture seule, et aucune session ni aucun agent ne peut le changer (RF-CONT-09, RF-CONT-14).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-49** · E12a · Étant donné le projet et sa branche de départ (ici develop), quand la personne consulte l'écran, alors les services de test sont lus dans le fichier des services de test de cette branche, jamais dans celle d'une tâche non relue (RF-CONT-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-50** · E12a · Étant donné le choix « Automatique », quand les services sont lancés, alors ceux qui ont une image le sont, sauf l'application elle-même et les images exclues par défaut ; « Choisir » permet de cocher les services un à un et « Aucun » désactive les services de test (RF-CONT-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-51** · E12a · Étant donné des options de lancement retirées par sécurité, quand la personne consulte les services écartés, alors elle voit les ports publiés et les volumes nommés écartés, rien n'est publié sur le poste et les données sont jetables (RF-CONT-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-52** · E12a · Étant donné des services de test lancés, quand l'agent les joint, alors ils sont sur un réseau privé sans Internet, joints par leur nom (database, rabbitmq) et non par une adresse (RF-CONT-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-53** · E12a · Étant donné un service qui ne démarre pas à temps, quand la tâche est lancée, alors elle continue sans services, l'agent en est prévenu et l'échec n'est pas bloquant (RF-CONT-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-54** · E12a · Étant donné un projet sans image choisie, quand une tâche est lancée, alors l'image par défaut décrite dans E11a s'applique (RF-CONT-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-77** · E19b · Étant donné un service de test, quand la personne clique sur « Redémarrer », alors la confirmation nomme la tâche qui l'utilise et ce qu'elle perd ; « Garder le service » ferme sans rien faire ; un agent n'a pas d'action « Redémarrer ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-78** · E19b · Étant donné la confirmation, quand la personne redémarre le service, alors il redémarre sans être recréé (ses données de test restent), sa ligne affiche « Redémarrage… » puis ses valeurs reviennent dès que sa vérification d'état répond, et le journal de la tâche note le redémarrage avec l'heure ; l'agent n'est pas prévenu.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-79** · E19b · Étant donné un service qui ne répond pas dans les 180 s après son redémarrage, quand l'attente se termine, alors sa ligne passe « En échec » et le journal de la tâche le note.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-83** · E19d · Étant donné un conteneur dont la tâche est finie (validée, rejetée, en échec, annulée), resté après un arrêt brutal de Bosco ou une suppression qui a échoué, quand la personne ouvre le panneau, alors il figure en tête dans « Restés après leur tâche », avec l'heure de la prochaine suppression automatique.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-84** · E19d · Étant donné des conteneurs restés, quand Bosco démarre puis toutes les heures, alors il les supprime ; « Supprimer » et « Tout supprimer maintenant » les suppriment tout de suite, sans confirmation.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-CONT-85** · E19d · Étant donné des conteneurs restés, quand la personne lit les totaux, alors ils ne comptent ni dans le processeur, ni dans la mémoire, ni dans la capacité du worker, ni dans le résumé de la barre latérale ; seule la place prise sur le disque est indiquée.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-01** · E5a · Étant donné qu'aucune tâche n'existe, quand la personne ouvre l'entrée « Tâches » de la navigation, alors l'écran explique en une phrase à quoi servent les tâches, présente les deux modes Worker et Ma session et propose « Nouvelle tâche » (RF-TACH-01).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-02** · E5a · Étant donné que Docker ou l'accès à l'abonnement Claude manque, quand la personne consulte les deux modes, alors le mode Worker est grisé et la carte renvoie vers l'isolation du worker pour le régler.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-03** · E5a · Étant donné qu'une session Claude Code crée une tâche, quand la personne consulte la file, alors la tâche apparaît avec la mention « créée par une session » et passe par les mêmes droits que les autres.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-04** · E5a · Étant donné un dépôt qui n'a pas ses propres droits, quand une tâche y est créée, alors les réglages généraux s'appliquent et un lien ouvre les droits des agents (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-05** · E5b · Étant donné plusieurs tâches dans des états différents, quand la personne ouvre la file, alors elles sont triées ainsi : à relire, en attente d'une session, en cours, en file, bloquées, puis la plus ancienne en premier.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-06** · E5b · Étant donné 4 agents déjà au travail, tous dépôts confondus, ou une mémoire libre insuffisante, quand une tâche est prête, alors elle reste « En file » avec la raison et part dès qu'une place et assez de mémoire se libèrent (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-07** · E5b · Étant donné un dépôt qui fixe sa propre limite d'agents simultanés (1 pour api-tarifs), quand une tâche de ce dépôt est prête alors qu'un agent y travaille déjà, alors elle attend une place (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-08** · E5b · Étant donné une tâche qui attend d'autres tâches, quand la personne lit « Attend », alors chaque préalable est listée avec son état et la tâche ne part que lorsque toutes sont validées (RF-TACH-03).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-09** · E5b · Étant donné une préalable en échec, rejetée ou annulée, quand la file est affichée, alors la tâche qui l'attend est « En échec » avec le motif « Préalable T-… en échec », et celles qui l'attendent aussi (RF-TACH-03).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-10** · E5b · Étant donné une tâche du même dépôt que sa préalable non fusionnée, quand la personne survole la tâche, alors sa chaîne est mise en évidence dans l'enchaînement et la tâche partira de la branche de la préalable, alors que pour une préalable d'un autre dépôt seul l'ordre compte (RF-TACH-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-11** · E5b · Étant donné une tâche « Ma session » en attente, quand la personne demande dans une session Claude Code, dans le bon dépôt, « prends la prochaine tâche Bosco », alors la session reçoit la consigne et le contexte, ses étapes sont visibles en direct, la tâche passe « À relire » à sa clôture, et deux sessions ne prennent jamais la même tâche (RF-TACH-01).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-12** · E5b · Étant donné une tâche « Ma session » sur mobile, quand la personne l'affiche, alors la mention « À prendre depuis Claude Code sur le poste » est visible et la tâche ne peut pas être prise depuis le téléphone.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-13** · E5b · Étant donné une tâche à relire, quand la personne clique sur « Relire », alors la revue de la tâche s'ouvre directement ; un clic sur toute autre ligne ouvre le détail de la tâche.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-14** · E5c · Étant donné que Docker ne répond plus, quand la personne ouvre la file, alors un bandeau le dit, l'indicateur du haut est rouge et les tâches du worker restent en file ou bloquées avec la raison « Worker indisponible », sans rien perdre.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-15** · E5c · Étant donné que l'accès à l'abonnement Claude manque, quand la personne ouvre la file, alors les tâches du worker attendent avec la même raison « Worker indisponible ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-16** · E5c · Étant donné le bandeau « Worker indisponible », quand Docker répond de nouveau ou que la personne clique sur « Réessayer », alors le bandeau disparaît et les tâches prêtes partent selon la place et la mémoire (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-17** · E5c · Étant donné que Docker est indisponible, quand la personne utilise les tâches « Ma session », « Relire » et « Valider », alors ces actions restent possibles.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-18** · E5c · Étant donné une tâche en cours au moment de la coupure de Docker, quand la personne ouvre la file, alors la tâche est « En échec » avec le motif « Docker ne répond pas », visible dans l'onglet Échecs, et se relance depuis son détail une fois Docker revenu.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-73** · E5b · Étant donné des tâches actives liées, quand la personne lit l'enchaînement, alors une flèche va de chaque préalable à la tâche qui l'attend (T-15 en reçoit deux, de T-13 et de T-14), les tâches sont rangées seules de haut en bas sans se chevaucher, et « même branche » est écrit sur la flèche d'une préalable du même dépôt pas encore fusionnée (RF-TACH-03, RF-TACH-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-74** · E5b · Étant donné l'enchaînement, quand la personne fait glisser le dessin, zoome à la molette ou avec + et −, ou clique sur « Recentrer », alors le dessin se déplace, change d'échelle ou remet toutes les tâches en vue comme à l'ouverture de la page ; les tâches elles-mêmes ne se déplacent pas à la main.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-75** · E5b · Étant donné une tâche du dessin de l'enchaînement, quand la personne clique dessus, alors son détail s'ouvre (E13a).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-76** · E5b · Étant donné qu'un agent du worker travaille, quand la personne clique sur l'indicateur du worker, alors le panneau des conteneurs s'ouvre (E19a).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-77** · E5c · Étant donné que Docker ne répond pas, quand la personne lit l'enchaînement, alors il est dessiné comme en E5b et son résumé dit qu'une tâche débloquée ne partira qu'au retour de Docker.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-83** · E5b · Étant donné un enchaînement plus large que son cadre, quand la personne ouvre la file, alors le cadre prend la hauteur du dessin, qui ne se réduit pas au point de rendre les tâches illisibles et se parcourt en le déplaçant ; au survol d'une ligne de la liste, les tâches hors de sa chaîne et leurs flèches s'estompent, sans perdre le contraste de leur texte (RF-TACH-03, NF-18).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-19** · E6a · Étant donné le formulaire de nouvelle tâche, quand la personne choisit le dépôt, alors seuls les dépôts des sources surveillées sont proposés et le dossier de travail, facultatif, vaut par défaut la racine du dépôt.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-20** · E6a · Étant donné le formulaire, quand la personne choisit un mode, alors elle ne peut en choisir qu'un par tâche : Worker (sans terminal, dans une copie jetable du dépôt) ou Ma session (la tâche attend qu'une session Claude Code la prenne) (RF-TACH-01).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-21** · E6a · Étant donné une préalable du même dépôt pas encore fusionnée, quand la personne la sélectionne, alors la tâche partira de sa branche et le champ « Branche de départ » est grisé ; sans telle préalable, la tâche part de la branche principale du dépôt (RF-TACH-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-22** · E6a · Étant donné des préalables de n'importe quel dépôt, quand la personne les sélectionne, alors la tâche partira quand toutes seront validées (RF-TACH-03).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-23** · E6a · Étant donné le mode Worker, quand la personne règle les garde-fous, alors elle peut restreindre les outils, le budget et le nombre de tours du dépôt sans les dépasser, et le modèle et l'effort sont hérités tant qu'elle n'en choisit pas d'autres (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget ni de tours dans le formulaire : remplacé par CA-TACH-96).
-- ~~**CA-TACH-24** · E6a · Étant donné le mode « Ma session » choisi, quand la personne regarde le formulaire, alors le bloc Garde-fous disparaît, remplacé par « Les réglages de ta session s'appliquent. » (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-25** · E6a · Étant donné un lien de contexte (ticket, PR, décision) renseigné, quand la tâche part, alors il est transmis à l'agent avec la consigne ; il reste facultatif (RF-TACH-01).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-26** · E6a · Étant donné le formulaire, quand la personne cherche à programmer une heure de départ, alors aucune programmation n'est proposée et la tâche part dès que ses conditions sont remplies.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-27** · E6b · Étant donné un budget au-dessus du plafond du dépôt, quand la personne clique sur « Créer la tâche », alors le message donne le plafond et les deux issues : corriger la valeur ou relever le plafond dans les droits du dépôt (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget en dollars).
-- ~~**CA-TACH-28** · E6b · Étant donné un outil que le dépôt n'autorise pas, quand la personne clique sur « Créer la tâche », alors l'outil est refusé et le message cite ce que le dépôt autorise (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-29** · E6b · Étant donné une préalable déjà en échec, quand la personne clique sur « Créer la tâche », alors le message demande de la relancer ou de retirer la préalable (RF-TACH-03).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-30** · E6b · Étant donné un formulaire avec des erreurs, quand la personne clique sur « Créer la tâche », alors un bandeau récapitule les erreurs avec un renvoi vers chaque champ, le focus se place sur le premier champ en erreur et « Créer la tâche » reste actif pour relancer la vérification.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-31** · E6b · Étant donné des droits du dépôt resserrés depuis la création de la tâche, quand elle se lance, alors le surplus est écarté et noté dans le journal de la tâche.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-78** · E6a · Étant donné le formulaire, quand la personne le lit, alors la ligne du bas dit ce qui retiendra la tâche (ses préalables, puis une place dans le worker : plafond d'agents du worker et du dépôt, mémoire au-delà de la marge gardée libre) avec la capacité du moment (« maintenant : 0 / 4 agents, 28 Go disponibles ») ; sur mobile, « Après T-12, s'il y a de la place · maintenant 0 / 4 agents ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-84** · E6a · Étant donné une tâche liée à un ticket GitHub, quand la personne la crée sans consigne, alors la tâche est acceptée et l'agent reçoit le contenu du ticket comme consigne ; sans ticket lié, la consigne reste obligatoire (RF-TACH-09).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-85** · E6a · Étant donné une tâche lancée avec un ticket GitHub pour consigne, quand le ticket change ensuite, alors le journal de la tâche garde la copie transmise à l'agent au lancement (RF-TACH-09).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-32** · E7a · Étant donné une tâche du worker à relire, quand la personne ouvre la revue, alors la consigne (repliée sur deux lignes) et le compte rendu de l'agent sont côte à côte, le point « À vérifier » est en gras, suivis des fichiers modifiés, du diff et des tests.~~ Retiré (16/11/2026, la revue montre le fil de l'agent : remplacé par CA-TACH-86 et CA-TACH-87).
-- ~~**CA-TACH-33** · E7a · Étant donné le diff, quand la personne le lit, alors il est calculé depuis le point de départ de la branche, avec les lignes ajoutées en vert et retirées en rouge, et le résultat des tests est celui que l'agent déclare : Bosco ne relance pas les tests.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-34** · E7a · Étant donné la colonne de droite, quand la personne la lit, alors la consommation est rapportée au budget et au nombre de tours prévus, et le coût est une estimation au tarif public (RF-TACH-05).~~ Retiré (16/11/2026, la consommation se lit sans budget : remplacé par CA-TACH-97).
-- ~~**CA-TACH-35** · E7a · Étant donné une tâche à relire dont d'autres tâches dépendent, quand la personne la valide, alors les tâches suivantes sont débloquées (T-13 part tout de suite sur la branche de T-12, T-15 attend encore T-14) et la session de la tâche passe « Terminée » (RF-TACH-03, RF-TACH-04, RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-36** · E7a · Étant donné un dépôt réglé sur « Jamais », quand la personne clique sur « Valider », alors la tâche est validée sans question et rien n'est poussé ; Bosco ne fusionne jamais et la commande de fusion reste à copier (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-37** · E7a · Étant donné un dépôt réglé sur « Demander à chaque fois », quand la personne clique sur « Valider », alors la confirmation de validation s'ouvre (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-38** · E7a · Étant donné la revue, quand la personne clique sur « Rejeter », alors la fenêtre de rejet avec un motif s'ouvre ; « Voir la session » mène au détail de la session correspondante et « Liens » ouvre les liens de la tâche.~~ Retiré (16/11/2026, « Voir la session » disparaît, le fil est dans la revue : remplacé par CA-TACH-88).
-- ~~**CA-TACH-39** · E7b · Étant donné la fenêtre de rejet, quand le motif est vide, alors le bouton reste inactif ; une fois le motif saisi, il est transmis à l'agent et gardé dans le journal de la tâche.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-40** · E7b · Étant donné la case de relance cochée par défaut, quand la personne clique sur « Rejeter et relancer », alors le motif s'ajoute à la consigne, la tâche repart sur la même branche et une nouvelle session du profil worker apparaît dans la vue d'ensemble (RF-TACH-08).~~ Retiré (16/11/2026, une tâche reprend par un message à l'agent, plus par le rejet : remplacé par CA-TACH-89 et CA-TACH-90).
-- ~~**CA-TACH-41** · E7b · Étant donné la case de relance décochée, quand la personne clique sur « Rejeter », alors la tâche passe « Rejetée », sort de la liste des tâches actives et celles qui l'attendent échouent en cascade (RF-TACH-03).~~ Retiré (16/11/2026, plus de case de relance : remplacé par CA-TACH-91).
-- ~~**CA-TACH-42** · E7b · Étant donné la fenêtre de rejet, quand la personne la lit, alors l'encadré annonce la conséquence en cascade avant le clic.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-43** · E7c · Étant donné le dépôt api-tarifs réglé sur « Demander à chaque fois », quand la personne clique sur « Valider », alors Bosco montre ce qu'il va pousser et la PR qu'il va ouvrir en brouillon, vers la branche de départ de la tâche (ici develop), et seule la branche de la tâche est poussée, jamais la branche principale (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-44** · E7c · Étant donné la confirmation de PR, quand la personne la lit, alors titre et description sont préremplis avec le titre de la tâche et le compte rendu de l'agent et peuvent être modifiés avant l'envoi ; sur mobile, seul le titre se modifie.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-45** · E7c · Étant donné un dépôt réglé sur « Toujours », quand la personne clique sur « Valider », alors la branche est poussée et la PR en brouillon ouverte directement, puis un message bref donne le lien (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-46** · E7c · Étant donné que GitHub CLI n'est pas connecté ou que le dépôt n'est pas sur GitHub, quand la confirmation s'affiche, alors seule « Valider sans pousser » est proposée, et aucun jeton n'est demandé ni conservé (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-47** · E7c · Étant donné un échec de l'envoi (droits, branche déjà existante, réseau), quand la personne valide, alors la tâche reste validée, un message explique la cause et propose « Réessayer ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-48** · E7c · Étant donné une PR ouverte, quand la personne consulte la tâche, alors le lien de la PR figure dans la revue, la file, l'historique et la session correspondante ; avec « Valider sans pousser », la branche reste locale et la commande de fusion reste disponible dans la revue.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-49** · E8a · Étant donné le sélecteur de dépôt, quand la personne choisit « Réglages généraux », alors elle règle la colonne Général ; pour un dépôt, chaque ligne montre la valeur générale, celle du dépôt et la valeur effective (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-50** · E8a · Étant donné la colonne « Effectif », quand la personne la lit, alors elle donne la valeur qui s'applique et son origine : « dépôt », « général » ou « général + dépôt » pour les interdits, qui s'additionnent ; une valeur sans réglage propre au dépôt s'affiche « hérité » en gris.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-51** · E8a · Étant donné une valeur propre au dépôt, quand la personne clique sur « Revenir au général », alors cette valeur est supprimée et la valeur des réglages généraux s'applique ; le bouton n'apparaît que si le dépôt a sa propre valeur.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-52** · E8a · Étant donné « PR brouillon à la validation », quand la personne règle le dépôt, alors elle choisit entre Jamais (réglage général par défaut), Demander à chaque fois et Toujours, réglage réservé aux dépôts GitHub (RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-53** · E8a · Étant donné une session ou un agent, quand il tente de lire ou de changer ces réglages, alors il ne le peut pas, et les interdits écrits dans les réglages Claude Code du dépôt s'appliquent aussi.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-54** · E8a · Étant donné des droits resserrés, quand une tâche déjà créée se lance, alors le surplus est écarté et noté dans son journal.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-55** · E8a · Étant donné un mobile, quand la personne ouvre les droits d'un dépôt, alors ils sont en lecture seule, sans bouton de modification, avec la mention « Modifiable depuis le poste ».~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-56** · E13a · Étant donné une tâche En file, Bloquée, En attente d'une session ou En cours, quand la personne ouvre sa ligne, alors le même écran s'affiche ; pour une tâche en cours, l'en-tête donne le lien vers la session et le fil en direct (RF-TACH-02).~~ Retiré (16/11/2026, l'écran d'une tâche est celui d'une session : remplacé par CA-TACH-92).
-- ~~**CA-TACH-57** · E13a · Étant donné une tâche bloquée, quand la personne lit « Elle attend », alors les préalables sont listées avec leur état et « Voir T-12 » ouvre sa revue ; T-13, du même dépôt que T-12, partira de sa branche, et T-15 viendra ensuite (RF-TACH-03, RF-TACH-04).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-58** · E13a · Étant donné une tâche qui n'a pas démarré, quand la personne clique sur « Modifier », alors le formulaire de la tâche s'ouvre prérempli ; une fois la tâche démarrée, le bouton disparaît et seule l'annulation reste (RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-59** · E13a · Étant donné une tâche, quand la personne lit son journal, alors chaque changement d'état figure avec son heure (création, attente, départ, relances, échec, validation) et il ne se vide jamais, même après une relance.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-60** · E13a · Étant donné une tâche que d'autres attendent (T-15 attend T-13), quand la personne clique sur « Annuler la tâche », alors la confirmation d'annulation s'ouvre (RF-TACH-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-61** · E13b · Étant donné une tâche du worker en échec, quand la personne ouvre son détail, alors la cause est dite en toutes lettres (budget atteint, nombre de tours dépassé, erreur de l'agent, interruption ou session coupée) et « Voir la session » ouvre le fil complet.~~ Retiré (16/11/2026, « Voir la session » disparaît : remplacé par CA-TACH-93).
-- ~~**CA-TACH-62** · E13b · Étant donné une branche qui existe encore, quand la personne prépare la relance, alors « repartir de la branche » est proposé par défaut et garde le travail déjà fait ; « repartir de zéro » reprend une copie propre du dépôt au point de départ de la tâche (RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-63** · E13b · Étant donné un budget de relance supérieur à 2,00 $, quand la personne le saisit, alors le champ est refusé avec un message sous le champ (RF-TACH-05).~~ Retiré (16/11/2026, plus de budget en dollars).
-- ~~**CA-TACH-64** · E13b · Étant donné une tâche en échec, quand la personne clique sur « Relancer la tâche », alors la même tâche (T-9) repasse « En file » sous le même numéro, le journal garde l'échec, et elle part dès qu'une place et assez de mémoire sont libres (RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-65** · E13b · Étant donné des tâches échouées en cascade parce qu'elles attendaient cette tâche, quand la personne la relance, alors elles se relancent avec elle et redeviennent « Bloquées » (RF-TACH-03).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-66** · E13c · Étant donné une tâche que d'autres attendent, quand la personne confirme l'annulation, alors les tâches qui l'attendent échouent en cascade avec le motif « Préalable T-13 annulée », nommées dans l'encadré avant la confirmation (RF-TACH-03, RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-67** · E13c · Étant donné une tâche que personne n'attend, quand la personne clique sur « Annuler la tâche », alors l'annulation est directe, sans confirmation, suivie d'un message bref avec « Annuler l'annulation » pendant quelques secondes (RF-TACH-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-68** · E13c · Étant donné une tâche déjà démarrée dans le worker, quand elle est annulée, alors l'agent s'arrête en quelques secondes et la branche reste disponible pour la relire ou la reprendre (RF-TACH-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-69** · E13c · Étant donné une tâche prise par une session interactive, quand elle est annulée, alors la session est prévenue à sa prochaine étape qu'elle doit s'arrêter, sans être coupée de force (RF-TACH-07).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-70** · E13c · Étant donné une tâche annulée, quand la personne ouvre la file, alors elle est « Annulée », barrée, dans l'onglet Terminées, et son journal garde l'annulation et son motif ; « Garder la tâche » ramène au détail sans rien changer.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-71** · E13c · Étant donné une tâche qui n'avait pas démarré, annulée directement, quand la personne clique sur « Annuler l'annulation » tant que le message est affiché (8 secondes), alors la tâche revient dans la file avec son état d'avant et son journal le note ; une tâche déjà démarrée, ou dont l'annulation a fait échouer d'autres tâches, ne se rétablit pas ainsi et se relance (RF-TACH-07, RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-79** · E13d · Étant donné une tâche du worker en cours, quand la personne ouvre son détail, alors « Modifier » a disparu, « Voir la session » ouvre son fil en direct, et le bloc « Ressources » donne le processeur et la mémoire de l'agent et la mémoire de chaque service, rapportés à leur plafond, mis à jour toutes les 5 s, en orange avec « Proche du plafond » à partir de 80 %.~~ Retiré (16/11/2026, « Voir la session » disparaît : remplacé par CA-TACH-94).
-- ~~**CA-TACH-80** · E13d · Étant donné le bloc « Ressources », quand la personne clique sur « Tous les conteneurs », alors le panneau des conteneurs s'ouvre (E19a) ; sur mobile, son écran poussé.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-81** · E13d · Étant donné une tâche du worker lancée, quand la personne lit son journal, alors il note le départ avec la place prise (« 1 agent sur 1 pour api-tarifs, 2 / 4 »), le temps de démarrage de chaque service et chaque redémarrage de service fait depuis E19b, avec l'heure.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-82** · E13d · Étant donné une tâche du worker qui se termine, quand la personne rouvre son détail, alors ses conteneurs ont été supprimés, le bloc « Ressources » a disparu et le journal garde le pic de mémoire de l'agent et de chaque service.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-72** · E8a · Étant donné les lignes « Abonnement Claude » et « Compte GitHub » d'un dépôt, quand la personne en choisit un, alors les tâches du worker de ce dépôt prennent cet abonnement, et Bosco pousse leur branche, ouvre leur PR en brouillon et lit leurs liens GitHub avec ce compte ; seuls les profils qui ont un accès et les comptes connectés à GitHub CLI sont proposés, et « Revenir au général » reprend ceux par défaut de E11b (RF-TACH-05, RF-TACH-06).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-86** · E7a · Étant donné une tâche du worker à relire, quand la personne ouvre son écran, alors le fil de la session de l'agent s'affiche comme dans le détail d'une session : la consigne transmise en tête avec son contexte et « Voir le texte transmis », puis chaque étape de l'agent, jusqu'à son compte rendu encadré dont le point « À vérifier » est en gras (RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-87** · E7a · Étant donné une tâche à relire, quand la personne ouvre l'onglet Modifications ou clique sur une modification du fil, alors les fichiers et le diff depuis le point de départ de la branche s'affichent (RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-88** · E7a · Étant donné la revue, quand la personne clique sur « Rejeter », alors la fenêtre de rejet s'ouvre ; « Liens » ouvre les liens de la tâche, et aucun renvoi vers un autre écran n'est nécessaire pour lire le fil.~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-89** · E7a · Étant donné une tâche à relire avec des tours restants, quand la personne écrit à l'agent, alors un tour reprend dans la même conversation, sur la même branche, la tâche repasse « En cours », le journal garde la demande, puis la tâche revient « À relire » (RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-90** · E7a · Étant donné une tâche à relire dont le budget ou les tours sont épuisés, quand la personne veut écrire à l'agent, alors la zone le dit et propose de les augmenter, dans les limites du dépôt, avant d'envoyer (RF-TACH-05, RF-TACH-10).~~ Retiré (16/11/2026, plus de budget : remplacé par CA-TACH-98).
-- ~~**CA-TACH-91** · E7b · Étant donné la fenêtre de rejet avec un motif, quand la personne clique sur « Rejeter T-12 », alors la tâche passe « Rejetée », sort des tâches actives, le motif est gardé dans son journal et à la fin de son fil, sa branche reste dans le dépôt, et celles qui l'attendent échouent en cascade ; « Écrire à l'agent » ferme la fenêtre et place le curseur dans la zone de message (RF-TACH-03, RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-92** · E13a · Étant donné une tâche En file, Bloquée, En attente d'une session, En cours ou À relire, quand la personne l'ouvre, alors le même écran s'affiche, à la disposition d'une session : le fil au centre, avec la consigne qui sera ou a été transmise en tête, et la tâche à droite ; avant le départ, le fil dit ce qu'elle attend et l'onglet Modifications est inactif (RF-TACH-02, RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-93** · E13b · Étant donné une tâche du worker en échec, quand la personne ouvre son écran, alors la cause est dite en toutes lettres (quota de l’abonnement atteint, nombre de tours dépassé, erreur de l'agent, interruption ou session coupée), et le fil de sa session se termine par la ligne d'arrêt, à son heure (RF-TACH-08, RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-94** · E13d · Étant donné une tâche du worker en cours, quand la personne ouvre son écran, alors le fil est en direct, « Modifier » a disparu, la zone de message est remplacée par « L'agent travaille seul » avec « Annuler la tâche », et le bloc « Ressources » donne le processeur et la mémoire de l'agent et la mémoire de chaque service, rapportés à leur plafond (RF-TACH-10, RF-CONT-13).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-95** · E13a · Étant donné la session d'une tâche du worker, quand la personne l'ouvre depuis la vue d'ensemble ou l'historique, alors l'écran de la tâche s'ouvre ; une tâche en mode Ma session montre le fil de la session qui l'a prise (RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-96** · E6a · Étant donné le mode Worker, quand la personne règle les garde-fous d'une tâche, alors elle peut restreindre les outils du dépôt sans les dépasser, choisir le modèle et l'effort, et le formulaire n'a ni budget ni tours ; il dit l'état du quota de l'abonnement de la tâche (« Abonnement pro : 5 h à 36 %, partira sous 50 % ») (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-97** · E7a · Étant donné la colonne de droite d'une tâche, quand la personne la lit, alors la consommation donne le coût estimé au tarif public, sans plafond, les tours sur le plafond (« 14 tours sur 200 ») et le quota de 5 h de son abonnement (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-98** · E7a · Étant donné une tâche à relire dont les tours atteignent le plafond, quand la personne veut écrire à l'agent, alors la zone le dit et propose de relever le plafond de cette tâche, dans la limite du dépôt (RF-TACH-05, RF-TACH-10).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-99** · E5b · Étant donné un abonnement à 52 % de sa fenêtre de 5 h, au-dessus du seuil d'attente de 50 %, quand une tâche de cet abonnement est prête, alors le worker ne la lance pas, la file dit « Quota de l'abonnement : 5 h à 52 % » avec l'heure de reprise, et elle part dès que la fenêtre repasse sous le seuil ou se remet à zéro ; de même pour la semaine au-delà de 70 % (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-100** · E13b · Étant donné un agent du worker au travail, quand un tour signale l'abonnement au-delà d'un seuil d'arrêt (80 % de la fenêtre de 5 h ou 90 % de la semaine), alors l'agent s'arrête, la tâche passe En échec avec la cause « Quota de l'abonnement atteint : fenêtre de 5 h à 81 % », et sa relance attend que le quota repasse sous le seuil d'attente (RF-TACH-05, RF-TACH-08).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-101** · E8a · Étant donné les droits, quand la personne lit le plafond de tours, alors il vaut 200 par défaut dans les réglages généraux, un dépôt peut le baisser sans le dépasser, et un agent qui l'atteint s'arrête avec « Nombre de tours atteint » (RF-TACH-05).~~ Mis de côté avec les tâches (17/11/2026, DT-43).
-- ~~**CA-TACH-102** · E5b · Étant donné la file des tâches, quand la personne lit l'indicateur du worker, alors il montre aussi le quota de l'abonnement par défaut (« Abonnement pro · 5 h 36 % · semaine 14 % ») ; un abonnement jamais lu ne montre pas de pourcentage.~~ Mis de côté avec les tâches (17/11/2026, DT-43).

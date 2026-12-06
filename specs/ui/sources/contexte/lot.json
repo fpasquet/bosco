@@ -7,7 +7,8 @@
     "e21": "Page d'un projet",
     "e22": "Page d'un groupe",
     "e9": "Contexte d'un projet",
-    "e14": "Socles (retiré)"
+    "e14": "Socles (retiré)",
+    "e10": "Liens d'une tâche"
   },
   "status": {
     "e20": {
@@ -36,6 +37,11 @@
       "status": "done",
       "note": "Retiré du code (feat/project-groups)."
     },
-    "e14a": "done"
+    "e14a": "done",
+    "e10": {
+      "status": "gap",
+      "note": "Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37)."
+    },
+    "e10b": "gap"
   }
 }

@@ -31,14 +31,13 @@ Le code et ses agents lisent le cahier des charges sur place, sans export. Ne ja
 | Écrans, états et statut d'implémentation | `requirements/sources/generated/inventaire.md` |
 | Règles fonctionnelles (RF) et écrans d'une fonctionnalité | `requirements/sources/generated/lot-<fonctionnalité>.md` |
 | Critères d'acceptation (CA) d'une fonctionnalité | `requirements/sources/lots/<fonctionnalité>-criteres.md` |
-| Règles et critères mis de côté avec les tâches | `requirements/sources/lots/mis-de-cote.md` |
 | Exigences non fonctionnelles (NF) | `requirements/sources/50-exigences-non-fonctionnelles.md` |
 | Architecture et décisions techniques (DT) | `requirements/sources/60-architecture.md` |
 | Stack, infrastructure | `requirements/sources/70-stack.md`, `requirements/sources/80-infrastructure.md` |
 | Identité visuelle, tokens | `requirements/sources/40-interface.md`, `ui/tokens.css` |
 | Maquette d'un état d'écran | `ui/sources/<fonctionnalité>/NNN-<état>.html` |
 
-Les fonctionnalités : `sessions` (Sessions), `contexte` (Projets, groupes et contexte), `apps` (Applications), `reglages` (Réglages). Les fichiers de `generated/` se régénèrent par `make specs` et ne se modifient jamais à la main.
+Les fonctionnalités : `sessions` (Sessions), `taches` (Tâches, en brouillon), `contexte` (Projets, groupes et contexte), `apps` (Applications), `reglages` (Réglages). Les fichiers de `generated/` se régénèrent par `make specs` et ne se modifient jamais à la main.
 
 ## Travailler sur les specs
 

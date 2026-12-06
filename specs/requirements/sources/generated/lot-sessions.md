@@ -135,6 +135,40 @@ Règles de l'écran :
 
 [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
 
+##### <a id="e2c"></a>E2c · Détail d'une session : à relire, usage et diff
+
+Une session sans terminal vient de se terminer : l'écran sert à relire son travail. Le compte rendu de l'agent dit ce qui reste à vérifier, les onglets donnent les fichiers modifiés et un diff lisible, avec le résultat des tests tel que l'agent le déclare. Pour une session liée à une tâche, la relecture se fait dans la revue de la tâche.
+
+- **Depuis** [E1B](#e1b) au clic sur une session « À relire » · [E3A](#e3a)
+- **Ensuite** [E7A](#e7a) après « Ouvrir la revue »
+
+Règles de l'écran :
+
+1. « À relire » est posé automatiquement quand une session sans terminal se termine, ou à la main sur n'importe quelle session (règle 2).
+2. Le diff est calculé depuis le point de départ de la branche : lignes ajoutées en vert, retirées en rouge, avec le numéro de ligne. Les blocs suivants se lisent en défilant.
+3. « Ouvrir la revue » mène à la revue de la tâche T-12 ([E7a](#e7a)) : pour une session liée à une tâche, la relecture se fait dans la revue. « Marquer comme relue » n'existe que pour une session sans tâche : elle passe alors en Terminée, quitte la vue d'ensemble et reste consultable dans l'historique ([E3A](#e3a)).
+4. Usage détaillé : tokens par type (entrée, sortie, cache lu, cache écrit), coût estimé au tarif public (règle 5) et durée. Une seule ligne de modèle ici, plusieurs s'il y en avait.
+5. « Copier la reprise » copie la commande de reprise, par exemple pour traiter le point « À vérifier » : une session du worker doit être réinstallée dans le profil, d'où bosco resume. Pour une session interactive close, la commande affichée est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso. Sur téléphone, pas de copie : on ne colle rien dans un terminal depuis le téléphone.
+
+**Mobile** : écran poussé ; les onglets (Modifications, Fil, Usage) passent en haut. La liste des fichiers précède le diff, en pleine largeur, dont le code défile horizontalement. « Ouvrir la revue » reste dans la barre du bas.
+
+##### <a id="e2d"></a>E2d · Détail d'une session : en échec
+
+Une session du worker s'est arrêtée avant la fin. L'écran dit pourquoi en tête, garde le fil entier pour comprendre où elle en était, et propose soit de reprendre la session dans un terminal, soit d'ouvrir la tâche pour la relancer.
+
+- **Depuis** [E3a](#e3a) au clic sur une session « En échec » · [E5b](#e5b)
+- **Ensuite** [E13b](#e13b) au clic sur « Voir la tâche » · [E11b](#e11b) depuis le refus réseau
+
+Règles de l'écran :
+
+1. Le bandeau donne la raison de l'arrêt. Les raisons possibles : quota de l'abonnement atteint (seuil d'arrêt dépassé), plafond de tours atteint, limite de l'abonnement Claude atteinte, erreur de l'agent, interruption par toi, session coupée (poste éteint ou Docker arrêté). Le même motif apparaît sous le titre dans l'historique ([E3a](#e3a)).
+2. Le fil reste entier, jusqu'à la ligne d'arrêt : on voit où la session en était. Les onglets « Modifications » et « Usage » fonctionnent comme dans [E2c](#e2c).
+3. Un refus de sortie réseau est signalé dans le fil, à l'heure où il s'est produit, avec un lien vers la liste des domaines autorisés ([E11b](#e11b)), où on peut l'ajouter si c'était voulu.
+4. « Voir la tâche » ouvre la tâche T-9 ([E13b](#e13b)), où on la relance, de la branche ou de zéro, une fois le quota repassé sous le seuil d'attente. Ce bouton n'existe que pour une session du worker : une session interactive en échec n'a pas de tâche et n'a que « Copier la reprise ».
+5. « Copier la reprise » copie la commande qui poursuit la session : pour une session du worker, bosco resume la réinstalle dans le profil. Pour une session interactive close, la commande affichée est claude --resume avec l'identifiant complet, précédée du dossier de configuration pour le profil perso. La reprise reste possible après un échec, tant que Claude Code n'a pas effacé la session (règle 10). Sur téléphone, pas de copie : on ne colle rien dans un terminal depuis le téléphone.
+
+**Mobile** : écran poussé ; les onglets (Fil, Modifications, Usage) passent en haut. Le bandeau de raison précède le fil, et la barre du bas garde « Voir la tâche ».
+
 ##### <a id="e2a"></a>E2a · Détail d'une session : en cours
 
 Le fil d'une session qui travaille, mis à jour au fil de l'eau : ce que l'agent dit, ce qu'il lit et modifie, ce que tu lui as demandé. À droite, la consommation et les fichiers touchés ; l'écran se lit sans rien faire et sert surtout à garder un œil sur une session sans retourner dans son terminal.

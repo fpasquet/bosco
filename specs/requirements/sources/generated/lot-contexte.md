@@ -100,6 +100,27 @@ Règles de l'écran :
 
 **Mobile** : l'onglet « Projets » ([E20a](#e20a)) ouvre une feuille du bas sur un projet : « Nouvelle session », « Sessions », « Contexte » et « Réglages » (en lecture seule). Ni retrait ni ajout à un groupe depuis le téléphone (règle 24).
 
+#### <a id="e10"></a>E10 · Liens d'une tâche
+
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e10.html) · `contexte/e10.html` · implémentation : **Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).)**
+
+##### <a id="e10b"></a>E10b · Liens d'une tâche
+
+Les décisions, tickets, pages et PR liés à une tâche, ajoutés en collant une adresse. Bosco reconnaît le service, lit le titre et l'état d'une PR ou d'une page, puis transmet le tout à l'agent avec sa consigne ; les tickets Jira et les pages Confluence, l'agent les lit lui-même.
+
+- **Depuis** [E7a](#e7a) (revue de T-12)
+- **Ensuite** [E7a](#e7a) une fois le lien ajouté · [E11b](#e11b) avec « Non rafraîchi »
+
+Règles de l'écran :
+
+1. On colle une adresse : tout lien est accepté, ceux de GitHub, Jira et Confluence sont reconnus automatiquement et le service s'affiche avant l'ajout (règle 4). Une adresse non reconnue s'ajoute aussi, avec le titre de la page seulement.
+2. Pour un lien GitHub, Bosco affiche les informations lues : titre, état, auteur, et l'heure de la dernière lecture, relues toutes les heures. Un ticket Jira est reconnu à son adresse (un site *.atlassian.net, /browse/CLÉ) : Bosco n'en garde que la clé et le marque « Lu par l'agent », sans titre ni état.
+3. Une page Confluence est reconnue à son adresse (/wiki/) : son titre est tiré de l'adresse quand elle le contient, sinon c'est l'adresse qui s'affiche. Bosco ne la lit pas ; l'agent du worker la lit par ton connecteur Atlassian de claude.ai si la lecture est activée ([E11b](#e11b), règle 14). Un lien GitHub dont la connexion est en erreur reste dans la liste, signalé « Non rafraîchi », avec ses dernières informations connues, et un renvoi au compte GitHub par défaut ([E11b](#e11b)), dont la liste dit si GitHub CLI est connecté. Les liens sont relus toutes les heures, sans action à mener.
+4. L'agent reçoit les liens avec sa consigne : titre, état et adresse. Il ne reçoit ni le contenu des pages ni les accès aux intégrations de Bosco (règles 1 et 5) ; il lit lui-même les tickets Jira et les pages Confluence, liés ou cités, si la lecture est activée (règle 14).
+5. Les liens s'ajoutent de la même façon sur une session ou sur une décision ; ce panneau ne concerne que la tâche. Retirer un lien (croix) ne le supprime que de cette tâche.
+
+**Mobile** : feuille modale en bas de l'écran, au-dessus de la revue de la tâche. Le bouton « Ajouter » est pleine largeur (44 px) ; le retrait d'un lien se fait sur le poste, ainsi que la pastille 5.
+
 #### <a id="e21"></a>E21 · Page d'un projet
 
 [specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).)**

@@ -11,6 +11,7 @@
   "assets": "../../apps/web/public",
   "lots": [
     "sessions",
+    "taches",
     "contexte",
     "apps",
     "reglages"
