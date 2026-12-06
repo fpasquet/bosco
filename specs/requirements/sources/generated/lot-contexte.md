@@ -123,7 +123,7 @@ Règles de l'écran :
 
 #### <a id="e21"></a>E21 · Page d'un projet
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Écart accepté : les menus des valeurs par défaut n'ont pas d'icône ; les modes en ont, dans la zone de message et E4g.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Écart accepté : les menus des valeurs par défaut de la page d'un projet et d'un groupe n'ont pas d'icône ; les modes en ont, dans la zone de message et E4g.)**
 
 ##### <a id="e21c"></a>E21c · Page d'un projet : sessions
 
