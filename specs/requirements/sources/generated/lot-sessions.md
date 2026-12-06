@@ -318,7 +318,7 @@ Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé
 
 #### <a id="e15"></a>E15 · Notifications
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Écart accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Écart accepté : le titre d'une session sans titre est sa première demande ; la notification du bureau la coupe à la fin d'un mot, la liste des notifications et le téléphone à la largeur.)**
 
 ##### <a id="e15a"></a>E15a · Notifications : centre de notifications
 
