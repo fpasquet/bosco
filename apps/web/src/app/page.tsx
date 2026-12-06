@@ -1,4 +1,4 @@
-import { ProjectRedirect } from '@/features/projects/components/project-redirect';
+import { ProjectRedirectScreen } from '@/features/projects/components/project';
 import { OverviewScreen } from '@/features/sessions/components/overview-screen';
 import { AppShell } from '@/shared/layouts/app-shell';
 
@@ -9,7 +9,7 @@ export default async function OverviewPage({ searchParams }: { searchParams: Pro
   const { project } = await searchParams;
   return (
     <AppShell title={TITLE} place={{ kind: 'overview' }}>
-      {project ? <ProjectRedirect name={project} /> : <OverviewScreen title={TITLE} />}
+      {project ? <ProjectRedirectScreen name={project} /> : <OverviewScreen title={TITLE} />}
     </AppShell>
   );
 }

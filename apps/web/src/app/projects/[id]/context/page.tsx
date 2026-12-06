@@ -1,5 +1,5 @@
 import { ProjectContextSlot } from '@/features/context/components/overview';
-import { ProjectPage } from '@/features/projects/components/project-page';
+import { ProjectPage } from '@/features/projects/components/project';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un projet, onglet Contexte. */

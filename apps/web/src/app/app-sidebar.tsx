@@ -1,5 +1,5 @@
 'use client';
-import { ProjectsSidebar } from '@/features/projects/components/projects-sidebar';
+import { ProjectsSidebarSlot } from '@/features/projects/components/sidebar';
 import { ProfilesSidebar } from '@/features/sessions/components/sidebar-profiles';
 import { useSidebarActivity } from '@/features/sessions/hooks/use-sidebar-activity';
 import { Skeleton } from '@/shared/ui/skeleton';
@@ -22,7 +22,7 @@ export function AppSidebar() {
     );
   return (
     <>
-      <ProjectsSidebar activity={activity} />
+      <ProjectsSidebarSlot activity={activity} />
       <ProfilesSidebar />
     </>
   );

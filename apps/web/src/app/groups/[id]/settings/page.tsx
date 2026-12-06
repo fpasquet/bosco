@@ -1,4 +1,4 @@
-import { GroupScreen } from '@/features/projects/components/group-screen';
+import { GroupScreen } from '@/features/projects/components/group';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 export default async function GroupSettingsPage({ params }: { params: Promise<{ id: string }> }) {

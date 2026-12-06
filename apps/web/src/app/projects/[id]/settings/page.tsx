@@ -1,5 +1,4 @@
-import { ProjectPage } from '@/features/projects/components/project-page';
-import { ProjectSettings } from '@/features/projects/components/project-settings';
+import { ProjectPage, ProjectSettingsScreen } from '@/features/projects/components/project';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un projet, onglet Réglages ; « ?domain= » remplit le champ d'ajout d'un domaine du projet. */
@@ -15,7 +14,7 @@ export default async function ProjectSettingsPage({
   return (
     <AppShell title="Projet" place={{ kind: 'project', id }}>
       <ProjectPage id={id} tab="settings">
-        <ProjectSettings id={id} domain={domain ?? null} />
+        <ProjectSettingsScreen id={id} domain={domain ?? null} />
       </ProjectPage>
     </AppShell>
   );

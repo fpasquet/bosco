@@ -1,4 +1,4 @@
-import { ProjectPage } from '@/features/projects/components/project-page';
+import { ProjectPage } from '@/features/projects/components/project';
 import { PlaceSessions } from '@/features/sessions/components/place-sessions';
 import { AppShell } from '@/shared/layouts/app-shell';
 
