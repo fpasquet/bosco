@@ -30,6 +30,18 @@ Un doublon ou un ticket refusé se ferme avec la raison « not planned ».
 
 Les tickets sont suivis dans le [projet Bosco](https://github.com/users/fpasquet/projects/15) (`--project fpasquet/15` pour le skill). **Status** suit le ticket : Backlog (à trier ou à préciser), **Ready** (assez clair pour être pris), In progress, In review (une PR est ouverte), Done (fermé ou fusionné). **Priority** : Urgent, High, Medium, Low.
 
+Les vues du projet :
+
+| Vue           | Montre                                               |
+| ------------- | ---------------------------------------------------- |
+| Backlog       | tout, en colonnes par Status, triées par priorité    |
+| Stabilisation | bugs et failles non terminés, regroupés par priorité |
+| Security      | failles non terminées, par priorité                  |
+| Domains       | les tickets ouverts, à découper par label de domaine |
+| Features      | les fonctionnalités non terminées (label `feature`)  |
+
+Corriger les bugs et fermer les failles passe avant les nouvelles fonctionnalités : la vue **Stabilisation** les réunit.
+
 ## Prendre un ticket
 
 1. Prendre un ticket **Ready**, en commençant par les priorités Urgent et High ; s'assigner, puis le passer en **In progress**.
