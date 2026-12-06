@@ -118,11 +118,15 @@ Le workflow « CI » (`.github/workflows/ci.yml`) commence par lister les chemin
 
 Une PR de specs ou de documentation du dépôt s'arrête donc au format. Lancé à la main depuis l'onglet Actions, le workflow joue tous les jobs.
 
-Le cache de Turborepo est distant, dans le bucket R2 `bosco-turbo-cache` de Cloudflare, et commun à toutes les branches : une tâche déjà calculée sur une PR est rejouée sur `main` après la fusion. Chaque job lance un serveur de cache (`.github/actions/turbo-remote-cache`), qui écrit dans R2 par son API compatible S3. Sans identifiants, ou si R2 refuse l'écriture d'essai, le job garde le cache de GitHub Actions, cloisonné par branche. Une seule fois :
+Le cache de Turborepo est distant, dans le bucket R2 `bosco-turbo-cache` de Cloudflare, et commun à toutes les branches : une tâche déjà calculée sur une PR est rejouée sur `main` après la fusion. Chaque job lance un serveur de cache (`.github/actions/turbo-remote-cache`), qui écrit dans R2 par son API compatible S3.
+
+R2 n'a pas de plafond de dépenses : avant de lancer le serveur, l'action lit l'usage R2 de tout le compte sur les 31 derniers jours (`r2-usage.mjs`, API GraphQL de Cloudflare) et ne s'en sert que sous 80 % de l'offre gratuite (1 million d'opérations de classe A, 10 millions de classe B, 10 Go). Au-delà, sans usage lisible, sans identifiants, ou si R2 refuse l'écriture d'essai, le job garde le cache de GitHub Actions, cloisonné par branche : R2 reste gratuit. Une seule fois :
 
 1. **R2 › Create bucket** : `bosco-turbo-cache`. Dans ses **Settings › Object lifecycle rules**, supprimer les objets après 30 jours, pour que le cache ne grossisse pas.
-2. **R2 › Manage API tokens › Create API token** : permission **Object Read & Write**, limitée au bucket `bosco-turbo-cache`.
-3. Ranger ses identifiants S3 dans les secrets du dépôt : `gh secret set TURBO_R2_ACCESS_KEY_ID` et `gh secret set TURBO_R2_SECRET_ACCESS_KEY`. Le compte est `CLOUDFLARE_ACCOUNT_ID`, déjà là pour les workflows « Docs » et « Specs ».
+2. **R2 › Manage API tokens › Create API token** : permission **Object Read & Write**, limitée au bucket `bosco-turbo-cache`. Ranger ses identifiants S3 dans les secrets du dépôt : `gh secret set TURBO_R2_ACCESS_KEY_ID` et `gh secret set TURBO_R2_SECRET_ACCESS_KEY`.
+3. **My Profile › API Tokens › Create Token** (modèle personnalisé) : permission **Account › Account Analytics › Read**, limitée au compte. `gh secret set CLOUDFLARE_ANALYTICS_TOKEN`.
+
+Le compte est `CLOUDFLARE_ACCOUNT_ID`, déjà là pour les workflows « Docs » et « Specs ». Chaque job affiche l'usage lu dans l'étape « Turborepo remote cache ».
 
 ## Commandes
 

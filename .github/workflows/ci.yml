@@ -134,6 +134,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
+          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
         if: ${{ needs.changes.outputs.code == 'true' && steps.remote.outputs.enabled != 'true' }}
         uses: actions/cache@v6
@@ -185,6 +186,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
+          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
         if: ${{ steps.remote.outputs.enabled != 'true' }}
         uses: actions/cache@v6
@@ -221,6 +223,7 @@ jobs:
           account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
+          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
         if: ${{ steps.remote.outputs.enabled != 'true' }}
         uses: actions/cache@v6
