@@ -30,7 +30,7 @@
 
 #### <a id="e20"></a>E20 · Projets
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` · implémentation : **Livré**
 
 ##### <a id="e20a"></a>E20a · Projets : liste, suggestions et groupes
 
@@ -102,7 +102,7 @@ Règles de l'écran :
 
 #### <a id="e21"></a>E21 · Page d'un projet
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Écart accepté : les menus des valeurs par défaut n'ont pas d'icône ; les modes en ont, dans la zone de message et E4g.)**
 
 ##### <a id="e21c"></a>E21c · Page d'un projet : sessions
 
@@ -156,7 +156,7 @@ Règles de l'écran :
 
 #### <a id="e22"></a>E22 · Page d'un groupe
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` · implémentation : **Livré**
 
 ##### <a id="e22d"></a>E22d · Page d'un groupe : sessions
 
@@ -227,7 +227,7 @@ Règles de l'écran :
 
 #### <a id="e9"></a>E9 · Contexte d'un projet
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` · implémentation : **Livré (Écart accepté : sur le téléphone, les blocs ne se replient pas.)**
 
 ##### <a id="e9a"></a>E9a · Contexte d'un projet
 
@@ -331,7 +331,7 @@ Règles de l'écran :
 
 #### <a id="e14"></a>E14 · Socles (retiré)
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` · implémentation : **Livré (Retiré du code (feat/project-groups).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` · implémentation : **Livré (Retiré du code.)**
 
 ##### <a id="e14a"></a>E14a · SoclesRetiré
 

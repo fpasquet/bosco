@@ -8,15 +8,9 @@
     "e19": "Conteneurs en cours"
   },
   "status": {
-    "e4": {
-      "status": "done",
-      "note": "Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone."
-    },
+    "e4": "done",
     "e4a": "done",
-    "e4g": {
-      "status": "done",
-      "note": "Accès à l’abonnement (règle 7, pastille 7) développé dans fix/token-profiles : « Connexion Claude (/login) », ou jeton longue durée déclaré par son fichier (navigateur de fichiers, fichiers cachés montrés), « Retirer » ; profil sans accès grisé dans la nouvelle session avec le lien vers ses réglages. Choix : un jeton déclaré l’emporte sur la connexion du profil. « Défaut : … » remplace « Celui du profil Claude Code · … », sans ligne d'origine sous les champs (fpasquet/bosco#74)."
-    },
+    "e4g": "done",
     "e4c": "done",
     "e4d": "done",
     "e4b": "done",
@@ -24,21 +18,12 @@
     "e4h": "done",
     "e4i": "done",
     "e4j": "done",
-    "e4k": {
-      "status": "done",
-      "note": "Développé (ci/build-desktop-and-android, fpasquet/bosco#50) : septième onglet À propos (version, installation, recherche des mises à jour une fois par jour au plus, canal stable ou bêta, version disponible avec ses notes et son fichier, journal des versions), bandeau « Bosco X installé » et « Version X disponible », lien depuis la fenêtre À propos, lecture seule sur le téléphone (DT-49)."
-    },
-    "e11": {
-      "status": "done",
-      "note": "Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g)."
-    },
+    "e4k": "done",
+    "e11": "done",
     "e11a": "done",
     "e11c": "done",
     "e19": "done",
-    "e19a": {
-      "status": "done",
-      "note": "Développé (fix/sandbox-session, fpasquet/bosco#67) : panneau en tableau comme la maquette (Depuis, jauges, projet), services de données sous leur bac à sable, tour d'un bac à sable compté avec lui (CA-CONT-181, CA-CONT-182)."
-    },
+    "e19a": "done",
     "e19c": "done"
   }
 }
