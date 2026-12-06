@@ -38,6 +38,7 @@ jobs:
       # Le code ou ses outils : sans eux (specs, documentation du dépôt, skills-lock.json), les contrôles s'arrêtent aux
       # messages de commit et au format
       code: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.code == 'true' }}
+      requirements: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.requirements == 'true' }}
       e2e-api: >-
         ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.shared == 'true'
         || steps.filter.outputs.api == 'true' || steps.e2e.outputs.api == 'true' }}
@@ -47,11 +48,11 @@ jobs:
     steps:
       # Sur une PR, la liste de ses fichiers vient de l'API de GitHub, sans checkout. Sur main, le filtre compare le
       # commit poussé à celui qui le précédait (github.event.before), qu'il va chercher lui-même
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         if: ${{ github.event_name == 'push' }}
       - id: filter
         if: ${{ github.event_name != 'workflow_dispatch' }}
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           # Sur une PR, l'action ignore « base » : il ne sert qu'aux push
           base: ${{ github.event_name == 'push' && github.ref || '' }}
@@ -71,6 +72,16 @@ jobs:
               - 'apps/**'
               - 'e2e/**'
               - 'tools/**'
+            # Ce que lisent la couverture des critères (critères des specs, tests qui les citent) et la copie des tokens
+            requirements:
+              - 'specs/requirements/**'
+              - 'specs/ui/sources/**'
+              - 'apps/**'
+              - 'packages/**'
+              - 'e2e/**'
+              - 'skills-lock.json'
+              - 'scripts/install-skills.mjs'
+              - '.github/workflows/ci.yml'
             api:
               - 'apps/api/**'
             web:
@@ -80,7 +91,7 @@ jobs:
       # les autres
       - id: e2e
         if: ${{ github.event_name != 'workflow_dispatch' }}
-        uses: dorny/paths-filter@v4
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         with:
           base: ${{ github.event_name == 'push' && github.ref || '' }}
           predicate-quantifier: every
@@ -100,14 +111,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # Tout l'historique sur une PR, pour en revérifier chaque commit
           fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       # Sans code à contrôler, ni le store de pnpm (tout le dépôt, long à restaurer) ni l'installation des applications :
       # commitlint, Prettier et sa configuration se téléchargent en quelques secondes
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: ${{ needs.changes.outputs.code == 'true' && 'pnpm' || '' }}
@@ -124,7 +135,7 @@ jobs:
         run: pnpm format:check
       - name: Turborepo cache
         if: ${{ needs.changes.outputs.code == 'true' }}
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
@@ -136,7 +147,7 @@ jobs:
         run: echo "version=$(node -p "require('./e2e/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Playwright browser cache
         if: ${{ needs.changes.outputs.code == 'true' }}
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
@@ -151,6 +162,30 @@ jobs:
         if: ${{ needs.changes.outputs.code == 'true' }}
         run: find .turbo/cache -type f -mtime +7 -delete
 
+  requirements:
+    name: Acceptance criteria coverage and tokens copy
+    needs: changes
+    if: ${{ needs.changes.outputs.requirements == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # Skills aux versions de skills-lock.json (non versionnés dans le dépôt)
+      - name: Install the skills
+        run: node scripts/install-skills.mjs
+      # Échoue si la copie des tokens a été modifiée à la main. Elle peut être en retard sur specs/ui/tokens.css le temps
+      # qu'une PR de code suive la PR de specs qui change l'identité
+      - name: Tokens copy
+        run: node .claude/skills/design-system/scripts/tokens.mjs apps/web --check --strict
+      # Critères testés, seulement référencés ou non couverts, par fonctionnalité, et écrans livrés dont des critères ne
+      # sont pas testés : un relevé, qui n'échoue pas
+      - name: Acceptance criteria coverage
+        run: node .claude/skills/requirements-doc/scripts/trace.mjs specs/requirements
+
   e2e-api:
     name: End-to-end tests of the API
     needs: changes
@@ -158,15 +193,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Turborepo cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
@@ -184,15 +219,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Turborepo cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .turbo/cache
           key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
@@ -201,7 +236,7 @@ jobs:
         id: playwright
         run: echo "version=$(node -p "require('./e2e/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - name: Playwright browser cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}

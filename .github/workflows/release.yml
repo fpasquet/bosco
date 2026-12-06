@@ -11,17 +11,17 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: Canal de la version
+        description: Release channel
         type: choice
         options: [beta, stable]
         default: beta
         required: true
       version:
-        description: Version X.Y.Z (vide = calculée depuis les commits ; sur le canal beta, la beta suivante)
+        description: Version X.Y.Z (empty = computed from the commits; on the beta channel, the next beta)
         type: string
         required: false
       dry_run:
-        description: Essai à blanc (tout construire, sans commit, sans étiquette ni release)
+        description: Dry run (build everything, without commit, tag or release)
         type: boolean
         default: true
 
@@ -36,15 +36,16 @@ jobs:
   prepare:
     name: Version and changelog
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.plan.outputs.version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # Tout l'historique et les étiquettes : git-cliff en tire la version et le journal
           fetch-depth: 0
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -74,7 +75,7 @@ jobs:
           VERSION: ${{ steps.plan.outputs.version }}
         run: |
           { echo "## Bosco $VERSION"; echo; cat "$RUNNER_TEMP/release/notes.md"; } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: release
           path: ${{ runner.temp }}/release/
@@ -84,9 +85,10 @@ jobs:
     name: Desktop application (.deb, AppImage)
     needs: prepare
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           name: release
           path: ${{ runner.temp }}/release
@@ -95,14 +97,14 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git am "$RUNNER_TEMP/release/release.patch"
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: make desktop-release
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: desktop
           path: |
@@ -115,9 +117,10 @@ jobs:
     name: Android application (APK)
     needs: prepare
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           name: release
           path: ${{ runner.temp }}/release
@@ -126,22 +129,22 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git am "$RUNNER_TEMP/release/release.patch"
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           # Le paquet « tools » par défaut n'existe plus dans les dépôts du SDK ; Gradle installe le reste
           packages: platform-tools
       # Gradle, ses dépendances et le cache de construction des modules : ils ne changent qu'avec le lockfile
       - name: Gradle cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.gradle/caches
@@ -187,7 +190,7 @@ jobs:
           mkdir -p out
           cp apps/mobile/android/app/build/outputs/apk/release/app-release.apk "out/bosco-android-$VERSION.apk"
           rm -f "$RUNNER_TEMP/release.keystore"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: android
           path: out/*.apk
@@ -198,13 +201,14 @@ jobs:
     if: ${{ !inputs.dry_run }}
     needs: [prepare, desktop, android]
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           path: ${{ runner.temp }}/artifacts
       - name: Push the release commit and its tag
