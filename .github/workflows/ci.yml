@@ -38,6 +38,7 @@ jobs:
       # Le code ou ses outils : sans eux (specs, documentation du dépôt, skills-lock.json), les contrôles s'arrêtent aux
       # messages de commit et au format
       code: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.code == 'true' }}
+      requirements: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.requirements == 'true' }}
       e2e-api: >-
         ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.shared == 'true'
         || steps.filter.outputs.api == 'true' || steps.e2e.outputs.api == 'true' }}
@@ -71,6 +72,16 @@ jobs:
               - 'apps/**'
               - 'e2e/**'
               - 'tools/**'
+            # Ce que lisent la couverture des critères (critères des specs, tests qui les citent) et la copie des tokens
+            requirements:
+              - 'specs/requirements/**'
+              - 'specs/ui/sources/**'
+              - 'apps/**'
+              - 'packages/**'
+              - 'e2e/**'
+              - 'skills-lock.json'
+              - 'scripts/install-skills.mjs'
+              - '.github/workflows/ci.yml'
             api:
               - 'apps/api/**'
             web:
@@ -150,6 +161,30 @@ jobs:
       - name: Prune the Turborepo cache
         if: ${{ needs.changes.outputs.code == 'true' }}
         run: find .turbo/cache -type f -mtime +7 -delete
+
+  requirements:
+    name: Acceptance criteria coverage and tokens copy
+    needs: changes
+    if: ${{ needs.changes.outputs.requirements == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      # Skills aux versions de skills-lock.json (non versionnés dans le dépôt)
+      - name: Install the skills
+        run: node scripts/install-skills.mjs
+      # Échoue si la copie des tokens a été modifiée à la main. Elle peut être en retard sur specs/ui/tokens.css le temps
+      # qu'une PR de code suive la PR de specs qui change l'identité
+      - name: Tokens copy
+        run: node .claude/skills/design-system/scripts/tokens.mjs apps/web --check --strict
+      # Critères testés, seulement référencés ou non couverts, par fonctionnalité, et écrans livrés dont des critères ne
+      # sont pas testés : un relevé, qui n'échoue pas
+      - name: Acceptance criteria coverage
+        run: node .claude/skills/requirements-doc/scripts/trace.mjs specs/requirements
 
   e2e-api:
     name: End-to-end tests of the API

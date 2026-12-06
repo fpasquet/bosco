@@ -114,13 +114,14 @@ Le site ne sert qu'aux contributeurs : chaque page porte l'en-tête `X-Robots-Ta
 
 Le workflow « CI » (`.github/workflows/ci.yml`) commence par lister les chemins modifiés (job « Changed paths », `dorny/paths-filter`), puis lance en parallèle ce qu'ils touchent :
 
-| Job                                           | Quand                                                               | Contenu                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Commits, format, lint, types, tests and build | toujours ; lint, types, tests et build si le code change            | commitlint sur chaque commit de la PR, Prettier, `pnpm check` |
-| End-to-end tests of the API                   | `apps/api`, les paquets partagés ou les scénarios de l'API          | `pnpm e2e:api`, en rejeu                                      |
-| End-to-end tests of the web                   | `apps/api`, `apps/web`, les paquets partagés ou les parcours du web | `pnpm e2e:web`, ordinateur et téléphone                       |
+| Job                                           | Quand                                                               | Contenu                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Commits, format, lint, types, tests and build | toujours ; lint, types, tests et build si le code change            | commitlint sur chaque commit de la PR, Prettier, `pnpm check`               |
+| Acceptance criteria coverage and tokens copy  | les critères des specs, le code ou les tests                        | `make trace` (relevé, sans échec) ; copie des tokens non modifiée à la main |
+| End-to-end tests of the API                   | `apps/api`, les paquets partagés ou les scénarios de l'API          | `pnpm e2e:api`, en rejeu                                                    |
+| End-to-end tests of the web                   | `apps/api`, `apps/web`, les paquets partagés ou les parcours du web | `pnpm e2e:web`, ordinateur et téléphone                                     |
 
-Une PR de specs ou de documentation du dépôt s'arrête donc au format. Lancé à la main depuis l'onglet Actions, le workflow joue tous les jobs.
+Une PR de specs s'arrête donc au format et à la couverture des critères ; une PR de documentation du dépôt, au format. Lancé à la main depuis l'onglet Actions, le workflow joue tous les jobs. Les actions sont épinglées sur un commit, avec leur version en commentaire : une mise à jour change les deux.
 
 Chaque job garde le cache de Turborepo dans celui de GitHub Actions : une tâche dont les fichiers n'ont pas changé est rejouée au lieu d'être relancée. Une PR lit le cache de `main`, mais `main` ne lit pas celui d'une PR : après une fusion, `main` recalcule ce que le code fusionné change.
 

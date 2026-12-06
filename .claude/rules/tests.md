@@ -17,7 +17,7 @@ paths:
 
 ## Nommage et traçabilité
 
-- Titres en anglais. Un test qui vérifie un critère le cite en tête de son nom : `it('CA-SESS-04 · …')` ; un scénario le porte en tag (`@CA-SESS-04`, `@RF-SESS-02`, `@NF-13` sur la fonctionnalité). `trace.mjs` mesure la couverture (NF-19).
+- Titres en anglais. Un test qui vérifie un critère le cite en tête de son nom : `it('CA-SESS-04 · …')` ; un scénario le porte en tag (`@CA-SESS-04`, `@RF-SESS-02`, `@NF-13` sur la fonctionnalité). `make trace` mesure la couverture (NF-19), et la CI la relève à chaque PR qui touche les specs ou le code.
 - Les données reprennent le fil rouge des maquettes (`api-tarifs`, `creneaux`, `maison`, groupe « Club des Trois Lacs », session `c41e9a07`…).
 
 ## Scénarios Gherkin (playwright-bdd)

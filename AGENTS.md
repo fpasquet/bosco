@@ -55,6 +55,7 @@ make e2e              # e2e-api (anglais, en rejeu) puis e2e-web (français, ord
 make format-check
 make specs            # construit les specs et le cahier des charges (specs/)
 make tokens           # après une évolution des tokens dans les specs
+make trace            # critères d'acceptation couverts par les tests, par fonctionnalité
 ```
 
 ## Git
