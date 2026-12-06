@@ -1,11 +1,12 @@
 'use client';
-import { HardDrive, Radio, Trash2, TriangleAlert } from 'lucide-react';
+import { HardDrive, Radio, Trash2 } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import type { DataDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
 import { APP_NAME } from '@bosco/domain';
 import { count, isResetWord, names } from '../../lib/format';
+import { BranchesWarning } from './branches-warning';
 
 export interface ResetDialogProps {
   busy: boolean;
@@ -20,29 +21,6 @@ export interface ResetDialogProps {
 function erasedLine({ groups, projects, sessions, sources }: DataDto['reset']): string {
   const catalog = names([count(sources, 'source'), count(projects, 'projet'), count(groups, 'groupe')]);
   return `${catalog}, ${count(sessions, 'session')} et leur usage, le contexte, les téléphones appairés et les réglages sont effacés`;
-}
-
-function BranchesWarning({ branches }: { branches: readonly string[] }) {
-  if (branches.length === 0) return null;
-  const many = branches.length > 1;
-  return (
-    <li className="flex gap-2 rounded-card bg-warning-soft px-3 py-2">
-      <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
-      <span>
-        <b className="block font-medium">
-          {many
-            ? `${branches.length} bacs à sable ont une branche pas encore récupérée : `
-            : '1 bac à sable a une branche pas encore récupérée : '}
-          <span className="font-mono">{branches.join(', ')}</span>
-        </b>
-        <span className="block text-xs">
-          {many
-            ? 'Elles seront perdues. Récupère-les depuis leur session avant de réinitialiser.'
-            : 'Elle sera perdue. Récupère-la depuis sa session avant de réinitialiser.'}
-        </span>
-      </span>
-    </li>
-  );
 }
 
 /**
