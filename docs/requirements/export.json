@@ -1,11 +1,11 @@
 {
   "generator": "requirements-doc/scripts/export.mjs",
   "title": "Bosco · Cahier des charges",
-  "version": "0.48 · 19/11/2026",
+  "version": "0.49 · 19/11/2026",
   "source": {
-    "repository": "fpasquet/specs",
-    "path": "bosco/requirements",
-    "commit": "b454ddf"
+    "repository": "fpasquet/bosco",
+    "path": "specs/requirements",
+    "commit": "b05d21a"
   },
   "artifacts": {
     "specs": "https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1",
@@ -75,14 +75,14 @@
     "e19c": "done"
   },
   "files": {
-    "README.md": "e3b3c64512834f9d",
+    "README.md": "3bd7f3350d8184cc",
     "presentation.md": "c4421a387d83d832",
     "utilisateurs.md": "8167d5f123d1def1",
-    "lots/sessions.md": "5f0f0592d7d5e89b",
+    "lots/sessions.md": "f6dff81ce8cad7f0",
     "lots/contexte.md": "fa624cfd52ad8107",
     "lots/apps.md": "516f5c93e82b65f9",
-    "lots/reglages.md": "81d11fe33937db4b",
-    "interface.md": "172dfeaee6d306a1",
+    "lots/reglages.md": "5108746f5f07cbdd",
+    "interface.md": "8ad21723f0228905",
     "exigences-non-fonctionnelles.md": "a3188d2412dae334",
     "architecture.md": "4741a3960069cf45",
     "stack.md": "d9607ea143f96a75",
