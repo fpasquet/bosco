@@ -1,8 +1,8 @@
 <!-- Généré par export.mjs (skill requirements-doc) depuis sources/30-specs.md : ne pas modifier ici. -->
 
-# <a id="31-lot-1-sessions"></a>3.1 Lot 1 · Sessions
+# <a id="31-sessions"></a>3.1 Sessions
 
-## <a id="regles-fonctionnelles-du-lot"></a>Règles fonctionnelles du lot
+## <a id="regles-fonctionnelles-de-la-fonctionnalite"></a>Règles fonctionnelles de la fonctionnalité
 
 - **RF-SESS-01** · **1. Une session est découverte sans action de ta part** : toute session Claude Code écrite dans un dossier de configuration surveillé apparaît dans Bosco, avec son projet, sa branche et son profil (pro ou perso, ou les bacs à sable tenus par Bosco). Elle se range dans le projet qui contient son dossier de travail, sinon sous « Hors projet » ([E20a](contexte.md#e20a)). Bosco lit ces fichiers sans jamais les modifier.
 - **RF-SESS-02** · **2. Une session a un seul état** : T'attend (autorisation demandée, ou tour terminé : l'agent a rendu la main), En cours, Inactive (aucun événement depuis 15 min sans être close ; délai réglable dans les sources). Un tour terminé resté sans réponse devient lui aussi Inactive après ce délai. Sans suivi en direct, Bosco ne peut pas savoir qu'une session attend : seuls En cours et Inactive sont disponibles, Terminée et En échec. T'attend passe toujours en premier.
@@ -26,7 +26,7 @@
 
 ## <a id="e1"></a>E1 · Vue d'ensemble
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e1.html` · implémentation : **Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.)**
 
 ### <a id="e1a"></a>E1a · Vue d'ensemble : premier lancement
 
@@ -40,7 +40,7 @@ Règles de l'écran :
 1. Bienvenue : le logo, ce que fait Bosco en une phrase et ses trois usages (sessions qui t'attendent, autorisations, bacs à sable), au-dessus du choix des profils, sans fenêtre à fermer (règle 11). Le même texte, avec l'origine du nom, se rouvre à tout moment depuis le logo de la barre latérale ou de l'en-tête du téléphone (« À propos de Bosco »).
 2. Détection automatique des dossiers de configuration de Claude Code présents sur le poste : le dossier par défaut et ceux des autres profils (règle 1). Les deux sont cochés d'office ; en décocher un l'exclut de la surveillance.
 3. Rien n'est lu avant « Surveiller ces profils ». Bosco lit les sessions sans jamais modifier les fichiers des profils (règles 1 et 7) ; les nombres de dossiers et la date de la dernière session viennent d'un simple aperçu des dossiers.
-4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](reglages.md#e4i), règle 5 du lot 5). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
+4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](reglages.md#e4i), règle 5 de la fonctionnalité « Réglages »). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
 5. Le suivi en direct est facultatif, mais indispensable pour savoir qu'une session t'attend : sans lui, Bosco lit les sessions mais ne voit pas les attentes en temps réel, et le bandeau T'attend n'apparaît pas. L'installation se fait par profil dans [E4b](reglages.md#e4b) ; « Plus tard » masque l'encart, qui reste disponible dans les sources.
 
 **Mobile** : le même bloc en pleine largeur, avec le bouton principal collé en bas (44 px). L'ajout d'un autre dossier se fait depuis le poste, comme l'installation du suivi en direct.
@@ -135,7 +135,7 @@ Règles de l'écran :
 
 ## <a id="e2"></a>E2 · Détail d'une session
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
 
 ### <a id="e2a"></a>E2a · Détail d'une session : en cours
 
@@ -294,7 +294,7 @@ Règles de l'écran :
 
 ## <a id="e3"></a>E3 · Historique
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e3.html` · implémentation : **Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
 
 ### <a id="e3a"></a>E3a · Historique : recherche et liste
 
@@ -318,50 +318,9 @@ Règles de l'écran :
 
 Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé par projet, puis la répartition par projet et par modèle. L'identifiant est gardé pour ne pas le réutiliser.
 
-## <a id="e23"></a>E23 · Usage
-
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
-
-### <a id="e23a"></a>E23a · Usage : 30 derniers jours
-
-La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
-
-- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](contexte.md#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
-- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](reglages.md#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
-2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
-3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
-4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
-5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
-6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
-7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
-8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
-
-**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
-
-### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
-
-La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
-
-- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](contexte.md#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
-- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](reglages.md#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
-2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
-3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
-4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
-5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
-
-**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
-
 ## <a id="e15"></a>E15 · Notifications
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
 
 ### <a id="e15a"></a>E15a · Notifications : centre de notifications
 
@@ -382,7 +341,7 @@ Règles de l'écran :
 
 ### <a id="e15b"></a>E15b · Réglages : notifications
 
-L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([lot 5](reglages.md#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
+L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([E4a](reglages.md#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
 
 - **Depuis** « Réglages » en bas de la barre latérale, onglet « Notifications » · « Réglages des notifications » de [E15a](#e15a)
 - **Ensuite** [E15a](#e15a), qui suit les mêmes réglages
@@ -414,7 +373,7 @@ Règles de l'écran :
 
 ## <a id="e16"></a>E16 · Nouvelle session
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e16.html` · implémentation : **Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).)**
 
 ### <a id="e16a"></a>E16a · Nouvelle session : formulaire
 
@@ -505,6 +464,47 @@ Règles de l'écran :
 
 **Mobile** : la confirmation est une feuille du bas, avec le même texte ; « Donner l'accès complet » est en tête, pleine largeur.
 
+## <a id="e23"></a>E23 · Usage
+
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
+
+### <a id="e23a"></a>E23a · Usage : 30 derniers jours
+
+La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
+
+- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](contexte.md#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
+- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](reglages.md#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
+2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
+3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
+4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
+5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
+6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
+7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
+8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
+
+**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
+
+### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
+
+La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
+
+- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](contexte.md#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
+- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](reglages.md#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
+2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
+3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
+4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
+5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
+
+**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
+
 ## <a id="criteres-dacceptation"></a>Critères d'acceptation
 
 ### <a id="e1-vue-densemble"></a>E1 · Vue d'ensemble
@@ -571,34 +571,6 @@ Règles de l'écran :
 - **CA-SESS-147** · [E2a](#e2a) · Étant donné le détail d'une session, quand la personne clique sur le projet du fil d'Ariane (« Projets › creneaux »), alors la page du projet s'ouvre sur son onglet Sessions ([E21c](contexte.md#e21c)) ; quelle que soit l'entrée (barre latérale, tableau, notification), le fil est le même (RF-SESS-15).
 - **CA-SESS-148** · [E2a](#e2a) · Étant donné le téléphone, quand la personne ouvre le détail d'une session, alors l'écran est poussé et le fil d'Ariane devient le retour au projet (« creneaux ») (RF-SESS-15).
 
-### <a id="e3-historique"></a>E3 · Historique
-
-- **CA-SESS-47** · [E3a](#e3a) · Étant donné la liste de l'historique, quand la personne tape un mot du titre, d'un message ou d'une commande, alors la liste se filtre pendant la frappe, et le raccourci « / » place le curseur dans le champ de recherche.
-- **CA-SESS-48** · [E3a](#e3a) · Étant donné plusieurs filtres en puces (période, projet, profil, état), quand la personne les pose, alors ils se cumulent et se retirent un par un.
-- **CA-SESS-49** · [E3a](#e3a) · Étant donné la liste, quand la personne la parcourt, alors les jours se suivent du plus récent au plus ancien, chacun avec son total (nombre de sessions et coût estimé), et la liste se charge par jour au défilement (RF-SESS-05).
-- **CA-SESS-50** · [E3a](#e3a) · Étant donné une session « En échec », quand la personne regarde sa ligne, alors la raison est visible sous le titre et au survol du badge, et la ligne ouvre la session ; une session toujours ouverte garde son état actuel.
-- **CA-SESS-51** · [E3a](#e3a) · Étant donné une session plus vieille que la rétention de Claude Code, quand la personne la consulte, alors elle reste lisible mais sans reprise (RF-SESS-10).
-- **CA-SESS-52** · ~~[E3b](#e3b) · Étant donné l'onglet « Coûts », quand la personne l'ouvre, alors le total et la moyenne couvrent la période choisie, la moyenne ne comptant que les jours ouvrés, et tous les montants sont présentés comme des estimations (RF-SESS-05).~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-53** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne le lit, alors il montre une barre par jour ouvré empilée par projet, sur un axe de 0 à 8 $, avec aujourd'hui surligné et son total.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-54** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne survole un jour, alors le coût et les sessions par projet de ce jour s'affichent.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-55** · ~~[E3b](#e3b) · Étant donné le tableau « Par projet », quand la personne clique sur un projet, alors la liste [E3a](#e3a) s'ouvre déjà filtrée sur ce projet et sur la période ; le tableau se trie par colonne.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-149** · [E3a](#e3a) · Étant donné la page d'un projet, quand la personne clique sur « Voir l'historique », alors l'historique s'ouvre déjà filtré sur le projet, avec les sessions terminées du projet ([E21c](contexte.md#e21c)).
-- **CA-SESS-127** · [E3a](#e3a) · Étant donné un filtre « groupe » posé dans l'historique, quand la personne regarde la liste, alors elle garde les sessions de tous les projets du groupe, celles à plusieurs projets comprises, et le filtre se cumule avec les autres puces (RF-SESS-14).
-- **CA-SESS-175** · [E3a](#e3a) · Étant donné l'historique, quand la personne le regarde, alors il ne propose plus que la recherche des sessions, sans onglet « Coûts » : l'usage a sa page, ouverte par « Usage » dans la barre latérale ([E23a](#e23a)), et sur le téléphone par la bascule « Sessions | Usage » en tête de l'onglet (RF-SESS-18).
-
-### <a id="e15-notifications"></a>E15 · Notifications
-
-- **CA-SESS-83** · [E15b](#e15b) · Étant donné les réglages par défaut, quand une autorisation est demandée, que l'agent pose une question ou qu'une fin de tour finit par une question, alors une notification part ; une session terminée ne notifie pas tant que son réglage est coupé, et seuls les événements nouveaux notifient, jamais l'historique relu (RF-SESS-08).
-- **CA-SESS-84** · [E15b](#e15b) · Étant donné une fin de tour sans question, quand le réglage vaut « Après un long tour », alors elle ne notifie que si le tour, de la demande à la main rendue, a duré au moins le seuil (2 min par défaut, de 1 à 30) ; « Toujours » notifie chaque fin de tour, « Jamais » aucune (RF-SESS-08).
-- **CA-SESS-85** · [E15b](#e15b) · Étant donné une notification du bureau, quand elle s'affiche, alors elle porte l'icône de Bosco, son type et le projet en titre (« Question · reservations »), puis la session en gras, coupée à la fin d'un mot, et un extrait : les dernières phrases entières du message, sans mise en forme ; « Ouvrir » ouvre la session dans Bosco ; la suivante d'une même session la remplace ; une question ou une autorisation passe en priorité haute (RF-SESS-08).
-- **CA-SESS-86** · [E15b](#e15b) · Étant donné l'onglet Bosco au premier plan sur le poste, quand une notification arrive, alors elle s'affiche en message bref dans Bosco au lieu de la notification du bureau, tant que ce réglage est activé (RF-SESS-08).
-- **CA-SESS-150** · [E15b](#e15b) · Étant donné « Réglages » en bas de la barre latérale, quand la personne ouvre l'onglet « Notifications » ou clique sur « Réglages des notifications » du tiroir, alors le fil d'Ariane est « Réglages › Notifications », « Réglages » est actif dans la barre latérale et l'onglet est à côté de Sources, Téléphone, Abonnement Claude et Bac à sable (RF-SESS-15).
-- **CA-SESS-151** · [E15b](#e15b) · Étant donné le téléphone, quand la personne ouvre les réglages des notifications depuis « Réglages », alors l'écran est en lecture seule avec la mention « Modifiable depuis le poste » (RF-SESS-08).
-- **CA-SESS-87** · [E15a](#e15a) · Étant donné des notifications reçues, quand la personne ouvre la cloche, alors un tiroir les liste sur 7 jours, rangées par jour, les non lues comptées sur la cloche ; « À traiter » ne garde que ce qui attend encore une réponse, et « Tout marquer comme lu » vide le compteur sans rien effacer.
-- **CA-SESS-88** · [E15a](#e15a) · Étant donné une autorisation en attente dans le tiroir, quand la personne clique sur « Autoriser » ou « Refuser », alors la réponse part comme depuis le bandeau T'attend et la notification dit « autorisé dans Bosco » ; un clic sur une notification ouvre sa session et la marque lue (RF-SESS-03).
-- **CA-SESS-89** · [E15c](#e15c) · Étant donné un message bref, quand il s'affiche, alors il a la couleur de son sens, un titre et un extrait, une action au plus et une croix ; il se ferme seul après 5 s (8 s avec une action), reste ouvert au survol, et une question reste affichée jusqu'à ce qu'on l'ouvre ou la ferme ; trois messages au plus.
-- **CA-SESS-90** · [E15a](#e15a) · Étant donné le téléphone, quand la personne touche la cloche de la barre du haut, alors l'écran des notifications s'ouvre, avec les mêmes filtres, et une autorisation s'y répond.
-
 ### <a id="e2e-a-e2h-e16-sessions-pilotees-par-bosco"></a>E2e à E2h, E16 · Sessions pilotées par Bosco
 
 - **CA-SESS-91** · [E16a](#e16a) · ~~Étant donné un projet, un abonnement Claude (celui du groupe choisi, sinon l'abonnement par défaut) et un premier message, quand la personne clique sur « Démarrer », alors la session démarre sur le poste, dans le dossier du projet principal, avec le mode d'autorisations, le modèle et l'effort choisis ; elle s'ouvre dans Bosco et apparaît dans la vue d'ensemble avec l'icône des sessions pilotées. Une session déjà ouverte dans ce dossier, dans un terminal, est signalée sans bloquer (RF-SESS-04).~~ Retiré (17/11/2026, profil et valeurs par défaut en cascade, CA-SESS-155).
@@ -627,6 +599,57 @@ Règles de l'écran :
 - **CA-SESS-159** · [E16a](#e16a) · Étant donné un modèle qui ne permet pas « Approuver pour moi », quand la personne ouvre le menu des autorisations, alors ce mode est grisé avec sa raison (« Pas disponible avec ce modèle ») (RF-SESS-17).
 - **CA-SESS-160** · [E16a](#e16a) · Étant donné un mode, un modèle ou un effort choisi pour la session, quand la personne démarre, alors son choix l'emporte sur tous les niveaux de valeurs par défaut et se change ensuite entre deux tours depuis la session ([E2e](#e2e)) (RF-SESS-16).
 
+### <a id="e2i-e4f-canal-de-bosco"></a>E2i, E4f · Canal de Bosco
+
+- **CA-SESS-101** · [E2i](#e2i) · Étant donné une session ouverte dans un terminal, lancée avec le canal de Bosco, quand la personne lui écrit depuis Bosco, alors le texte arrive dans le terminal comme une saisie et l'agent y répond ; une image est refusée (« texte seulement ») ; sans canal, Bosco refuse et la bande « Ouverte dans un terminal » demeure (RF-SESS-09).
+- **CA-SESS-103** · [E2i](#e2i) · Étant donné une session dont le canal est ouvert, quand la personne ouvre son détail, alors l'en-tête porte « Canal de Bosco », la zone de message est réduite (texte seulement, sans réglages ni « Arrêter »), et ses demandes envoyées par le canal s'affichent dans le fil « depuis Bosco ».
+- **CA-SESS-104** · [E2a](#e2a) · Étant donné une session ouverte dans un terminal sans canal, quand la personne ouvre son détail, alors la bande « Ouverte dans un terminal » mène à l'installation du canal sur le profil de la session (E4f).
+
+### <a id="e2k-e16c-e16d-sessions-a-plusieurs-projets"></a>E2k, E16c, E16d · Sessions à plusieurs projets
+
+- **CA-SESS-132** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » choisi, quand la personne regarde le champ, alors ses projets le remplissent, le projet principal en tête, et retirer un projet par sa croix ou en ajouter par « + Projet » ne vaut que pour cette session sans changer le groupe (RF-SESS-14).
+- **CA-SESS-133** · [E16c](#e16c) · Étant donné plusieurs projets choisis, quand la personne clique sur l'étoile d'un autre projet, alors il devient le projet principal, dossier de travail de la session, qui voit les autres et peut les lire et les modifier (RF-SESS-14).
+- **CA-SESS-134** · [E16c](#e16c) · Étant donné une session déjà ouverte dans un terminal dans le dossier d'un des projets, quand la personne prépare la session, alors un avertissement non bloquant le signale pour ce projet et « Voir la session » ouvre l'autre session (RF-SESS-14).
+- **CA-SESS-135** · [E16c](#e16c) · ~~Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec l'abonnement « défaut du groupe », à défaut l'abonnement par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14).~~ Retiré (17/11/2026, profil proposé selon la cascade, CA-SESS-163).
+- **CA-SESS-163** · [E16c](#e16c) · Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec le profil « défaut du groupe », à défaut celui du projet principal, à défaut le profil par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14, RF-SESS-16).
+- **CA-SESS-164** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » qui règle les autorisations mais ni le modèle ni l'effort, quand la personne regarde la barre d'outils, alors elle montre « Approuver pour moi · défaut du groupe », « Défaut : Sonnet 5.5 » et « Défaut : effort élevé », leur menu disant « défaut du projet api-tarifs » sous l'option cochée, le mode Approuver pour moi étant coché et grisé avec sa raison si le modèle choisi ne le permet pas (RF-SESS-16, RF-SESS-17).
+- **CA-SESS-136** · [E16d](#e16d) · Étant donné un groupe lancé en « Bac à sable », quand la personne regarde le tableau, alors une copie par projet est prévue, toutes sur la même branche de session créée depuis la branche de départ de chacun, sans les fichiers modifiés non commités du poste ; un nom de branche déjà pris dans l'un des projets est refusé (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-137** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne lit le récapitulatif, alors la sortie réseau réunit les domaines de la liste générale et ceux de chaque projet (11 domaines, ouverts par « Voir » dans [E11a](reglages.md#e11a)), les accès et les fichiers du poste restant hors du bac à sable (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-165** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne regarde les puces, alors un mode réglé par le groupe (« Approuver pour moi », « Accès complet ») s'applique sans confirmation, et « Défaut : Accepter les modifications », « défaut en bac à sable », ne vaut que si aucun niveau ne règle les autorisations (RF-SESS-12, RF-SESS-16, RF-SESS-17).
+- **CA-SESS-138** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne ouvre son détail, alors la carte « Projets » montre le projet principal, marqué d'une étoile, où elle tourne, et les autres qu'elle voit, chacun avec sa branche et ses fichiers modifiés ; « Voir le diff » les réunit un par un (RF-SESS-14).
+- **CA-SESS-139** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne regarde la vue d'ensemble, la page de ses projets et les groupes, alors elle est rangée sous son projet principal (« api-tarifs +2 »), apparaît dans la page de chacun de ses projets, sous « Aussi dans ce projet » ([E21c](contexte.md#e21c)), et dans les groupes qui les contiennent (RF-SESS-06, RF-SESS-14, RF-SESS-15).
+- **CA-SESS-140** · [E2k](#e2k) · Étant donné une session pilotée à plusieurs projets entre deux tours, quand la personne copie la commande de reprise, alors elle ajoute les autres projets, précédée de `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` ; elle n'apparaît pas pendant un tour, et une session lancée dans un terminal n'a qu'un projet, celui de son dossier (RF-SESS-09, RF-SESS-14).
+- **CA-SESS-141** · [E2k](#e2k) · Étant donné une session à plusieurs projets en bac à sable, quand la personne ouvre son détail, alors la carte devient « Branches », une ligne par projet avec ce que la branche contient, et « Récupérer les branches » rapatrie celles qui ont du travail, un projet à la fois ou toutes, les projets sans changement étant laissés (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-142** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand l'agent reçoit son contexte, alors celui de chaque projet lui est transmis, le projet principal d'abord : instructions de « Tous les projets » et des groupes, puis décisions du projet ([E9f](contexte.md#e9f)) (RF-SESS-14).
+
+### <a id="e3-historique"></a>E3 · Historique
+
+- **CA-SESS-47** · [E3a](#e3a) · Étant donné la liste de l'historique, quand la personne tape un mot du titre, d'un message ou d'une commande, alors la liste se filtre pendant la frappe, et le raccourci « / » place le curseur dans le champ de recherche.
+- **CA-SESS-48** · [E3a](#e3a) · Étant donné plusieurs filtres en puces (période, projet, profil, état), quand la personne les pose, alors ils se cumulent et se retirent un par un.
+- **CA-SESS-49** · [E3a](#e3a) · Étant donné la liste, quand la personne la parcourt, alors les jours se suivent du plus récent au plus ancien, chacun avec son total (nombre de sessions et coût estimé), et la liste se charge par jour au défilement (RF-SESS-05).
+- **CA-SESS-50** · [E3a](#e3a) · Étant donné une session « En échec », quand la personne regarde sa ligne, alors la raison est visible sous le titre et au survol du badge, et la ligne ouvre la session ; une session toujours ouverte garde son état actuel.
+- **CA-SESS-51** · [E3a](#e3a) · Étant donné une session plus vieille que la rétention de Claude Code, quand la personne la consulte, alors elle reste lisible mais sans reprise (RF-SESS-10).
+- **CA-SESS-52** · ~~[E3b](#e3b) · Étant donné l'onglet « Coûts », quand la personne l'ouvre, alors le total et la moyenne couvrent la période choisie, la moyenne ne comptant que les jours ouvrés, et tous les montants sont présentés comme des estimations (RF-SESS-05).~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-53** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne le lit, alors il montre une barre par jour ouvré empilée par projet, sur un axe de 0 à 8 $, avec aujourd'hui surligné et son total.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-54** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne survole un jour, alors le coût et les sessions par projet de ce jour s'affichent.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-55** · ~~[E3b](#e3b) · Étant donné le tableau « Par projet », quand la personne clique sur un projet, alors la liste [E3a](#e3a) s'ouvre déjà filtrée sur ce projet et sur la période ; le tableau se trie par colonne.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-149** · [E3a](#e3a) · Étant donné la page d'un projet, quand la personne clique sur « Voir l'historique », alors l'historique s'ouvre déjà filtré sur le projet, avec les sessions terminées du projet ([E21c](contexte.md#e21c)).
+- **CA-SESS-127** · [E3a](#e3a) · Étant donné un filtre « groupe » posé dans l'historique, quand la personne regarde la liste, alors elle garde les sessions de tous les projets du groupe, celles à plusieurs projets comprises, et le filtre se cumule avec les autres puces (RF-SESS-14).
+- **CA-SESS-175** · [E3a](#e3a) · Étant donné l'historique, quand la personne le regarde, alors il ne propose plus que la recherche des sessions, sans onglet « Coûts » : l'usage a sa page, ouverte par « Usage » dans la barre latérale ([E23a](#e23a)), et sur le téléphone par la bascule « Sessions | Usage » en tête de l'onglet (RF-SESS-18).
+
+### <a id="e15-notifications"></a>E15 · Notifications
+
+- **CA-SESS-83** · [E15b](#e15b) · Étant donné les réglages par défaut, quand une autorisation est demandée, que l'agent pose une question ou qu'une fin de tour finit par une question, alors une notification part ; une session terminée ne notifie pas tant que son réglage est coupé, et seuls les événements nouveaux notifient, jamais l'historique relu (RF-SESS-08).
+- **CA-SESS-84** · [E15b](#e15b) · Étant donné une fin de tour sans question, quand le réglage vaut « Après un long tour », alors elle ne notifie que si le tour, de la demande à la main rendue, a duré au moins le seuil (2 min par défaut, de 1 à 30) ; « Toujours » notifie chaque fin de tour, « Jamais » aucune (RF-SESS-08).
+- **CA-SESS-85** · [E15b](#e15b) · Étant donné une notification du bureau, quand elle s'affiche, alors elle porte l'icône de Bosco, son type et le projet en titre (« Question · reservations »), puis la session en gras, coupée à la fin d'un mot, et un extrait : les dernières phrases entières du message, sans mise en forme ; « Ouvrir » ouvre la session dans Bosco ; la suivante d'une même session la remplace ; une question ou une autorisation passe en priorité haute (RF-SESS-08).
+- **CA-SESS-86** · [E15b](#e15b) · Étant donné l'onglet Bosco au premier plan sur le poste, quand une notification arrive, alors elle s'affiche en message bref dans Bosco au lieu de la notification du bureau, tant que ce réglage est activé (RF-SESS-08).
+- **CA-SESS-150** · [E15b](#e15b) · Étant donné « Réglages » en bas de la barre latérale, quand la personne ouvre l'onglet « Notifications » ou clique sur « Réglages des notifications » du tiroir, alors le fil d'Ariane est « Réglages › Notifications », « Réglages » est actif dans la barre latérale et l'onglet est à côté de Sources, Téléphone, Abonnement Claude et Bac à sable (RF-SESS-15).
+- **CA-SESS-151** · [E15b](#e15b) · Étant donné le téléphone, quand la personne ouvre les réglages des notifications depuis « Réglages », alors l'écran est en lecture seule avec la mention « Modifiable depuis le poste » (RF-SESS-08).
+- **CA-SESS-87** · [E15a](#e15a) · Étant donné des notifications reçues, quand la personne ouvre la cloche, alors un tiroir les liste sur 7 jours, rangées par jour, les non lues comptées sur la cloche ; « À traiter » ne garde que ce qui attend encore une réponse, et « Tout marquer comme lu » vide le compteur sans rien effacer.
+- **CA-SESS-88** · [E15a](#e15a) · Étant donné une autorisation en attente dans le tiroir, quand la personne clique sur « Autoriser » ou « Refuser », alors la réponse part comme depuis le bandeau T'attend et la notification dit « autorisé dans Bosco » ; un clic sur une notification ouvre sa session et la marque lue (RF-SESS-03).
+- **CA-SESS-89** · [E15c](#e15c) · Étant donné un message bref, quand il s'affiche, alors il a la couleur de son sens, un titre et un extrait, une action au plus et une croix ; il se ferme seul après 5 s (8 s avec une action), reste ouvert au survol, et une question reste affichée jusqu'à ce qu'on l'ouvre ou la ferme ; trois messages au plus.
+- **CA-SESS-90** · [E15a](#e15a) · Étant donné le téléphone, quand la personne touche la cloche de la barre du haut, alors l'écran des notifications s'ouvre, avec les mêmes filtres, et une autorisation s'y répond.
+
 ### <a id="e16e-acces-complet-sur-le-poste"></a>E16e · Accès complet sur le poste
 
 - **CA-SESS-170** · [E16e](#e16e) · Étant donné une session qui démarre sur le poste en « Accès complet », y compris quand ce mode vient d'un réglage par défaut (profil, projet ou groupe), quand la personne clique sur « Démarrer », alors une confirmation s'ouvre à chaque session, jamais une fois pour toutes (RF-SESS-17, RF-SESS-16).
@@ -634,12 +657,6 @@ Règles de l'écran :
 - **CA-SESS-172** · [E16e](#e16e) · Étant donné la confirmation, quand la personne clique sur « Annuler », alors elle se ferme et le formulaire reprend le mode précédent (RF-SESS-17).
 - **CA-SESS-173** · [E16e](#e16e) · Étant donné la confirmation, quand la personne clique sur « Donner l'accès complet », alors elle se ferme, la puce reste orange et « Démarrer » lance la session dont la barre d'outils montre la puce orange ; sur le téléphone, la confirmation est une feuille du bas où ce bouton est en tête, pleine largeur (RF-SESS-17, RF-SESS-07).
 - **CA-SESS-174** · [E16e](#e16e) · Étant donné une session lancée en bac à sable en « Accès complet », quand la personne la démarre, alors aucune confirmation n'est demandée, le bac à sable étant isolé du poste (RF-SESS-17).
-
-### <a id="e2i-e4f-canal-de-bosco"></a>E2i, E4f · Canal de Bosco
-
-- **CA-SESS-101** · [E2i](#e2i) · Étant donné une session ouverte dans un terminal, lancée avec le canal de Bosco, quand la personne lui écrit depuis Bosco, alors le texte arrive dans le terminal comme une saisie et l'agent y répond ; une image est refusée (« texte seulement ») ; sans canal, Bosco refuse et la bande « Ouverte dans un terminal » demeure (RF-SESS-09).
-- **CA-SESS-103** · [E2i](#e2i) · Étant donné une session dont le canal est ouvert, quand la personne ouvre son détail, alors l'en-tête porte « Canal de Bosco », la zone de message est réduite (texte seulement, sans réglages ni « Arrêter »), et ses demandes envoyées par le canal s'affichent dans le fil « depuis Bosco ».
-- **CA-SESS-104** · [E2a](#e2a) · Étant donné une session ouverte dans un terminal sans canal, quand la personne ouvre son détail, alors la bande « Ouverte dans un terminal » mène à l'installation du canal sur le profil de la session (E4f).
 
 ### <a id="e16b-e2j-sessions-en-bac-a-sable"></a>E16b, E2j · Sessions en bac à sable
 
@@ -658,23 +675,6 @@ Règles de l'écran :
 - **CA-SESS-161** · [E16b](#e16b) · Étant donné « Bac à sable » choisi, quand ni le profil, ni le groupe, ni le projet ne règlent les autorisations, alors le mode passe à « Accepter les modifications » : la puce affiche « Défaut : Accepter les modifications », et le menu dit « défaut en bac à sable » sous cette option (RF-SESS-12, RF-SESS-16).
 - **CA-SESS-162** · [E16b](#e16b) · Étant donné « Bac à sable » choisi et un niveau (profil, groupe ou projet) qui règle les autorisations, quand la personne regarde la puce, alors ce mode l'emporte, y compris « Approuver pour moi » ou « Accès complet », sans confirmation puisque le bac à sable est isolé du poste, et les cinq modes restent possibles (RF-SESS-12, RF-SESS-17).
 - **CA-SESS-185** · [E16b](#e16b) · Étant donné « Bac à sable » choisi, quand la personne démarre la session avec un nom de branche hors du préfixe `bosco/s-`, alors le démarrage est refusé et le formulaire le dit (RF-SESS-12).
-
-### <a id="e2k-e16c-e16d-sessions-a-plusieurs-projets"></a>E2k, E16c, E16d · Sessions à plusieurs projets
-
-- **CA-SESS-132** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » choisi, quand la personne regarde le champ, alors ses projets le remplissent, le projet principal en tête, et retirer un projet par sa croix ou en ajouter par « + Projet » ne vaut que pour cette session sans changer le groupe (RF-SESS-14).
-- **CA-SESS-133** · [E16c](#e16c) · Étant donné plusieurs projets choisis, quand la personne clique sur l'étoile d'un autre projet, alors il devient le projet principal, dossier de travail de la session, qui voit les autres et peut les lire et les modifier (RF-SESS-14).
-- **CA-SESS-134** · [E16c](#e16c) · Étant donné une session déjà ouverte dans un terminal dans le dossier d'un des projets, quand la personne prépare la session, alors un avertissement non bloquant le signale pour ce projet et « Voir la session » ouvre l'autre session (RF-SESS-14).
-- **CA-SESS-135** · [E16c](#e16c) · ~~Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec l'abonnement « défaut du groupe », à défaut l'abonnement par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14).~~ Retiré (17/11/2026, profil proposé selon la cascade, CA-SESS-163).
-- **CA-SESS-163** · [E16c](#e16c) · Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec le profil « défaut du groupe », à défaut celui du projet principal, à défaut le profil par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14, RF-SESS-16).
-- **CA-SESS-164** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » qui règle les autorisations mais ni le modèle ni l'effort, quand la personne regarde la barre d'outils, alors elle montre « Approuver pour moi · défaut du groupe », « Défaut : Sonnet 5.5 » et « Défaut : effort élevé », leur menu disant « défaut du projet api-tarifs » sous l'option cochée, le mode Approuver pour moi étant coché et grisé avec sa raison si le modèle choisi ne le permet pas (RF-SESS-16, RF-SESS-17).
-- **CA-SESS-136** · [E16d](#e16d) · Étant donné un groupe lancé en « Bac à sable », quand la personne regarde le tableau, alors une copie par projet est prévue, toutes sur la même branche de session créée depuis la branche de départ de chacun, sans les fichiers modifiés non commités du poste ; un nom de branche déjà pris dans l'un des projets est refusé (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-137** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne lit le récapitulatif, alors la sortie réseau réunit les domaines de la liste générale et ceux de chaque projet (11 domaines, ouverts par « Voir » dans [E11a](reglages.md#e11a)), les accès et les fichiers du poste restant hors du bac à sable (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-165** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne regarde les puces, alors un mode réglé par le groupe (« Approuver pour moi », « Accès complet ») s'applique sans confirmation, et « Défaut : Accepter les modifications », « défaut en bac à sable », ne vaut que si aucun niveau ne règle les autorisations (RF-SESS-12, RF-SESS-16, RF-SESS-17).
-- **CA-SESS-138** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne ouvre son détail, alors la carte « Projets » montre le projet principal, marqué d'une étoile, où elle tourne, et les autres qu'elle voit, chacun avec sa branche et ses fichiers modifiés ; « Voir le diff » les réunit un par un (RF-SESS-14).
-- **CA-SESS-139** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne regarde la vue d'ensemble, la page de ses projets et les groupes, alors elle est rangée sous son projet principal (« api-tarifs +2 »), apparaît dans la page de chacun de ses projets, sous « Aussi dans ce projet » ([E21c](contexte.md#e21c)), et dans les groupes qui les contiennent (RF-SESS-06, RF-SESS-14, RF-SESS-15).
-- **CA-SESS-140** · [E2k](#e2k) · Étant donné une session pilotée à plusieurs projets entre deux tours, quand la personne copie la commande de reprise, alors elle ajoute les autres projets, précédée de `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` ; elle n'apparaît pas pendant un tour, et une session lancée dans un terminal n'a qu'un projet, celui de son dossier (RF-SESS-09, RF-SESS-14).
-- **CA-SESS-141** · [E2k](#e2k) · Étant donné une session à plusieurs projets en bac à sable, quand la personne ouvre son détail, alors la carte devient « Branches », une ligne par projet avec ce que la branche contient, et « Récupérer les branches » rapatrie celles qui ont du travail, un projet à la fois ou toutes, les projets sans changement étant laissés (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-142** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand l'agent reçoit son contexte, alors celui de chaque projet lui est transmis, le projet principal d'abord : instructions de « Tous les projets » et des groupes, puis décisions du projet ([E9f](contexte.md#e9f)) (RF-SESS-14).
 
 ### <a id="e23-usage"></a>E23 · Usage
 

@@ -5,12 +5,13 @@
   "source": {
     "repository": "fpasquet/bosco",
     "path": "specs/requirements",
-    "commit": "b05d21a"
+    "commit": "38322f6"
   },
   "artifacts": {
     "specs": "https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1",
     "requirements": "https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4"
   },
+  "grouping": "features",
   "screens": {
     "e1": "done",
     "e2": "done",
@@ -75,13 +76,13 @@
     "e19c": "done"
   },
   "files": {
-    "README.md": "3bd7f3350d8184cc",
+    "README.md": "f6e60b51a6a8b0c4",
     "presentation.md": "c4421a387d83d832",
     "utilisateurs.md": "8167d5f123d1def1",
-    "lots/sessions.md": "f6dff81ce8cad7f0",
-    "lots/contexte.md": "fa624cfd52ad8107",
-    "lots/apps.md": "516f5c93e82b65f9",
-    "lots/reglages.md": "5108746f5f07cbdd",
+    "lots/sessions.md": "ae432547655b5233",
+    "lots/contexte.md": "a8ce43c24e59f283",
+    "lots/apps.md": "b19dbf60ebaee780",
+    "lots/reglages.md": "7ac6d212617d37d8",
     "interface.md": "8ad21723f0228905",
     "exigences-non-fonctionnelles.md": "a3188d2412dae334",
     "architecture.md": "4741a3960069cf45",

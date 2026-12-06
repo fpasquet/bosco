@@ -1,8 +1,8 @@
 <!-- Généré par export.mjs (skill requirements-doc) depuis sources/30-specs.md : ne pas modifier ici. -->
 
-# <a id="32-lot-3-projets-groupes-et-contexte"></a>3.2 Lot 3 · Projets, groupes et contexte
+# <a id="32-projets-groupes-et-contexte"></a>3.2 Projets, groupes et contexte
 
-## <a id="regles-fonctionnelles-du-lot"></a>Règles fonctionnelles du lot
+## <a id="regles-fonctionnelles-de-la-fonctionnalite"></a>Règles fonctionnelles de la fonctionnalité
 
 - **RF-CONT-01** · **1. Chaque agent reçoit le contexte de son projet** au lancement : les instructions de « Tous les projets », celles de chacun des groupes du projet, puis les décisions acceptées du projet, qui l'emportent, et sa place dans l'architecture. Pour une session à plusieurs projets, le contexte de chaque projet est transmis, le projet principal d'abord. Les décisions seulement proposées ne sont pas transmises. Pour une session interactive, cela demande le suivi en direct, et le texte est limité à 10 000 caractères.
 - **RF-CONT-02** · **2. Un agent propose, un humain décide** : un agent peut proposer une décision pendant son travail, jamais l'accepter, la modifier une fois acceptée ni changer un statut.
@@ -25,14 +25,14 @@
 - **RF-CONT-19** · **19. Un groupe réunit des projets**, et un projet peut être dans plusieurs groupes. Il sert à filtrer et à regrouper la vue d'ensemble et l'historique, à démarrer une session sur ses projets (le projet principal en tête) et à transmettre des instructions à leurs agents. Il remplace les socles : « Tous les projets » remplace le socle commun.
 - **RF-CONT-20** · **20. Les instructions d'un groupe s'ajoutent au contexte de chacun de ses projets**, après celles de « Tous les projets » ; une décision acceptée du projet l'emporte. Changer les instructions d'un groupe, ou ses projets quand il a des instructions, demande une confirmation qui compte les projets touchés ; les agents déjà lancés ne sont pas touchés.
 - **RF-CONT-21** · **21. Retirer un projet ne touche à rien sur le poste** : ses sessions passent sous « Hors projet », ses décisions sont gardées et reviennent s'il est ajouté de nouveau, et il sort de ses groupes. Son dossier rejoint les dossiers ignorés, pour qu'une nouvelle session ne le fasse pas revenir ; « Ne plus ignorer » le rétablit. Supprimer un groupe ne retire aucun projet.
-- **RF-CONT-22** · **22. Une nouvelle session reprend des valeurs par défaut pour son profil, ses autorisations, son modèle et son effort**, dans cet ordre : le choix de la session, le groupe choisi au démarrage, le projet principal, le profil réglé dans Bosco ([E4g](reglages.md#e4a)), puis ce que dit le profil Claude Code ; pour le profil lui-même : la session, le groupe, le projet, le profil par défaut. Chaque champ dit d'où vient sa valeur (« défaut du groupe », « défaut du projet api-tarifs »), et Bosco garde ces réglages sans modifier le profil Claude Code. Sans valeur à aucun niveau, un bac à sable démarre en « Accepter les modifications ». « Où elle tourne » reprend le dernier choix du projet principal. L'ordre complet est la règle 16 du lot 1 ; ils se règlent dans [E21a](#e21a) et [E22a](#e22a).
+- **RF-CONT-22** · **22. Une nouvelle session reprend des valeurs par défaut pour son profil, ses autorisations, son modèle et son effort**, dans cet ordre : le choix de la session, le groupe choisi au démarrage, le projet principal, le profil réglé dans Bosco ([E4g](reglages.md#e4a)), puis ce que dit le profil Claude Code ; pour le profil lui-même : la session, le groupe, le projet, le profil par défaut. Chaque champ dit d'où vient sa valeur (« défaut du groupe », « défaut du projet api-tarifs »), et Bosco garde ces réglages sans modifier le profil Claude Code. Sans valeur à aucun niveau, un bac à sable démarre en « Accepter les modifications ». « Où elle tourne » reprend le dernier choix du projet principal. L'ordre complet est la règle 16 de la fonctionnalité « Sessions » ; ils se règlent dans [E21a](#e21a) et [E22a](#e22a).
 - **RF-CONT-23** · **23. Au passage à cette version**, chaque dépôt découvert et affiché devient un projet, et les dépôts masqués deviennent des suggestions ignorées. Le socle commun devient « Tous les projets » ; chaque socle partagé devient un groupe, dont les décisions deviennent les instructions, et les projets d'un socle qui en héritait rejoignent aussi le groupe parent. Une exception devient une décision ordinaire du projet.
 - **RF-CONT-24** · **24. Projets et groupes se règlent par toi seul**, depuis le poste : le téléphone les lit, et peut démarrer une session avec un groupe.
 - **RF-CONT-25** · **25. Chaque dépôt git où une session a tourné devient un projet** (18/11/2026, DT-47) : dès que Bosco lit la session, au démarrage, après une réinitialisation ou pendant qu'elle tourne, le dépôt (celui d'origine pour un worktree) rejoint la liste, non épinglé, sans groupe, avec les valeurs par défaut, et ses sessions s'y rangent. Jamais le dossier personnel lui-même, les dossiers temporaires, ceux de Bosco, un dossier ignoré ou un dépôt qui n'existe plus : leurs sessions restent « Hors projet ». Un dossier sans git reste une suggestion : en faire un projet rangerait sous lui tout ce qu'il contient. La barre latérale ne change pas : elle montre les projets épinglés et ceux qui ont une session ouverte ; « Tous les projets » et les listes de choix les montrent tous.
 
 ## <a id="e20"></a>E20 · Projets
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e20.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.)**
 
 ### <a id="e20a"></a>E20a · Projets : liste, suggestions et groupes
 
@@ -104,7 +104,7 @@ Règles de l'écran :
 
 ## <a id="e21"></a>E21 · Page d'un projet
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e21.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).)**
 
 ### <a id="e21c"></a>E21c · Page d'un projet : sessions
 
@@ -116,7 +116,7 @@ Le premier onglet de la page d'un projet, ici creneaux : ses sessions, son bande
 Règles de l'écran :
 
 1. On arrive ici par le nom du projet dans la barre latérale, par « Tous les projets », par le fil d'Ariane d'une session (« Projets › creneaux ») ou par le menu ⋯ : dans tous les cas, la page dit sa place (« Projets › creneaux ») et la ligne du projet est active dans la barre latérale. Sessions est l'onglet par défaut ; le compteur de « Contexte » apparaît quand une décision attend ta validation (aucune ici).
-2. Le bandeau T'attend et les indicateurs ne comptent que les sessions de ce projet, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 du lot 1) ; le coût du jour reste estimé (règle 5 du lot 1), terminées comprises. Les sessions terminées aujourd'hui, des plus récentes aux plus anciennes, mènent à l'historique déjà filtré sur le projet ([E3a](sessions.md#e3a)).
+2. Le bandeau T'attend et les indicateurs ne comptent que les sessions de ce projet, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 de la fonctionnalité « Sessions ») ; le coût du jour reste estimé (règle 5 de la fonctionnalité « Sessions »), terminées comprises. Les sessions terminées aujourd'hui, des plus récentes aux plus anciennes, mènent à l'historique déjà filtré sur le projet ([E3a](sessions.md#e3a)).
 3. La colonne « Dossier » indique le sous-dossier où tourne la session : utile pour un monodépôt, où plusieurs paquets vivent côte à côte. Il n'y a pas d'intertitre de projet, puisqu'il n'y en a qu'un.
 4. « Aussi dans ce projet » liste les sessions à plusieurs projets dont creneaux est un projet ajouté, et non le principal : elles comptent une seule fois, dans la page de leur projet principal, dont le nom suit la session avec le nombre de projets ajoutés ([E2k](sessions.md#e2k)). La ligne n'apparaît que s'il y en a.
 5. « Nouvelle session » part de ce projet : le formulaire s'ouvre avec creneaux déjà choisi ([E16a](sessions.md#e16a)). Le bouton ⋯ à côté ouvre le même menu que dans la barre latérale ([E20d](#e20d)).
@@ -134,7 +134,7 @@ Règles de l'écran :
 
 1. L'en-tête est celui de toute page de projet : fil d'Ariane « Projets › api-tarifs », nom, chemin et branche, puce « git » (absente d'un dossier sans git), « Nouvelle session » et le menu ⋯ ([E20d](#e20d)). Les onglets sont Sessions ([E21c](#e21c)), Contexte ([E9a](#e9a), avec le compteur des décisions proposées par un agent qui attendent ta validation) et Réglages, celui-ci.
 2. Un projet peut être dans plusieurs groupes. « Ajouter à un groupe » ouvre un menu des autres groupes, avec « Nouveau groupe… ». Ajouter le projet à un groupe qui a des instructions demande la confirmation d'E22b.
-3. Ce sont les valeurs par défaut d'une nouvelle session dans ce projet (règle 22). Chaque ligne a un sélecteur dont la première option est « Hériter » : la valeur vient alors du profil, et la ligne dit d'où (« défaut du profil pro »). Ici, Modèle et Effort sont réglés pour le projet. L'ordre complet est celui de la règle 16 du lot 1 ; un groupe choisi au démarrage l'emporte sur le projet. « Où elle tourne » reprend le dernier choix fait ici, et le bac à sable est grisé, avec sa raison, pour un projet sans git. La branche de départ est celle que le bac à sable copie.
+3. Ce sont les valeurs par défaut d'une nouvelle session dans ce projet (règle 22). Chaque ligne a un sélecteur dont la première option est « Hériter » : la valeur vient alors du profil, et la ligne dit d'où (« défaut du profil pro »). Ici, Modèle et Effort sont réglés pour le projet. L'ordre complet est celui de la règle 16 de la fonctionnalité « Sessions » ; un groupe choisi au démarrage l'emporte sur le projet. « Où elle tourne » reprend le dernier choix fait ici, et le bac à sable est grisé, avec sa raison, pour un projet sans git. La branche de départ est celle que le bac à sable copie.
 4. Les domaines du projet s'ajoutent à la liste générale du bac à sable (E11a) pour ses sessions. Une session sur plusieurs projets réunit ceux de tous ses projets.
 5. « Retirer le projet » est volontairement discret : il ouvre la confirmation d'E21b.
 
@@ -158,7 +158,7 @@ Règles de l'écran :
 
 ## <a id="e22"></a>E22 · Page d'un groupe
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e22.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.)**
 
 ### <a id="e22d"></a>E22d · Page d'un groupe : sessions
 
@@ -169,7 +169,7 @@ Le premier onglet de la page d'un groupe, ici Club des Trois Lacs : les sessions
 
 Règles de l'écran :
 
-1. Les sessions de tous les projets du groupe, une fois chacune : une session à plusieurs projets ne figure qu'une fois, même si plusieurs de ses projets sont dans le groupe. Le bandeau T'attend et les indicateurs ne comptent que ces sessions, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 du lot 1) ; le coût du jour (3,15 $) reste estimé.
+1. Les sessions de tous les projets du groupe, une fois chacune : une session à plusieurs projets ne figure qu'une fois, même si plusieurs de ses projets sont dans le groupe. Le bandeau T'attend et les indicateurs ne comptent que ces sessions, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 de la fonctionnalité « Sessions ») ; le coût du jour (3,15 $) reste estimé.
 2. La colonne « Projet » indique le projet principal de la session, suivi du nombre de projets ajoutés (« api-tarifs +2 », [E2k](sessions.md#e2k)) ; un clic sur le nom ouvre la page de ce projet ([E21c](#e21c)).
 3. « Nouvelle session dans ce groupe » ouvre le formulaire avec le groupe déjà choisi et son projet principal en tête ([E16c](sessions.md#e16c)). Cette action est aussi possible depuis le téléphone.
 4. On arrive ici par le nom du groupe dans la barre latérale, par le menu ⋯ du groupe, ou par « Tous les projets » ; dans tous les cas la page dit sa place (« Groupes › Club des Trois Lacs ») et la ligne du groupe est active dans la barre latérale. Un groupe masqué de la barre latérale s'ouvre depuis « Tous les projets ».
@@ -185,8 +185,8 @@ L'onglet « Réglages » de la page d'un groupe : son nom, ses projets dans l'or
 
 Règles de l'écran :
 
-1. Un groupe réunit des projets, dans un ordre (règle 19). Le projet principal, marqué d'une étoile, est le dossier de travail des sessions démarrées avec le groupe (règle 14 du lot 1) ; « Définir comme principal » le change. « Ajouter des projets » propose les projets connus, puis « Parcourir les dossiers… » (E20b).
-2. Ces valeurs s'appliquent à une nouvelle session démarrée avec ce groupe et l'emportent sur celles des projets du groupe (règle 22 ; ordre complet : règle 16 du lot 1). Ici, le profil pro et le mode « Approuver pour moi » sont réglés pour le groupe ; Modèle et Effort héritent, et chaque ligne dit d'où vient sa valeur (« défaut du projet principal »). La première option de chaque sélecteur est « Hériter ».
+1. Un groupe réunit des projets, dans un ordre (règle 19). Le projet principal, marqué d'une étoile, est le dossier de travail des sessions démarrées avec le groupe (règle 14 de la fonctionnalité « Sessions ») ; « Définir comme principal » le change. « Ajouter des projets » propose les projets connus, puis « Parcourir les dossiers… » (E20b).
+2. Ces valeurs s'appliquent à une nouvelle session démarrée avec ce groupe et l'emportent sur celles des projets du groupe (règle 22 ; ordre complet : règle 16 de la fonctionnalité « Sessions »). Ici, le profil pro et le mode « Approuver pour moi » sont réglés pour le groupe ; Modèle et Effort héritent, et chaque ligne dit d'où vient sa valeur (« défaut du projet principal »). La première option de chaque sélecteur est « Hériter ».
 3. Un groupe masqué de la barre latérale reste utilisable depuis « Tous les projets » et dans les filtres ; seule sa ligne de la barre latérale disparaît.
 4. « Nouvelle session dans ce groupe » ouvre le formulaire de nouvelle session avec ce groupe déjà choisi ; le bouton ⋯ à côté ouvre le menu du groupe ([E20d](#e20d)). Cette action est aussi possible depuis le téléphone.
 5. Supprimer un groupe ne retire aucun projet (règle 21) : ils restent dans Bosco, avec leurs sessions et leurs décisions.
@@ -229,7 +229,7 @@ Règles de l'écran :
 
 ## <a id="e9"></a>E9 · Contexte d'un projet
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e9.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.)**
 
 ### <a id="e9a"></a>E9a · Contexte d'un projet
 
@@ -254,7 +254,7 @@ Règles de l'écran :
 Une décision écrite par l'agent de la session « Monter TypeScript en version 6 » (en bac à sable) pendant son travail. Elle n'est transmise à personne tant que tu ne l'as pas acceptée, modifiée ou refusée.
 
 - **Depuis** [E9a](#e9a) avec « Examiner »
-- **Ensuite** [E9a](#e9a) une fois acceptée ou refusée · [Lot 1 · E2a](sessions.md#e2a) avec le lien vers la session
+- **Ensuite** [E9a](#e9a) une fois acceptée ou refusée · [E2a](sessions.md#e2a) avec le lien vers la session
 
 Règles de l'écran :
 
@@ -333,7 +333,7 @@ Règles de l'écran :
 
 ## <a id="e14"></a>E14 · Socles (retiré)
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e14.html` · implémentation : **Livré (Retiré du code (feat/project-groups).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` · implémentation : **Livré (Retiré du code (feat/project-groups).)**
 
 ### <a id="e14a"></a>E14a · SoclesRetiré
 
