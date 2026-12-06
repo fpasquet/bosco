@@ -7,3 +7,53 @@
     <main data-slot="content" class="relative min-h-0 flex-1 overflow-hidden"></main>
   </div>
 </template>
+
+<!-- Revue de la tâche T-12 (E7a), écran complet avec coquille : page E7a et fond de calque de E7b, E7c et E10b -->
+<template id="tpl-backdrop-e7a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="taches">
+  <div class="flex h-full flex-col px-8 pt-6 pb-6">
+    <p class="text-xs text-muted">Tâches › T-12</p>
+    <div class="mt-2 flex items-start gap-4">
+      <div class="min-w-0 flex-1"><div class="flex items-center gap-2.5"><span class="badge badge-sm badge-soft badge-primary gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span><span class="shrink-0 rounded-control border border-line px-1.5 font-mono text-xs text-muted">T-12</span><h1 class="truncate font-display text-xl font-semibold tracking-tight">Ajouter les créneaux de nuit à la grille de tarifs</h1></div>
+        <p class="mt-1.5 flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-muted"><i data-lucide="bot" class="size-3.5"></i>api-tarifs · Worker · bosco/t-12-nuit depuis develop · démarrée à 14:47 · terminée à 14:56</p></div>
+      <div class="flex shrink-0 items-center gap-2"><button type="button" class="btn btn-ghost whitespace-nowrap text-muted"><i data-lucide="link" class="size-4"></i>Liens<span class="font-mono text-xs">3</span></button><div class="relative"><button type="button" class="btn btn-outline whitespace-nowrap"><i data-lucide="x" class="size-4"></i>Rejeter</button><span class="anno -top-3 -left-3">6</span></div><button type="button" class="btn btn-primary next-step whitespace-nowrap"><i data-lucide="check" class="size-4"></i>Valider</button></div>
+    </div>
+    <div class="mt-5 flex min-h-0 flex-1 gap-6">
+      <div class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card">
+        <div class="flex h-10 shrink-0 items-end gap-5 border-b border-line px-4 text-sm"><span class="border-b-2 border-primary pb-2 font-medium">Fil</span><span class="relative pb-2 text-muted">Modifications <span class="font-mono text-xs">2 fichiers · <span class="text-success">+38</span> <span class="text-danger">−4</span></span><span class="anno -top-1 -right-7">2</span></span><span class="ml-auto pb-2.5 text-xs text-muted">14:47 → 14:56 · 14 tours</span></div>
+        <div class="flex min-h-0 flex-1 flex-col justify-end gap-3 overflow-hidden px-4 pt-4 pb-4" data-clip-ok>
+          <div class="relative flex flex-col items-end gap-1"><p class="text-xs font-medium text-muted">Consigne de la tâche · <span class="font-mono tabular-nums">14:47</span></p><div class="max-w-[85%] rounded-card bg-primary-soft px-3 py-2"><p>Ajoute les créneaux de nuit à la grille de tarifs et écris un test de tarif, en suivant la décision DEC-3.</p><p class="mt-2 flex flex-wrap items-center gap-1.5 text-xs"><span class="text-muted">Avec</span><span class="rounded-control border border-line bg-surface px-1.5 font-mono">DEC-3</span><span class="rounded-control border border-line bg-surface px-1.5">Socle Node.js</span><span class="rounded-control border border-line bg-surface px-1.5">Droits d'api-tarifs</span><a class="ml-1 font-medium text-primary underline underline-offset-2">Voir le texte transmis</a></p></div><span class="anno -top-3 -left-3">1</span></div>
+          <div class="flex flex-col gap-2.5"><p class="text-xs font-medium text-muted">Agent · <span class="font-mono tabular-nums">14:48</span></p>
+            <p class="flex items-center gap-2 text-sm text-muted"><i data-lucide="file-text" class="size-4 shrink-0"></i>Lit <code class="rounded-control bg-surface-alt px-1 py-0.5 font-mono text-xs">src/grilles/grille.ts</code><i data-lucide="chevron-right" class="size-4 shrink-0"></i></p>
+            <p class="flex items-center gap-2 text-sm text-muted"><i data-lucide="file-pen" class="size-4 shrink-0"></i>Modifie <code class="rounded-control bg-surface-alt px-1 py-0.5 font-mono text-xs">src/grilles/grille.ts</code><span class="font-mono text-xs"><span class="text-success">+12</span> <span class="text-danger">−4</span></span><i data-lucide="chevron-right" class="size-4 shrink-0"></i></p>
+            <p class="flex items-center gap-2 text-sm text-muted"><i data-lucide="file-plus" class="size-4 shrink-0"></i>Crée <code class="rounded-control bg-surface-alt px-1 py-0.5 font-mono text-xs">test/grilles.test.ts</code><span class="font-mono text-xs"><span class="text-success">+26</span></span><i data-lucide="chevron-right" class="size-4 shrink-0"></i></p>
+            <p class="flex items-center gap-2 text-sm text-success"><i data-lucide="circle-check" class="size-4 shrink-0"></i>Lance <code class="rounded-control bg-surface-alt px-1 py-0.5 font-mono text-xs">ppnpm test</code> : 48 tests réussis<span class="text-muted tabular-nums">19 s</span><i data-lucide="chevron-right" class="size-4 shrink-0 text-muted"></i></p></div>
+          <div class="relative rounded-card border border-primary/40 bg-surface px-3 py-2.5"><p class="flex items-center gap-1.5 text-xs font-semibold text-primary"><i data-lucide="flag" class="size-3.5"></i>Compte rendu de l'agent · <span class="font-mono font-normal tabular-nums">14:56</span></p><p class="mt-1">Créneau de nuit ajouté à la grille et test de tarif écrit. <b class="font-semibold">À vérifier</b> : le passage de minuit (23:30 → 00:30).</p><p class="mt-1.5 text-xs text-muted">Tests déclarés par l'agent : Bosco ne les relance pas.</p></div>
+        </div>
+        <div class="relative shrink-0 border-t border-line px-3 pt-3 pb-3">
+          <div class="flex items-end gap-2 rounded-card border border-line bg-surface p-2 shadow-card"><div class="min-h-9 min-w-0 flex-1 px-1.5 py-1.5 text-muted">Demande une correction à l'agent…</div><button type="button" class="btn btn-primary btn-circle btn-sm" aria-label="Envoyer"><i data-lucide="arrow-up" class="size-4"></i></button></div>
+          <p class="mt-2 px-1 text-xs text-muted">Relance un tour sur bosco/t-12-nuit, dans la même conversation · reste 186 tours</p><span class="anno -top-3 right-3">7</span></div>
+      </div>
+      <div class="flex w-80 shrink-0 flex-col gap-3">
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Consommation</p>
+          <div class="mt-2"><div class="flex items-baseline justify-between"><span class="text-muted">Coût estimé</span><span class="font-mono text-xs tabular-nums">0,41 $ estimés</span></div></div>
+          <div class="mt-2.5"><div class="flex items-baseline justify-between"><span class="text-muted">Tours</span><span class="font-mono text-xs tabular-nums">14 tours sur 200</span></div><div class="mt-1 h-1.5 rounded-full bg-surface-alt"><div class="h-full w-[7%] rounded-full bg-info"></div></div></div>
+          <div class="mt-2.5"><div class="flex items-baseline justify-between"><span class="text-muted">Quota pro · 5 h</span><span class="font-mono text-xs tabular-nums">36 %</span></div><div class="mt-1 h-1.5 rounded-full bg-surface-alt"><div class="h-full w-[36%] rounded-full bg-info"></div></div></div>
+          <p class="mt-2 text-xs text-muted">9 min · Sonnet 5.5 · <span class="font-medium text-primary underline underline-offset-2">Droits appliqués</span></p>
+          <span class="anno -top-3 -right-3">3</span></div>
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Après validation</p>
+          <ul class="mt-2 flex flex-col gap-2 text-[13px]"><li class="flex items-start gap-2"><span class="mt-0.5 shrink-0 rounded-control border border-line px-1.5 font-mono text-xs">T-13</span><span>part tout de suite, sur la branche de T-12</span></li><li class="flex items-start gap-2"><span class="mt-0.5 shrink-0 rounded-control border border-line px-1.5 font-mono text-xs">T-15</span><span>attend encore T-14</span></li></ul>
+          <span class="anno -top-3 -right-3">4</span></div>
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">PR brouillon</p>
+          <p class="mt-1.5 flex items-center gap-1.5 text-xs"><i data-lucide="git-pull-request-draft" class="size-3.5 text-muted"></i>Réglage d'api-tarifs : <b class="font-medium">Demander à chaque fois</b></p>
+          <p class="mt-1 text-xs text-muted">À la validation, Bosco proposera de pousser la branche et d'ouvrir une PR en brouillon. Il ne fusionne jamais.</p>
+          <p class="mt-2 text-xs text-muted">Ou fusionner toi-même :</p>
+          <div class="mt-1 flex items-center gap-2 rounded-control border border-line bg-surface-alt px-2.5 py-1.5"><code class="flex-1 font-mono text-xs whitespace-nowrap">git merge bosco/t-12-nuit</code><i data-lucide="copy" class="size-3.5 shrink-0 text-muted"></i></div>
+          <span class="anno -top-3 -right-3">5</span></div>
+        <div class="rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Journal</p>
+          <ul class="mt-1.5 flex flex-col gap-1 text-xs"><li class="flex gap-2"><span class="w-10 shrink-0 font-mono text-muted tabular-nums">14:40</span>Créée, attend une place</li><li class="flex gap-2"><span class="w-10 shrink-0 font-mono text-muted tabular-nums">14:47</span>Démarrée · 1 agent sur 1</li><li class="flex gap-2"><span class="w-10 shrink-0 font-mono text-muted tabular-nums">14:56</span>À relire</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>

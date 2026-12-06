@@ -120,3 +120,42 @@
 - **CA-CONT-80** · [E19c](#e19c) · Étant donné que Docker ne répond plus, quand la personne regarde la barre latérale, alors « Conteneurs » reste affiché, en orange, avec « Docker ne répond pas ».
 - **CA-CONT-81** · [E19c](#e19c) · Étant donné le panneau ouvert pendant la panne, quand la personne le lit, alors un encadré dit depuis quand Docker ne répond pas et ce qui ne marche plus, et les dernières mesures restent visibles, grisées et datées, leurs actions désactivées.
 - **CA-CONT-82** · [E19c](#e19c) · Étant donné la panne, quand la personne clique sur « Réessayer », alors la connexion est retentée tout de suite ; sinon Bosco réessaie toutes les 30 s, et dès que Docker répond, le panneau revient à [E19a](#e19a) avec des valeurs à jour.
+
+##### E11b · Isolation du worker : sortie réseau et secrets
+
+- **CA-CONT-43** · [E11b](#e11b) · Étant donné la liste par défaut, quand la personne consulte les domaines, alors ils sont verrouillés et ne se retirent pas (RF-CONT-07).
+- **CA-CONT-44** · [E11b](#e11b) · Étant donné un domaine ajouté par nom, ou par `*.domaine` pour ses sous-domaines, quand la personne le retire d'un clic, alors il disparaît de la liste, et tout domaine absent de la liste est refusé (RF-CONT-07).
+- **CA-CONT-45** · [E11b](#e11b) · Étant donné un accès refusé, quand la personne consulte les refus, alors chaque refus est visible avec l'heure, la tâche et le domaine, et « Autoriser ce domaine » l'ajoute à la liste sans relancer la tâche (RF-CONT-07).
+- **CA-CONT-46** · [E11b](#e11b) · Étant donné le filtrage par nom de domaine, quand la personne ouvre l'écran, alors l'avertissement reste affiché : un domaine autorisé reste une sortie possible pour un agent qui voudrait y envoyer des données (RF-CONT-07).
+- **CA-CONT-47** · [E11b](#e11b) · Étant donné une tâche terminée, quand la personne consulte son dossier temporaire, alors les copies de l'accès Claude et du .npmrc ont été supprimées avec lui, et les accès des intégrations et les réglages du poste n'ont jamais été transmis (RF-CONT-05).
+- **CA-CONT-48** · [E11b](#e11b) · Étant donné une tâche du worker, quand elle tourne, alors elle compte dans les limites de l'abonnement Claude du profil choisi (RF-CONT-12).
+- **CA-CONT-67** · [E11b](#e11b) · Étant donné plusieurs profils surveillés, quand la personne clique sur « Modifier » à côté de l'abonnement Claude, alors seuls les profils qui ont un accès sont proposés, chacun avec son compte ; le profil choisi s'affiche avec son compte et vaut pour les tâches suivantes (RF-CONT-12).
+- **CA-CONT-68** · [E11b](#e11b) · Étant donné un .npmrc au chemin choisi (`~/.npmrc` par défaut), quand une tâche démarre, alors elle en reçoit une copie en lecture seule, les domaines de ses registres sont autorisés d'office et listés par scope, et ses jetons ne s'affichent jamais ; un chemin relatif est refusé (RF-CONT-05).
+- **CA-CONT-69** · [E11b](#e11b) · Étant donné plusieurs comptes connectés à GitHub CLI sur le poste, quand la personne regarde le compte GitHub par défaut, alors c'est le compte actif de GitHub CLI tant qu'elle n'en choisit pas un autre parmi les comptes connectés ; ce compte sert à Bosco sur le poste et n'est jamais transmis à l'agent (RF-CONT-05).
+- **CA-CONT-91** · [E11b](#e11b) · Étant donné la lecture Jira et Confluence désactivée, ce qui est le cas par défaut, quand une tâche du worker démarre, alors son agent n'a aucun connecteur claude.ai ni serveur MCP, et `mcp-proxy.anthropic.com` n'est pas dans la liste des domaines (RF-CONT-14).
+- **CA-CONT-92** · [E11b](#e11b) · Étant donné la lecture activée, quand une tâche du worker démarre, alors son agent peut appeler les seuls outils de lecture du connecteur Atlassian (ticket, liens distants d'un ticket, recherche JQL, page, sous-pages, recherche CQL, sites accessibles) ; tout autre outil de ce connecteur, et tout autre connecteur, lui est refusé, et aucun accès n'est copié dans son conteneur (RF-CONT-14).
+- **CA-CONT-93** · [E11b](#e11b) · Étant donné la lecture activée, quand la personne consulte les domaines, alors `mcp-proxy.anthropic.com` figure dans la liste par défaut, verrouillé ; désactivée, il n'y figure plus (RF-CONT-07, RF-CONT-14).
+- **CA-CONT-94** · [E11b](#e11b) · Étant donné un agent qui lit un ticket, une page ou lance une recherche par le connecteur, quand la personne ouvre le journal de la tâche, alors chaque lecture y est notée avec ce qui a été lu (clé du ticket, page ou recherche) (RF-CONT-14).
+- **CA-CONT-95** · [E11b](#e11b) · Étant donné la lecture activée et un compte claude.ai sans connecteur Atlassian branché, quand une tâche démarre, alors le journal de la tâche dit que le connecteur est indisponible et la tâche continue sans lui (RF-CONT-14).
+- **CA-CONT-96** · [E11b](#e11b) · Étant donné l'interrupteur de lecture, quand la personne le change sur le poste, alors le choix vaut pour les tâches qui démarrent ensuite ; sur le téléphone, il est en lecture seule, et aucune session ni aucun agent ne peut le changer (RF-CONT-09, RF-CONT-14).
+
+##### E12a · Environnement de test d'un projet
+
+- **CA-CONT-49** · [E12a](#e12a) · Étant donné le projet et sa branche de départ (ici develop), quand la personne consulte l'écran, alors les services de test sont lus dans le fichier des services de test de cette branche, jamais dans celle d'une tâche non relue (RF-CONT-08).
+- **CA-CONT-50** · [E12a](#e12a) · Étant donné le choix « Automatique », quand les services sont lancés, alors ceux qui ont une image le sont, sauf l'application elle-même et les images exclues par défaut ; « Choisir » permet de cocher les services un à un et « Aucun » désactive les services de test (RF-CONT-08).
+- **CA-CONT-51** · [E12a](#e12a) · Étant donné des options de lancement retirées par sécurité, quand la personne consulte les services écartés, alors elle voit les ports publiés et les volumes nommés écartés, rien n'est publié sur le poste et les données sont jetables (RF-CONT-08).
+- **CA-CONT-52** · [E12a](#e12a) · Étant donné des services de test lancés, quand l'agent les joint, alors ils sont sur un réseau privé sans Internet, joints par leur nom (database, redis) et non par une adresse (RF-CONT-08).
+- **CA-CONT-53** · [E12a](#e12a) · Étant donné un service qui ne démarre pas à temps, quand la tâche est lancée, alors elle continue sans services, l'agent en est prévenu et l'échec n'est pas bloquant (RF-CONT-08).
+- **CA-CONT-54** · [E12a](#e12a) · Étant donné un projet sans image choisie, quand une tâche est lancée, alors l'image par défaut décrite dans [E11a](#e11a) s'applique (RF-CONT-06).
+
+##### E19b · Conteneurs en cours : redémarrer un service de test
+
+- **CA-CONT-77** · [E19b](#e19b) · Étant donné un service de test, quand la personne clique sur « Redémarrer », alors la confirmation nomme la tâche qui l'utilise et ce qu'elle perd ; « Garder le service » ferme sans rien faire ; un agent n'a pas d'action « Redémarrer ».
+- **CA-CONT-78** · [E19b](#e19b) · Étant donné la confirmation, quand la personne redémarre le service, alors il redémarre sans être recréé (ses données de test restent), sa ligne affiche « Redémarrage… » puis ses valeurs reviennent dès que sa vérification d'état répond, et le journal de la tâche note le redémarrage avec l'heure ; l'agent n'est pas prévenu.
+- **CA-CONT-79** · [E19b](#e19b) · Étant donné un service qui ne répond pas dans les 180 s après son redémarrage, quand l'attente se termine, alors sa ligne passe « En échec » et le journal de la tâche le note.
+
+##### E19d · Conteneurs en cours : restés après une tâche
+
+- **CA-CONT-83** · [E19d](#e19d) · Étant donné un conteneur dont la tâche est finie (validée, rejetée, en échec, annulée), resté après un arrêt brutal de Bosco ou une suppression qui a échoué, quand la personne ouvre le panneau, alors il figure en tête dans « Restés après leur tâche », avec l'heure de la prochaine suppression automatique.
+- **CA-CONT-84** · [E19d](#e19d) · Étant donné des conteneurs restés, quand Bosco démarre puis toutes les heures, alors il les supprime ; « Supprimer » et « Tout supprimer maintenant » les suppriment tout de suite, sans confirmation.
+- **CA-CONT-85** · [E19d](#e19d) · Étant donné des conteneurs restés, quand la personne lit les totaux, alors ils ne comptent ni dans le processeur, ni dans la mémoire, ni dans la capacité du worker, ni dans le résumé de la barre latérale ; seule la place prise sur le disque est indiquée.

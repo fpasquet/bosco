@@ -8,5 +8,6 @@
     "prototype": "",
     "requirements": "https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4"
   },
-  "url": "https://specs.bosco.suitebase.dev/requirements/"
+  "url": "https://specs.bosco.suitebase.dev/requirements/",
+  "estimates": false
 }

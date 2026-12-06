@@ -5,7 +5,8 @@
   "screens": {
     "e4": "Sources, téléphone et données",
     "e11": "Bac à sable et abonnement",
-    "e19": "Conteneurs en cours"
+    "e19": "Conteneurs en cours",
+    "e12": "Environnement de test"
   },
   "status": {
     "e4": "done",
@@ -24,6 +25,14 @@
     "e11c": "done",
     "e19": "done",
     "e19a": "done",
-    "e19c": "done"
+    "e19c": "done",
+    "e11b": "gap",
+    "e12": {
+      "status": "gap",
+      "note": "Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37)."
+    },
+    "e12a": "gap",
+    "e19b": "gap",
+    "e19d": "gap"
   }
 }

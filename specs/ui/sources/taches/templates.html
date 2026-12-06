@@ -1,0 +1,40 @@
+<!-- Détail de la tâche T-13 (E13a), écran complet avec coquille : page E13a et fond du calque E13c. Même disposition que le détail d'une session : le fil au centre, la tâche à droite. Les pastilles, le repère d'action suivante et les menus sont masqués sous un calque (data-backdrop). -->
+<template id="tpl-backdrop-e13a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="taches">
+  <div class="flex h-full flex-col px-8 pt-6 pb-6">
+    <p class="text-xs text-muted">Tâches › T-13</p>
+    <div class="mt-2 flex items-start gap-4">
+      <div class="min-w-0 flex-1"><div class="relative flex w-fit max-w-full items-center gap-2.5"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><i data-lucide="lock" class="size-3"></i>Bloquée</span><span class="shrink-0 rounded-control border border-line px-1.5 font-mono text-xs text-muted">T-13</span><h1 class="truncate font-display text-xl font-semibold tracking-tight">Brancher la grille de nuit sur le calcul des remboursements</h1><span class="anno -top-3 -right-8">1</span></div>
+        <p class="mt-1.5 flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-muted"><i data-lucide="bot" class="size-3.5"></i>api-tarifs · Worker · créée à 14:58</p></div>
+      <div class="flex shrink-0 items-center gap-2"><div class="relative"><button type="button" class="btn btn-outline whitespace-nowrap"><i data-lucide="pencil" class="size-4"></i>Modifier</button><span class="anno -top-3 -left-3">3</span></div><div class="relative"><button type="button" class="btn btn-outline next-step whitespace-nowrap text-danger"><i data-lucide="ban" class="size-4"></i>Annuler la tâche</button><span class="anno -top-3 -right-3">5</span></div></div>
+    </div>
+    <div class="mt-5 flex min-h-0 flex-1 gap-6">
+      <div class="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card">
+        <div class="flex h-10 shrink-0 items-end gap-5 border-b border-line px-4 text-sm"><span class="border-b-2 border-primary pb-2 font-medium">Fil</span><span class="pb-2 text-muted opacity-50" aria-disabled="true">Modifications</span><span class="ml-auto pb-2.5 text-xs text-muted">pas encore démarrée</span></div>
+        <div class="flex min-h-0 flex-1 flex-col justify-end gap-4 overflow-hidden px-4 pt-4 pb-4" data-clip-ok>
+          <div class="relative flex flex-col items-end gap-1"><p class="text-xs font-medium text-muted">Consigne de la tâche · sera transmise au départ</p><div class="max-w-[85%] rounded-card bg-primary-soft px-3 py-2"><p>Branche la grille de nuit sur le calcul des remboursements : avant de rembourser un créneau, applique le tarif de nuit à ceux qui commencent après 22:00, puis écris un test qui le vérifie, en suivant la décision DEC-3.</p><p class="mt-2 flex flex-wrap items-center gap-1.5 text-xs"><span class="text-muted">Avec</span><span class="rounded-control border border-line bg-surface px-1.5 font-mono">DEC-3</span><span class="rounded-control border border-line bg-surface px-1.5">Socle Node.js</span><span class="rounded-control border border-line bg-surface px-1.5">Droits d'api-tarifs</span><a href="contexte.html#e9f" class="ml-1 font-medium text-primary underline underline-offset-2">Voir le texte transmis</a></p></div><span class="anno -top-3 -left-3">6</span></div>
+          <p class="mx-auto flex w-fit items-center gap-2 rounded-control bg-surface-alt px-3 py-1.5 text-xs text-muted"><i data-lucide="hourglass" class="size-3.5 shrink-0"></i>L'agent n'a pas encore démarré · partira quand T-12 sera validée, sur sa branche</p>
+        </div>
+      </div>
+      <div class="flex w-80 shrink-0 flex-col gap-3">
+        <div class="relative rounded-card border border-line bg-surface shadow-card">
+          <p class="flex items-center gap-2 border-b border-line px-4 py-2.5 text-xs font-semibold text-muted"><i data-lucide="lock" class="size-3.5"></i>Elle attend</p>
+          <div class="px-4 py-3"><div class="flex items-center gap-2"><span class="shrink-0 rounded-control border border-line px-1.5 font-mono text-xs">T-12</span><span class="badge badge-sm badge-soft badge-primary shrink-0 gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span><button type="button" class="btn btn-outline btn-sm ml-auto shrink-0 whitespace-nowrap">Voir T-12</button></div><p class="mt-1.5 text-[13px]">Ajouter les créneaux de nuit à la grille de tarifs</p></div>
+          <p class="flex items-center gap-2 border-t border-line px-4 py-2.5 text-[13px]"><i data-lucide="arrow-right" class="size-3.5 shrink-0 text-muted"></i><span class="whitespace-nowrap">Suivie de</span><span class="shrink-0 rounded-control border border-line px-1.5 font-mono text-xs">T-15</span><span class="min-w-0 truncate text-muted">Envoyer le récapitulatif avec les tarifs de nuit</span></p>
+          <span class="anno -top-3 -right-3">2</span></div>
+        <div class="rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Départ</p>
+          <p class="mt-1.5 flex items-center gap-2 text-[13px]"><i data-lucide="git-branch" class="size-3.5 shrink-0 text-muted"></i><span>Partira de</span><span class="font-mono text-xs">bosco/t-12-nuit</span></p>
+          <dl class="mt-1.5"><div class="flex items-baseline justify-between py-0.5"><dt class="text-muted">Tours (plafond)</dt><dd class="font-mono text-xs tabular-nums">200</dd></div><div class="flex items-baseline justify-between py-0.5"><dt class="text-muted">Modèle</dt><dd class="font-medium">Sonnet 5.5</dd></div><div class="flex items-baseline justify-between py-0.5"><dt class="text-muted">Effort</dt><dd class="font-medium">Moyen</dd></div></dl>
+          <p class="mt-1.5 text-xs text-muted">Outils du dépôt</p>
+          <p class="mt-1 flex flex-wrap gap-1 font-mono text-[11px]"><span class="rounded-control border border-line px-1.5 py-0.5">Lire</span><span class="rounded-control border border-line px-1.5 py-0.5">Écrire</span><span class="rounded-control border border-line px-1.5 py-0.5">Modifier</span><span class="rounded-control border border-line px-1.5 py-0.5">Chercher</span><span class="rounded-control border border-line px-1.5 py-0.5">Bash (ppnpm test)</span><span class="rounded-control border border-line px-1.5 py-0.5">Bash (pnpm lint)</span></p></div>
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Journal</p>
+          <ol class="mt-2 flex flex-col gap-2 text-[13px]">
+            <li class="flex items-center gap-3"><span class="w-11 shrink-0 font-mono text-xs text-muted">14:58</span><span class="size-1.5 shrink-0 rounded-full bg-line-strong"></span>Créée par toi</li>
+            <li class="flex items-center gap-3"><span class="w-11 shrink-0 font-mono text-xs text-muted">14:58</span><span class="size-1.5 shrink-0 rounded-full bg-line-strong"></span>En attente de T-12</li>
+          </ol>
+          <span class="anno -top-3 -right-3">4</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>

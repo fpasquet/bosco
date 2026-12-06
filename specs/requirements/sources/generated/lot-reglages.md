@@ -58,6 +58,18 @@ Règles de l'écran :
 
 **Mobile** : l'installation se fait sur le poste, pas sur le téléphone. L'écran mobile renvoie à l'ordinateur et montre seulement l'état du suivi des trois sources (pas de bouton d'installation ni de désinstallation).
 
+#### <a id="e11"></a>E11 · Bac à sable et abonnement
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré**
+
+##### <a id="e11b"></a>E11b · Sortie réseau et secretsMis de côté
+
+Ancien second sous-onglet de l'isolation du worker. L'identifiant est gardé pour ne pas le réutiliser.
+
+#### <a id="e4"></a>E4 · Sources, téléphone et données
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
+
 ##### <a id="e4c"></a>E4c · Téléphone : accès depuis le téléphone
 
 Onglet « Téléphone » des Réglages : l'interrupteur « Accès depuis le téléphone », l'adresse et les téléphones appairés (aucun ici). « Appairer un téléphone » ouvre une fenêtre, au-dessus de l'onglet, qui donne l'adresse à ouvrir sur le téléphone, par copie ou par QR code, et un code à saisir. Le code vaut 5 minutes et une seule fois. Sur le téléphone, un écran plein ne demande que ce code.
@@ -74,6 +86,44 @@ Règles de l'écran :
 5. Sur ce téléphone, « Autoriser » demande ensuite une confirmation avant d'envoyer la réponse à l'agent ([E2b](#e2b)).
 
 **Mobile** : l'écran de gauche est celui qui s'ouvre sur le téléphone à l'adresse affichée par le poste, sans les onglets de l'application, puisqu'elle n'est pas encore accessible. Un champ de six chiffres et un bouton « Appairer » de 44 px suffisent.
+
+#### <a id="e19"></a>E19 · Conteneurs en cours
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` · implémentation : **Livré**
+
+##### <a id="e19b"></a>E19b · Conteneurs en cours : redémarrer un service de testMis de côté
+
+Ancien écran de redémarrage d'un service de test. L'identifiant est gardé pour ne pas le réutiliser.
+
+##### <a id="e19d"></a>E19d · Conteneurs en cours : restés après une tâcheMis de côté
+
+Ancien écran des conteneurs restés après leur tâche. L'identifiant est gardé pour ne pas le réutiliser.
+
+#### <a id="e12"></a>E12 · Environnement de test
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e12.html) · `reglages/e12.html` · implémentation : **Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).)**
+
+##### <a id="e12a"></a>E12a · Environnement de test d'un projet
+
+Ce qui est lancé autour de l'agent pour tester un projet : l'image de l'agent et les services de test (base de données, cache), avec ce qui est écarté et pourquoi.
+
+- **Depuis** l'onglet « Environnements de test » des Réglages · le pied de [E11a](#e11a)
+- **Ensuite** le choix « Choisir » ouvre la sélection des services · [E8a](#e8a) pour les droits du projet
+
+Règles de l'écran :
+
+1. Les services de test sont lus dans le fichier des services de test du projet, à la branche de départ (ici develop), jamais dans la branche d'une tâche non relue : un agent ne peut pas se donner des services en modifiant ce fichier.
+2. « Automatique » lance les services qui ont une image, sauf l'application elle-même et les images exclues par défaut. « Choisir » permet de cocher les services un à un ; « Aucun » désactive les services de test.
+3. Certaines options de lancement sont retirées par sécurité : ports publiés, volumes nommés. Rien n'est publié sur le poste et les données sont jetables (règle 8).
+4. Les services tournent sur un réseau privé sans Internet. L'agent les joint par leur nom (database, redis), pas par une adresse.
+5. Chaque service est limité en mémoire et en processeur, et l'attente est bornée. Si un service ne démarre pas à temps, la tâche continue sans services et l'agent en est prévenu : l'échec n'est pas bloquant.
+6. L'image de l'agent se choisit par projet ; sans choix, l'image par défaut décrite dans [E11a](#e11a) s'applique. Les images privées sont téléchargées par le worker avec son propre accès, que l'agent ne voit pas.
+
+**Mobile** : écran poussé en lecture seule, cartes « Lancés », « Écartés » et « Dernier lancement ». Aucune modification possible ; la mention « Modifiable depuis le poste » l'explique.
+
+#### <a id="e4"></a>E4 · Sources, téléphone et données
+
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4d"></a>E4d · Réglages : dépôts découvertsRetiré
 

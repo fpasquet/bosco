@@ -1,0 +1,115 @@
+<section id="e5c" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E5c</span>File de tâches : worker indisponible<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Docker ne répond plus : le worker ne peut pas lancer d'agent. L'écran le dit clairement, rassure sur ce qui n'est pas perdu et laisse utilisable tout ce qui ne dépend pas du worker.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e5b" class="font-semibold text-doc-accent hover:underline">E5b</a> quand Docker s'arrête de répondre</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e5b" class="font-semibold text-doc-accent hover:underline">E5b</a> dès que Docker répond de nouveau · <a href="#e13b" class="font-semibold text-doc-accent hover:underline">E13b</a> pour une tâche en échec</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e5c-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="taches">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <div class="flex items-end gap-3">
+          <div><p class="text-xs text-muted">Poste local · jeudi 6 novembre</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Tâches</h1></div>
+          <span class="ml-auto inline-flex h-control items-center gap-2 rounded-control border border-danger/30 bg-danger-soft px-3 whitespace-nowrap text-danger"><i data-lucide="bot" class="size-4"></i>Worker : <b class="font-medium">indisponible</b></span>
+          <button type="button" class="btn btn-primary whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Nouvelle tâche</button>
+        </div>
+
+        <div class="relative mt-4 flex items-center gap-3 rounded-control border border-danger/30 bg-danger-soft px-4 py-3 text-danger"><i data-lucide="circle-alert" class="size-4 shrink-0"></i><div class="min-w-0 flex-1"><p class="font-medium">Docker ne répond pas depuis 15:09 : les tâches du worker attendent.</p><p class="relative mt-0.5 w-fit pr-9 text-xs">Bosco vérifie à intervalles réguliers et reprend dès que Docker répond.<span class="anno top-1/2 right-0 -translate-y-1/2">2</span></p></div><div class="relative shrink-0"><button type="button" class="next-step inline-flex h-control items-center gap-2 rounded-control border border-danger/30 bg-surface px-4 font-medium whitespace-nowrap text-danger"><i data-lucide="refresh-cw" class="size-4"></i>Réessayer</button></div><span class="anno -top-3 -left-3">1</span></div>
+
+        <div class="mt-4 flex items-center gap-5 border-b border-line">
+          <span class="-mb-px border-b-2 border-primary pb-2.5 font-medium">Actives <span class="ml-1 font-mono text-xs text-primary">5</span></span>
+          <span class="pb-2.5 text-muted">Terminées <span class="ml-1 font-mono text-xs">2</span></span>
+          <span class="relative pb-2.5 text-muted">Échecs <span class="ml-1 font-mono text-xs">1</span><span class="anno -top-1 -right-7">4</span></span>
+          <span class="ml-auto flex items-center gap-2 pb-2 text-xs text-muted"><span class="inline-flex h-7 items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 whitespace-nowrap">Dépôt : tous<i data-lucide="chevron-down" class="size-3.5"></i></span><span class="inline-flex h-7 items-center gap-1.5 rounded-control border border-line bg-surface px-2.5 whitespace-nowrap">Mode : tous<i data-lucide="chevron-down" class="size-3.5"></i></span></span>
+        </div>
+
+        <div class="mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_320px] gap-5 pb-6">
+          <div class="flex min-h-0 flex-col gap-4">
+            <div class="overflow-hidden rounded-card border border-line bg-surface shadow-card">
+              <table class="table w-full table-fixed border-collapse text-left">
+                <thead class="text-xs text-muted"><tr class="h-9 border-b border-line"><th class="pl-4 font-medium">Tâche</th><th class="w-36 font-medium">Attend</th><th class="w-32 pr-4 text-right font-medium">Coût estimé</th></tr></thead>
+                <tbody class="divide-y divide-line">
+                  <tr class="bg-primary-soft/40">
+                    <td class="py-3 pr-3 pl-4 align-top"><p class="truncate font-medium"><span class="mr-1.5 font-mono text-xs text-muted">T-12</span>Ajouter les créneaux de nuit à la grille de tarifs</p><div class="mt-1.5 flex min-w-0 items-center gap-2.5"><span class="badge badge-sm badge-soft badge-primary gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span><span class="flex shrink-0 items-center gap-1 text-xs text-muted"><i data-lucide="bot" class="size-3.5"></i>Worker</span><span class="truncate font-mono text-xs text-muted">api-tarifs · depuis 14:56 · 2 fichiers +38 −4</span></div></td>
+                    <td class="py-3 align-top"><span class="text-muted">—</span></td>
+                    <td class="py-3 pr-4 text-right align-top"><span class="block font-mono text-xs whitespace-nowrap tabular-nums">0,41 $ estimés</span><button type="button" class="btn btn-outline btn-sm mt-1.5">Relire</button></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 pl-4 align-top"><p class="truncate font-medium"><span class="mr-1.5 font-mono text-xs text-muted">T-14</span>Ajouter les tests de bout en bout du récapitulatif</p><div class="mt-1.5 flex min-w-0 items-center gap-2.5"><span class="badge badge-sm badge-soft badge-warning gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-warning"></span>En attente d'une session</span><span class="flex shrink-0 items-center gap-1 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5"></i>Ma session</span><span class="truncate font-mono text-xs text-muted">notifications · utilisable sans Docker</span></div></td>
+                    <td class="relative py-3 align-top"><span class="text-muted">—</span><span class="anno top-2.5 right-2">3</span></td>
+                    <td class="py-3 pr-4 text-right align-top"><span class="text-muted">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 pl-4 align-top"><p class="truncate font-medium"><span class="mr-1.5 font-mono text-xs text-muted">T-17</span>Documenter les grilles de tarifs dans le README</p><div class="mt-1.5 flex min-w-0 items-center gap-2.5"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-muted"></span>En file</span><span class="flex shrink-0 items-center gap-1 text-xs text-muted"><i data-lucide="bot" class="size-3.5"></i>Worker</span><span class="truncate font-mono text-xs text-muted">api-tarifs · Worker indisponible</span></div></td>
+                    <td class="py-3 align-top"><span class="text-muted">—</span></td>
+                    <td class="py-3 pr-4 text-right align-top"><span class="text-muted">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 pl-4 align-top"><p class="truncate font-medium"><span class="mr-1.5 font-mono text-xs text-muted">T-13</span>Brancher la grille de nuit sur le calcul des remboursements</p><div class="mt-1.5 flex min-w-0 items-center gap-2.5"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><i data-lucide="lock" class="size-3"></i>Bloquée</span><span class="flex shrink-0 items-center gap-1 text-xs text-muted"><i data-lucide="bot" class="size-3.5"></i>Worker</span><span class="truncate font-mono text-xs text-muted">api-tarifs · partira de la branche de T-12</span></div></td>
+                    <td class="py-3 align-top"><span class="inline-flex items-center gap-1 rounded-control border border-line px-1.5 py-0.5 font-mono text-xs"><span class="size-1.5 rounded-full bg-primary"></span>T-12</span></td>
+                    <td class="py-3 pr-4 text-right align-top"><span class="text-muted">—</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-3 pl-4 align-top"><p class="truncate font-medium"><span class="mr-1.5 font-mono text-xs text-muted">T-15</span>Envoyer le récapitulatif avec les tarifs de nuit</p><div class="mt-1.5 flex min-w-0 items-center gap-2.5"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><i data-lucide="lock" class="size-3"></i>Bloquée</span><span class="flex shrink-0 items-center gap-1 text-xs text-muted"><i data-lucide="bot" class="size-3.5"></i>Worker</span><span class="truncate font-mono text-xs text-muted">creneaux · packages/notifications</span></div></td>
+                    <td class="py-3 align-top"><span class="flex flex-wrap gap-1"><span class="inline-flex items-center gap-1 rounded-control border border-line px-1.5 py-0.5 font-mono text-xs"><i data-lucide="lock" class="size-3 text-muted"></i>T-13</span><span class="inline-flex items-center gap-1 rounded-control border border-line px-1.5 py-0.5 font-mono text-xs"><span class="size-1.5 rounded-full bg-warning"></span>T-14</span></span></td>
+                    <td class="py-3 pr-4 text-right align-top"><span class="text-muted">—</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="relative flex min-h-0 flex-col rounded-card border border-line bg-surface p-4 shadow-card">
+            <p class="font-semibold">Enchaînement</p>
+            <p class="mt-0.5 text-xs text-muted">Une tâche part quand toutes ses flèches entrantes sont validées.</p>
+            <div class="relative mt-4 min-h-0 flex-1 overflow-hidden rounded-control border border-line bg-surface-alt [background-image:radial-gradient(var(--color-line-strong)_1px,transparent_1px)] [background-size:16px_16px]" data-clip-ok>
+              <div class="absolute inset-x-0 top-1/2 h-[300px] -translate-y-1/2 text-xs">
+                <svg class="absolute inset-0 size-full text-line-strong" viewBox="0 0 288 300" fill="none" aria-hidden="true">
+                  <defs><marker id="arrow-e5c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+                  <path d="M72 76V122" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-e5c)"/>
+                  <path d="M72 188C72 212 144 210 144 234" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-e5c)"/>
+                  <path d="M216 76C216 160 144 150 144 234" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow-e5c)"/>
+                </svg>
+                <span class="absolute top-[91px] left-[72px] -translate-x-1/2 rounded bg-surface px-1.5 font-mono text-[10px] leading-4 whitespace-nowrap text-muted ring-1 ring-line">même branche</span>
+                <div class="absolute top-3 left-1.5 h-16 w-[132px] rounded-control leading-4 border border-primary bg-primary-soft px-2 py-1.5 shadow-card"><p class="flex items-center gap-1.5 font-mono text-[11px] font-medium whitespace-nowrap text-primary"><span class="size-1.5 rounded-full bg-primary"></span>T-12 · À relire</p><p class="mt-0.5 truncate text-ink">Créneaux de nuit</p><p class="font-mono text-[11px] text-muted">api-tarifs</p></div>
+                <div class="absolute top-3 left-[150px] h-16 w-[132px] rounded-control leading-4 border border-warning/60 bg-warning-soft px-2 py-1.5 shadow-card"><p class="font-mono text-[11px] font-medium whitespace-nowrap text-warning">T-14 · Session</p><p class="mt-0.5 truncate">Tests du récapitulatif</p><p class="font-mono text-[11px] text-muted">creneaux</p></div>
+                <div class="absolute top-[124px] left-1.5 h-16 w-[132px] rounded-control leading-4 border border-line-strong bg-surface px-2 py-1.5 shadow-card"><p class="flex items-center gap-1.5 font-mono text-[11px] font-medium whitespace-nowrap text-muted"><i data-lucide="lock" class="size-3"></i>T-13 · Bloquée</p><p class="mt-0.5 truncate">Grille et remboursements</p><p class="font-mono text-[11px] text-muted">api-tarifs</p></div>
+                <div class="absolute top-[236px] left-[78px] h-16 w-[132px] rounded-control leading-4 border border-line-strong bg-surface px-2 py-1.5 shadow-card"><p class="flex items-center gap-1.5 font-mono text-[11px] font-medium whitespace-nowrap text-muted"><i data-lucide="lock" class="size-3"></i>T-15 · Bloquée</p><p class="mt-0.5 truncate">Récapitulatif de nuit</p><p class="font-mono text-[11px] text-muted">creneaux</p></div>
+              </div>
+              <div class="absolute bottom-2 left-2 flex flex-col divide-y divide-line overflow-hidden rounded-control border border-line bg-surface shadow-card"><span class="grid size-7 place-items-center text-muted"><i data-lucide="plus" class="size-3.5"></i></span><span class="grid size-7 place-items-center text-muted"><i data-lucide="minus" class="size-3.5"></i></span><span class="grid size-7 place-items-center text-muted" title="Recentrer"><i data-lucide="scan" class="size-3.5"></i></span></div>
+              
+            </div>
+            <div class="mt-3 rounded-control bg-surface-alt px-3 py-2.5 text-xs leading-relaxed text-muted"><b class="font-medium text-ink">Valider T-12</b> débloque T-13, mais elle ne partira qu'au retour de Docker.</div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e5c-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="shell-mobile" data-active="taches" data-slot-title="Tâches">
+          <div class="flex h-full flex-col">
+            <div class="relative mx-3 mt-3 flex items-start gap-2.5 rounded-control border border-danger/30 bg-danger-soft px-3 py-2.5 text-danger"><i data-lucide="circle-alert" class="mt-0.5 size-4 shrink-0"></i><div class="min-w-0 flex-1"><p class="font-medium">Docker ne répond pas depuis 15:09 : les tâches du worker attendent.</p><div class="relative mt-2"><button type="button" class="next-step inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-danger/30 bg-surface font-medium text-danger"><i data-lucide="refresh-cw" class="size-4"></i>Réessayer</button></div><p class="relative mt-2 w-fit pr-7 text-xs">Reprise automatique dès que Docker répond.<span class="anno top-1/2 right-0 -translate-y-1/2">2</span></p></div><span class="anno -top-3 -left-1">1</span></div>
+            <div class="flex min-h-0 flex-1 flex-col gap-2.5 overflow-hidden px-3 pt-3" data-clip-ok>
+              <div class="rounded-card border border-primary bg-surface p-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-soft badge-primary gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span><span class="font-mono text-xs text-muted">T-12</span><span class="ml-auto text-xs text-muted">14:56</span></div><p class="mt-1.5 font-medium">Ajouter les créneaux de nuit à la grille de tarifs</p><p class="font-mono text-[11px] text-muted">api-tarifs · Worker · 0,41 $ estimés</p></div>
+              <div class="relative rounded-card border border-line bg-surface p-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-soft badge-warning gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-warning"></span>En attente d'une session</span><span class="font-mono text-xs text-muted">T-14</span></div><p class="mt-1.5 font-medium">Ajouter les tests de bout en bout du récapitulatif</p><p class="text-xs text-muted">Ne dépend pas de Docker</p><span class="anno top-2 -right-2">3</span></div>
+              <div class="rounded-card border border-line bg-surface p-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-muted"></span>En file</span><span class="font-mono text-xs text-muted">T-17</span></div><p class="mt-1.5 font-medium">Documenter les grilles de tarifs dans le README</p><p class="text-xs text-muted">Worker indisponible</p></div>
+              <div class="rounded-card border border-line bg-surface p-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-ghost border-line-strong gap-1.5 whitespace-nowrap"><i data-lucide="lock" class="size-3"></i>Bloquée</span><span class="font-mono text-xs text-muted">T-13</span></div><p class="mt-1.5 font-medium">Brancher la grille de nuit sur le calcul des remboursements</p><p class="mt-1 flex items-center gap-1.5 text-xs text-muted">Attend <span class="inline-flex items-center gap-1 rounded-control border border-line px-1.5 font-mono"><span class="size-1.5 rounded-full bg-primary"></span>T-12</span></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Aucune tâche n'échoue parce que Docker est indisponible : les tâches du worker restent en file ou bloquées, avec la raison « Worker indisponible », et rien n'est perdu. L'indicateur du haut passe en rouge. Le même état s'applique si l'accès à l'abonnement Claude manque (règle 12 de la fonctionnalité « Projets, groupes et contexte ») : les tâches du worker attendent, avec la même raison.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Bosco revérifie seul : dès que Docker répond, le bandeau disparaît et les tâches prêtes partent selon la place et la mémoire (règle 5). « Réessayer » force la vérification tout de suite.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Les tâches « Ma session » ne dépendent pas de Docker : elles se prennent depuis Claude Code comme d'habitude (T-14). « Relire » et « Valider » restent possibles aussi.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>Une tâche en cours au moment de la coupure passe « En échec » (motif « Docker ne répond pas »). Elle apparaît dans l'onglet Échecs et se relance depuis son détail (<a href="#e13b" class="text-doc-accent hover:underline">E13b</a>), une fois Docker revenu.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : le même bandeau en tête de liste, avec « Réessayer » en 44 px, puis les cartes dans le même ordre. L'enchaînement n'existe pas sur mobile. Pas de pastille 4 : l'onglet Échecs n'est pas montré sur cette capture.</p>
+    </div>
+  </div>
+</section>

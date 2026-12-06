@@ -1,0 +1,80 @@
+<section id="e12a" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E12a</span>Environnement de test d'un projet<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Ce qui est lancé autour de l'agent pour tester un projet : l'image de l'agent et les services de test (base de données, cache), avec ce qui est écarté et pourquoi.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> l'onglet « Environnements de test » des Réglages · le pied de <a href="#e11a" class="font-semibold text-doc-accent hover:underline">E11a</a></span><span><b class="font-semibold text-doc-fg">Ensuite</b> le choix « Choisir » ouvre la sélection des services · <a href="taches.html#e8a" class="font-semibold text-doc-accent hover:underline">E8a</a> pour les droits du projet</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 800 (page entière)</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e12a-desktop" class="relative h-[800px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="reglages">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <div class="flex items-end gap-3"><div><p class="text-xs text-muted">Poste local · jeudi 6 novembre</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Réglages</h1></div></div>
+        <div class="mt-5"><div class="flex items-center gap-5 border-b border-line"><span class="pb-2.5 text-muted">Isolation du worker</span><span class="-mb-px border-b-2 border-primary pb-2.5 font-medium">Environnements de test</span><span class="pb-2.5 text-muted">Droits des agents</span></div></div>
+        <div class="mt-4 flex items-center gap-3"><span class="btn btn-outline relative"><i data-lucide="folder-git-2" class="size-4 text-muted"></i>api-tarifs<i data-lucide="chevron-down" class="size-4 text-muted"></i></span></div>
+        <div class="mt-4 grid grid-cols-[minmax(0,1fr)_340px] gap-4">
+          <div class="flex flex-col gap-4">
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+          <p class="font-medium">Services de test</p>
+          <p class="relative mt-1 w-fit pr-9 text-xs text-muted">Source : fichier des services de test du projet, lu sur <span class="font-mono">develop</span><span class="anno top-1/2 right-0 -translate-y-1/2">1</span></p>
+          <div class="relative mt-2 w-fit pr-9"><span class="inline-flex w-fit rounded-control bg-surface-alt p-0.5"><span class="inline-flex h-8 items-center rounded-control bg-surface px-3 font-medium shadow-card">Automatique</span><span class="btn btn-ghost btn-sm next-step text-muted">Choisir</span><span class="btn btn-ghost btn-sm text-muted">Aucun</span></span><span class="anno top-1/2 right-0 -translate-y-1/2">2</span></div>
+          <p class="mt-3 text-xs font-medium text-muted">Lancés</p>
+          <ul class="divide-y divide-line"><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">database</span><span class="font-mono text-xs text-muted">postgres:16</span><span class="ml-auto text-xs text-muted">1 Go · 1 processeur</span></li><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">redis</span><span class="font-mono text-xs text-muted">redis:7</span><span class="ml-auto text-xs text-muted">1 Go · 1 processeur</span></li><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">fake-stripe</span><span class="font-mono text-xs text-muted">stripe-mock:0.188</span><span class="ml-auto text-xs text-muted">1 Go · 1 processeur</span></li></ul>
+          <p class="mt-3 text-xs font-medium text-muted">Écartés</p>
+          <ul class="divide-y divide-line"><li class="flex items-center gap-3 py-2"><i data-lucide="circle-slash" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">app</span><span class="ml-auto text-xs text-muted">c'est l'application elle-même</span></li><li class="flex items-center gap-3 py-2"><i data-lucide="circle-slash" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">node</span><span class="ml-auto text-xs text-muted">sert à lancer l'application</span></li></ul>
+          <p class="mt-3 text-xs font-medium text-muted">Options retirées</p>
+          <div class="relative mt-1.5 flex flex-wrap items-center gap-1.5"><span class="rounded-control border border-line px-1.5 py-0.5 text-xs">ports publiés</span><span class="rounded-control border border-line px-1.5 py-0.5 text-xs">volumes nommés</span><span class="text-xs text-muted">Rien n'est publié sur le poste, les données sont jetables.</span></div>
+        </div>
+        <div class="relative flex items-start gap-2 rounded-card border border-line bg-surface-alt px-4 py-3 text-xs text-muted"><i data-lucide="network" class="mt-0.5 size-4 shrink-0"></i><p>Les services tournent sur un réseau privé sans Internet ; l'agent les joint par leur nom.<span class="anno -top-3 -right-3">4</span></p></div>
+          </div>
+          <div class="flex flex-col gap-4">
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+          <p class="font-medium">Image de l'agent</p>
+          <div class="mt-2 flex items-center gap-3"><span class="btn btn-outline min-w-0"><i data-lucide="box" class="size-4 text-muted"></i><span class="font-mono text-xs">bosco-agent</span><span class="text-xs text-muted">(par défaut)</span><i data-lucide="chevron-down" class="size-4 text-muted"></i></span></div>
+          <p class="mt-2 text-xs text-muted">Pour un projet PHP, une image avec PHP et Composer.</p>
+          <span class="anno -top-3 -right-3">6</span>
+        </div>
+        <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+          <p class="font-medium">Limites</p>
+          <div class="mt-1 divide-y divide-line"><div class="flex items-center justify-between gap-3 py-2"><span class="text-muted">Par service</span><span class="font-mono text-xs">1 Go · 1 processeur</span></div><div class="flex items-center justify-between gap-3 py-2"><span class="text-muted">Attente au plus</span><span class="font-mono text-xs">180 s</span></div></div>
+          <p class="mt-2 text-xs text-muted">En cas d'échec, la tâche continue sans services et l'agent est prévenu.</p>
+          <span class="anno -top-3 -right-3">5</span>
+        </div>
+        <div class="rounded-card border border-line bg-surface px-4 py-3 shadow-card">
+          <p class="font-medium">Dernier lancement</p>
+          <p class="mt-1 font-mono text-xs text-muted">T-12 · 14:47</p>
+          <ul class="mt-1 divide-y divide-line text-xs"><li class="flex justify-between py-2"><span class="font-mono">database</span><span>prêt en 11 s</span></li><li class="flex justify-between py-2"><span class="font-mono">redis</span><span>prêt en 8 s</span></li><li class="flex justify-between py-2"><span class="font-mono">fake-stripe</span><span>prêt en 2 s</span></li><li class="flex justify-between py-2"><span class="text-muted">Supprimés</span><span class="font-mono">14:56</span></li></ul>
+        </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e12a-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-pushed" data-slot-back="Réglages" data-slot-title="Environnements de test">
+          <div class="h-full overflow-hidden px-3 pt-3" data-clip-ok>
+            <div class="flex items-center gap-2"><span class="btn btn-outline"><i data-lucide="folder-git-2" class="size-4 text-muted"></i>api-tarifs<i data-lucide="chevron-down" class="size-4 text-muted"></i></span></div>
+            <div class="relative mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="font-medium">Image de l'agent</p><p class="mt-1 text-xs"><span class="font-mono">bosco-agent</span> <span class="text-muted">(par défaut)</span></p><p class="mt-1 text-xs text-muted">Pour un projet PHP, une image avec PHP et Composer.</p><span class="anno -top-3 -right-1">6</span></div>
+            <div class="relative mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="font-medium">Lancés</p><p class="mt-0.5 text-xs text-muted">Sélection : Automatique · lus sur <span class="font-mono">develop</span></p><ul class="mt-1 divide-y divide-line"><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">database</span><span class="font-mono text-xs text-muted">postgres:16</span><span class="hidden"></span></li><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">redis</span><span class="font-mono text-xs text-muted">redis:7</span><span class="hidden"></span></li><li class="flex items-center gap-3 py-2"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">fake-stripe</span><span class="font-mono text-xs text-muted">stripe-mock:0.188</span><span class="hidden"></span></li></ul><span class="anno -top-3 -right-1">1</span></div>
+            <div class="relative mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="font-medium">Écartés</p><ul class="mt-1 divide-y divide-line"><li class="flex items-center gap-3 py-2"><i data-lucide="circle-slash" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">app</span><span class="ml-auto text-xs text-muted">l'application elle-même</span></li><li class="flex items-center gap-3 py-2"><i data-lucide="circle-slash" class="size-4 shrink-0 text-muted"></i><span class="font-mono text-xs font-medium">node</span><span class="ml-auto text-xs text-muted">lance l'application</span></li></ul><span class="anno -top-3 -right-1">3</span></div>
+            <div class="relative mt-3 rounded-card border border-line bg-surface px-3 py-2.5 text-xs"><p class="text-sm font-medium">Dernier lancement</p><p class="mt-1 font-mono text-muted">T-12 · 14:47</p><p class="mt-1">database 11 s · redis 8 s · fake-stripe 2 s</p><span class="anno -top-3 -right-1">5</span></div>
+            <div class="mt-3 flex items-start gap-2 rounded-card border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><i data-lucide="monitor" class="mt-0.5 size-4 shrink-0"></i><p>Modifiable depuis le poste.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Les services de test sont lus dans le fichier des services de test du projet, à la branche de départ (ici develop), jamais dans la branche d'une tâche non relue : un agent ne peut pas se donner des services en modifiant ce fichier.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>« Automatique » lance les services qui ont une image, sauf l'application elle-même et les images exclues par défaut. « Choisir » permet de cocher les services un à un ; « Aucun » désactive les services de test.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Certaines options de lancement sont retirées par sécurité : ports publiés, volumes nommés. Rien n'est publié sur le poste et les données sont jetables (règle 8).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>Les services tournent sur un réseau privé sans Internet. L'agent les joint par leur nom (database, redis), pas par une adresse.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>Chaque service est limité en mémoire et en processeur, et l'attente est bornée. Si un service ne démarre pas à temps, la tâche continue sans services et l'agent en est prévenu : l'échec n'est pas bloquant.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">6</b><span>L'image de l'agent se choisit par projet ; sans choix, l'image par défaut décrite dans <a href="#e11a" class="text-doc-accent hover:underline">E11a</a> s'applique. Les images privées sont téléchargées par le worker avec son propre accès, que l'agent ne voit pas.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : écran poussé en lecture seule, cartes « Lancés », « Écartés » et « Dernier lancement ». Aucune modification possible ; la mention « Modifiable depuis le poste » l'explique.</p>
+    </div>
+  </div>
+</section>

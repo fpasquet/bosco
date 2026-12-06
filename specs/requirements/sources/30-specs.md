@@ -8,19 +8,25 @@ Cette partie reprend les specs UI, fonctionnalité par fonctionnalité. Chaque �
 
 <!-- include: lots/sessions-criteres.md -->
 
-### 3.2 Projets, groupes et contexte
+### 3.2 Tâches
+
+<!-- include: generated/lot-taches.md -->
+
+<!-- include: lots/taches-criteres.md -->
+
+### 3.3 Projets, groupes et contexte
 
 <!-- include: generated/lot-contexte.md -->
 
 <!-- include: lots/contexte-criteres.md -->
 
-### 3.3 Applications
+### 3.4 Applications
 
 <!-- include: generated/lot-apps.md -->
 
 <!-- include: lots/apps-criteres.md -->
 
-### 3.4 Réglages
+### 3.5 Réglages
 
 <!-- include: generated/lot-reglages.md -->
 

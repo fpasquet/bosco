@@ -1,0 +1,44 @@
+{
+  "label": "Tâches",
+  "title": "Bosco · Tâches (mis de côté)",
+  "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+  "screens": {
+    "e5": "File de tâches",
+    "e6": "Nouvelle tâche",
+    "e7": "Revue d'une tâche",
+    "e8": "Droits des agents",
+    "e13": "Détail d'une tâche"
+  },
+  "status": {
+    "e5": {
+      "status": "gap",
+      "note": "Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48."
+    },
+    "e6": {
+      "status": "gap",
+      "note": "Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : modèle et effort ne se choisissent pas encore."
+    },
+    "e13": {
+      "status": "gap",
+      "note": "Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48."
+    },
+    "e8": {
+      "status": "gap",
+      "note": "Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : l'effort n'est pas réglable."
+    },
+    "e7": {
+      "status": "gap",
+      "note": "Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écarts à reprendre au retour : « Voir le texte transmis » déplie le texte dans le fil au lieu d'ouvrir E9f ; pas de puces de contexte sur la consigne ; sur le téléphone, la revue se lit en une colonne, sans onglets ; le lien de la PR ne rejoint pas encore la session."
+    },
+    "e5b": "gap",
+    "e6a": "gap",
+    "e13d": "gap",
+    "e7a": "gap",
+    "e7b": "gap",
+    "e13a": "gap",
+    "e13b": "gap",
+    "e13c": "gap",
+    "e6b": "gap",
+    "e8a": "gap"
+  }
+}

@@ -15,7 +15,7 @@ Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/
 |---|---|---|---|---|
 | Propositions et décision | `propositions.html` | écran représentatif | 1 | Décision du 06/11/2026 · https://claude.ai/artifact/7DKDDdveJhUTwMntJNUxw9 |
 | Sessions (ex-lot 1) | `sources/sessions/` | E1–E3, E15, E16 | 20 | It. 20 : navigation (barre latérale, fil d'Ariane), E1c retiré (→ E21c) ; it. 19 : projets et groupes ; E4 parti au lot 5 |
-| Tâches (ex-lot 2) | retiré des specs le 17/11 (DT-43) | — | — | Branche `docs/tasks-return` (PR brouillon) : tout ce qui touche aux tâches et au worker, à reprendre sur un bac à sable de session (DT-37) |
+| Tâches (ex-lot 2) | `sources/taches/` (brouillon) | E5–E8, E13 (+ E2c, E2d, E10b, E11b, E12a, E19b, E19d) | 14 | Rétablies en brouillon sur la branche `docs/specs-tasks-return` (reprise de fpasquet/specs#21, dépôt supprimé) : écrans en écart, à reprendre sur un bac à sable de session (DT-37) avec fpasquet/bosco#48 |
 | Projets, groupes et contexte (ex-lot 3) | `sources/contexte/` | E20–E22, E9, E10, E14 | 16 | It. 16 : lot refondu (17/11) : reçoit E20–E22 (ex-lot projets), cède E11, E12, E19 au lot 5 ; règles RF-CONT gardées, projets en 16–24 |
 | Applications (ex-lot 4) | `sources/apps/` | E17, E18 | 3 | Application du poste et application Android, livrées ; versions et releases (DT-49, 18/11) |
 | Réglages (ex-lot 5) | `sources/reglages/` | E4, E11, E12, E19 (+ E15b du lot 1) | 5 | It. 5 (18/11) : retirer une source (E4h), onglet Données (E4i : période importée, base, réinitialisation E4j) ; créé le 17/11 : réglages globaux sous ⚙, en onglets |
