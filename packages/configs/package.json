@@ -23,6 +23,7 @@
     "eslint-plugin-check-file": "3.3.2",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-perfectionist": "5.13.0",
+    "eslint-plugin-react": "7.37.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-sonarjs": "4.2.2",
     "globals": "17.14.0",
@@ -30,8 +31,8 @@
     "typescript-eslint": "8.72.1"
   },
   "peerDependencies": {
-    "vitest": "5.1.0",
-    "prettier": "3.9.10"
+    "prettier": "3.9.10",
+    "vitest": "5.1.0"
   },
   "description": "Configurations partagées : TypeScript, ESLint (base, core, nest, next), Vitest, Prettier."
 }
