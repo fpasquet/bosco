@@ -1,2 +1,2 @@
-export { ProfilesSidebar } from './profiles-sidebar';
-export { SourcesStatus } from './sources-status';
+export { ProfilesSidebarSlot } from './profiles-sidebar-slot';
+export { SourcesStatusSlot } from './sources-status-slot';

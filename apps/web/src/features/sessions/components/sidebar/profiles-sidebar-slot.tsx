@@ -8,7 +8,7 @@ import { openSessions } from '../../lib/overview';
 import { SidebarProfiles } from './sidebar-profiles';
 
 /** Profils surveillés de la barre latérale, lus dans les caches que le flux en direct tient à jour. */
-export function ProfilesSidebar() {
+export function ProfilesSidebarSlot() {
   const now = useNow(30_000);
   const { data: sources } = useQuery(sourcesQuery);
   const { data: sessions } = useQuery({ ...sessionsQuery, enabled: (sources?.sources.length ?? 0) > 0 });
