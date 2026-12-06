@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { STORY_DAYS, STORY_USAGE_EMPTY } from '../../fixtures';
-import { UsageChart, UsageLegend, UsageTable } from './usage-chart';
+import { UsageChart } from './usage-chart';
+import { UsageLegend } from './usage-legend';
 
 const meta = {
   title: 'Features/Usage/Charts/UsageChart',
@@ -43,8 +44,3 @@ export const Mobile: Story = {
 };
 
 export const Empty: Story = { args: { days: STORY_USAGE_EMPTY.days } };
-
-/** Vue en tableau : les mêmes données, une ligne par jour. */
-export const Table: Story = {
-  render: (args) => <UsageTable days={args.days.slice(-7)} today={args.today} />,
-};

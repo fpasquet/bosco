@@ -4,7 +4,7 @@ import { DEFAULT_FILTERS } from '../../lib/filters';
 import { UsageFilters } from './usage-filters';
 
 const meta = {
-  title: 'Features/Usage/UsageFilters',
+  title: 'Features/Usage/Filters/UsageFilters',
   component: UsageFilters,
   parameters: { layout: 'padded' },
   args: {
