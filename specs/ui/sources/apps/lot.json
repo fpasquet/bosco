@@ -1,6 +1,6 @@
 {
-  "label": "Lot 4 · Applications",
-  "title": "Bosco · Applications desktop et mobile",
+  "label": "Applications",
+  "title": "Bosco · Applications",
   "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
   "screens": {
     "e17": "Application desktop",

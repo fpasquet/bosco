@@ -1,6 +1,6 @@
 {
-  "label": "Lot 3 · Projets, groupes et contexte",
-  "title": "Bosco · Lot 3 · Projets, groupes et contexte",
+  "label": "Projets, groupes et contexte",
+  "title": "Bosco · Projets, groupes et contexte",
   "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
   "screens": {
     "e20": "Projets",
@@ -26,16 +26,16 @@
       "status": "done",
       "note": "Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas."
     },
-    "e14": {
-      "status": "done",
-      "note": "Retiré du code (feat/project-groups)."
-    },
     "e9a": "done",
     "e9b": "done",
     "e9c": "done",
     "e9d": "done",
     "e9e": "done",
     "e9f": "done",
+    "e14": {
+      "status": "done",
+      "note": "Retiré du code (feat/project-groups)."
+    },
     "e14a": "done"
   }
 }

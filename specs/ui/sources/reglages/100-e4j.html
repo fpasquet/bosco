@@ -1,0 +1,54 @@
+<section id="e4j" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E4j</span>Données : réinitialiser Bosco<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">La confirmation avant de tout effacer. Elle chiffre ce qui part, prévient de ce qui serait perdu (une branche de bac à sable pas encore récupérée) et demande d'écrire un mot pour confirmer : l'action ne se défait pas.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e4i" class="font-semibold text-doc-accent hover:underline">E4i</a> avec « Réinitialiser Bosco… »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e1a" class="font-semibold text-doc-accent hover:underline">E1a</a> (premier lancement) après « Tout effacer » · <a href="#e4i" class="font-semibold text-doc-accent hover:underline">E4i</a> avec « Annuler »</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e4j-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink">
+      <div data-use="backdrop-e4i" data-backdrop></div>
+      <div class="absolute inset-0 bg-overlay"></div>
+      <div class="modal modal-open absolute overflow-visible"><div class="modal-box relative max-w-none overflow-visible w-[560px]">
+        <h2 class="font-display text-lg font-semibold">Réinitialiser Bosco ?</h2>
+        <p class="mt-1 text-muted">Bosco efface tout ce qu'il a gardé et revient à son premier lancement.</p>
+        <ul class="mt-4 flex flex-col gap-3">
+          <li class="relative flex items-start gap-3 pr-5"><i data-lucide="database" class="mt-0.5 size-4 shrink-0 text-muted"></i><span>3 sources, 15 projets et 4 groupes, 214 sessions et leur usage, le contexte, les téléphones appairés et les réglages sont effacés</span><span class="anno -top-3 -right-3">1</span></li>
+          <li class="relative flex items-start gap-3 pr-5"><i data-lucide="radio" class="mt-0.5 size-4 shrink-0 text-muted"></i><span>Le suivi en direct, le canal et le serveur de Bosco sont retirés des profils pro et perso<span class="mt-0.5 block text-xs text-muted">Leurs réglages d'avant l'installation sont remis.</span></span><span class="anno -top-3 -right-3">2</span></li>
+          <li class="relative flex items-start gap-3 rounded-control bg-warning-soft px-3 py-2"><i data-lucide="triangle-alert" class="mt-0.5 size-4 shrink-0 text-warning"></i><span>1 bac à sable a une branche pas encore récupérée : <span class="font-mono">bosco/s-bloc-tarifs</span><span class="mt-0.5 block text-xs">Elle sera perdue. Récupère-la depuis sa session avant de réinitialiser.</span></span><span class="anno -top-3 -right-3">3</span></li>
+          <li class="flex items-start gap-3"><i data-lucide="shield-check" class="mt-0.5 size-4 shrink-0 text-success"></i><span>Les dossiers et les sessions de Claude Code ne sont jamais touchés</span></li>
+        </ul>
+        <label class="relative mt-5 block"><span class="text-sm font-medium">Écris RÉINITIALISER pour confirmer</span><span class="input mt-1.5 w-full font-mono text-muted"></span><span class="anno -top-3 -right-3">4</span></label>
+        <div class="relative mt-5 flex items-center gap-3"><button type="button" class="btn btn-ghost text-muted">Annuler</button><button type="button" class="btn btn-error ml-auto whitespace-nowrap" disabled><i data-lucide="rotate-ccw" class="size-4"></i>Tout effacer</button><span class="anno -top-3 -right-3">5</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e4j-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-pushed" data-slot-back="Réglages" data-slot-title="Données">
+          <div class="h-full overflow-hidden px-3 pt-3" data-clip-ok>
+            <p class="text-xs text-muted">Lecture seule</p>
+            <div class="mt-3 divide-y divide-line rounded-card border border-line bg-surface">
+              <div class="flex items-center justify-between gap-3 px-3 py-2.5"><span class="text-muted">Période importée</span><span class="text-xs">30 derniers jours</span></div>
+              <div class="flex items-center justify-between gap-3 px-3 py-2.5"><span class="text-muted">Sessions importées</span><span class="text-xs">214</span></div>
+            </div>
+            <div class="relative mt-3 flex items-start gap-2 rounded-card border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><i data-lucide="monitor" class="mt-0.5 size-4 shrink-0"></i><p>La réinitialisation de Bosco se fait depuis le poste. Après elle, ce téléphone n'est plus appairé.</p><span class="anno -top-3 -right-1">6</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Tout ce que Bosco a gardé est effacé, chiffré pour qu'on sache ce qui part : sources, projets et groupes, sessions lues et leur usage, sessions pilotées, notifications, contexte des projets, téléphones appairés et réglages (règle 6).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Ce que Bosco a installé dans chaque profil en est retiré, comme avec « Désinstaller » (<a href="#e4b" class="text-doc-accent hover:underline">E4b</a>, <a href="#e4f" class="text-doc-accent hover:underline">E4f</a>), réglages d'avant remis : un profil ne garde rien qui pointe vers un Bosco vidé. La ligne nomme les profils concernés.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Les bacs à sable sont arrêtés et leurs copies supprimées. Une branche pas encore récupérée (<a href="#e2j" class="text-doc-accent hover:underline">E2j</a>) serait perdue : l'avertissement la nomme, et n'apparaît que s'il y en a une.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>Pour confirmer, on écrit « RÉINITIALISER » (sans tenir compte des majuscules ni des accents) : un clic de trop ne suffit pas à tout effacer.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>« Tout effacer » reste grisé tant que le mot n'est pas écrit. Une session dont un tour tourne dans Bosco est arrêtée avant l'effacement. Ensuite, Bosco s'ouvre sur le premier lancement (<a href="#e1a" class="text-doc-accent hover:underline">E1a</a>), qui propose de nouveau les profils trouvés sur le poste.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">6</b><span>Pas de réinitialisation depuis le téléphone. Comme les téléphones appairés sont effacés, un téléphone perd son accès après une réinitialisation et revient à l'appairage (<a href="#e18a" class="text-doc-accent hover:underline">E18a</a>).</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : la réinitialisation n'existe que sur le poste (pastille 6) : l'onglet Données du téléphone se lit seulement.</p>
+    </div>
+  </div>
+</section>

@@ -15,5 +15,6 @@
     "reglages"
   ],
   "daisyui": "5.7.50",
-  "implementation": true
+  "implementation": true,
+  "grouping": "features"
 }

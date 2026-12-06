@@ -1,6 +1,6 @@
 {
-  "label": "Lot 1 · Sessions",
-  "title": "Bosco · Lot 1 · Sessions",
+  "label": "Sessions",
+  "title": "Bosco · Sessions",
   "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
   "screens": {
     "e1": "Vue d'ensemble",
