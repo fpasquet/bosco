@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { fn } from 'storybook/test';
+import { expect, fn, within } from 'storybook/test';
 import { NotificationBell } from './notification-bell';
 
 const meta = {
@@ -23,3 +23,11 @@ export const Unread: Story = {};
 
 /** Tout est lu : la cloche seule. */
 export const AllRead: Story = { args: { unread: 0 } };
+
+/** Plus de neuf non lues : la pastille montre « 9+ », et le nom du bouton le reprend. */
+export const ManyUnread: Story = {
+  args: { unread: 14 },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('button', { name: 'Notifications : 9+ non lues' })).toBeVisible();
+  },
+};
