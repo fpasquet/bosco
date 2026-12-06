@@ -8,9 +8,11 @@ PROFILE ?= $(HOME)/.claude
 BETA_DIR ?= $(HOME)/.cache/bosco/beta
 # Projet Cloudflare Pages du site de documentation (le même que le workflow Docs)
 DOCS_PROJECT ?= bosco
+# Référence des contrôles limités aux paquets changés (make check-affected)
+CHECK_BASE ?= origin/main
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check
+.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check check-affected lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check
 
 help: ## List the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN { FS = ":.*## " } { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }'
@@ -67,6 +69,10 @@ build: ## Build every package
 
 check: ## Lint, typecheck, test and build every package
 	pnpm check
+
+check-affected: ## Same checks, with the format, on the packages changed since CHECK_BASE (origin/main) and their dependents
+	pnpm format:check
+	TURBO_SCM_BASE=$(CHECK_BASE) pnpm turbo run lint typecheck test build --affected
 
 lint: ## Lint every package (code, Gherkin scenarios, recordings)
 	pnpm lint
@@ -134,15 +140,17 @@ mcp-install-dev: ## Same, pointed at the development service (make dev: port 488
 mcp-remove: ## Remove the MCP server of Bosco from a Claude Code profile (PROFILE=~/.claude by default)
 	node apps/api/dist/cli/main.js mcp remove --profile $(PROFILE)
 
-skills: ## Install the skills pinned by skills-lock.json
-	pnpm skills:install
+skills: ## Reinstall the skills at the versions of skills-lock.json
+	node scripts/install-skills.mjs --force
 
 specs: ## Build the specs (specs/ui/site) and the requirements (specs/requirements/requirements.html)
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui
 	node $(SKILLS)/requirements-doc/scripts/extract.mjs $(SPECS)/requirements
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
 
 specs-site: ## Assemble the static specs site in .specs-site, as the Specs workflow deploys it (status view included)
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui --status
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
 	rm -rf .specs-site
@@ -153,7 +161,9 @@ specs-deploy: specs-site ## Deploy the specs site to Cloudflare Pages (wrangler 
 	pnpm --filter @bosco/docs exec wrangler pages deploy $(CURDIR)/.specs-site --project-name=$(SPECS_PROJECT) --branch=main
 
 tokens: ## Copy the tokens of the specs (specs/ui) into the web app
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --from $(SPECS)/ui
 
 tokens-check: ## Check that the tokens copy is up to date with the specs
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --check --from $(SPECS)/ui
