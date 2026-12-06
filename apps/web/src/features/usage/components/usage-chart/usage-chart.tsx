@@ -207,7 +207,13 @@ export function UsageChart({ compact = false, days, measure, today }: UsageChart
 /** Vue en tableau du graphique : les mêmes données, une ligne par jour, accessible sans la couleur. */
 export function UsageTable({ days, today }: { days: UsageDayDto[]; today: string }) {
   return (
-    <div className="max-h-96 overflow-auto rounded-card border border-line">
+    // Le tableau défile au-delà de quelques semaines : la région se parcourt alors au clavier
+    <div
+      role="region"
+      aria-label="Utilisation quotidienne"
+      tabIndex={0}
+      className="max-h-96 overflow-auto rounded-card border border-line"
+    >
       <table className="table table-sm">
         <caption className="sr-only">Utilisation quotidienne, une ligne par jour</caption>
         <thead className="text-xs text-muted">
