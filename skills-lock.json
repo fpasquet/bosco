@@ -9,6 +9,14 @@
       "computedHash": "0031def8d36575950ab7706d402e710a3fd38504b7411a80aceea4dea57a3c7c",
       "installMode": "copy"
     },
+    "github-tickets": {
+      "source": "fpasquet/skills",
+      "ref": "ff6cb4c30f5ca6ac1d5146d5ab117fdde618f715",
+      "sourceType": "github",
+      "skillPath": "skills/github-tickets/SKILL.md",
+      "computedHash": "45c448d0d4490905f8d1c05bf5f237a983e9531864a5686575e6dcd58aa42451",
+      "installMode": "copy"
+    },
     "requirements-doc": {
       "source": "fpasquet/skills",
       "ref": "ff6cb4c30f5ca6ac1d5146d5ab117fdde618f715",

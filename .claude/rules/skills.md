@@ -13,7 +13,7 @@ ignoré) : `skills-lock.json` les épingle sur un commit (`ref`) et `make skills
 
 - Ne pas modifier `.claude/skills/` à la main : corriger le skill dans son dépôt (`~/www/skills`), le pousser, puis
   épingler le nouveau commit avec
-  `npx skills@1.7.6 add fpasquet/skills#<commit> --skill specs-ui requirements-doc design-system -a claude-code -y --copy`
+  `npx skills@1.7.6 add fpasquet/skills#<commit> --skill specs-ui requirements-doc design-system github-tickets -a claude-code -y --copy`
   et commiter `skills-lock.json` seul.
 - Pas de `npx skills update` (il passerait en liens symboliques) ni d'`experimental_install` (il installerait dans
   `.agents/`).
