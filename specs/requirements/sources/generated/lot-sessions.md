@@ -24,7 +24,7 @@
 
 #### <a id="e1"></a>E1 · Vue d'ensemble
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (Écart accepté : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne.)**
 
 ##### <a id="e1a"></a>E1a · Vue d'ensemble : premier lancement
 
@@ -133,7 +133,7 @@ Règles de l'écran :
 
 #### <a id="e2"></a>E2 · Détail d'une session
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Écarts acceptés : « Arrêter » en bouton contour ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
 
 ##### <a id="e2a"></a>E2a · Détail d'une session : en cours
 
@@ -292,7 +292,7 @@ Règles de l'écran :
 
 #### <a id="e3"></a>E3 · Historique
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
 
 ##### <a id="e3a"></a>E3a · Historique : recherche et liste
 
@@ -318,7 +318,7 @@ Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé
 
 #### <a id="e15"></a>E15 · Notifications
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Écart accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
 
 ##### <a id="e15a"></a>E15a · Notifications : centre de notifications
 
@@ -371,7 +371,7 @@ Règles de l'écran :
 
 #### <a id="e16"></a>E16 · Nouvelle session
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Écarts : Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas.)**
 
 ##### <a id="e16a"></a>E16a · Nouvelle session : formulaire
 
@@ -464,7 +464,7 @@ Règles de l'écran :
 
 #### <a id="e23"></a>E23 · Usage
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré**
 
 ##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
 
