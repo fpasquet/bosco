@@ -1,0 +1,64 @@
+name: Bug
+description: Bosco ne fait pas ce qu'il devrait, ou pas ce que disent les specs.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Titre en anglais, qui dit ce qui ne va pas (`Usage table scrolls without keyboard access`).
+        Aucun secret dans l'issue, ni transcript copié : au plus les 4 derniers caractères d'un jeton ou d'une clé.
+        Une faille passe par le modèle **Sécurité**.
+  - type: textarea
+    id: observed
+    attributes:
+      label: Constat
+      description: Ce qui se passe, où (écran, URL, commande `bosco`, application du poste ou du téléphone) et depuis quand.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduire
+      description: Les étapes, dans l'ordre.
+      placeholder: |
+        1. Ouvrir …
+        2. Cliquer sur …
+  - type: textarea
+    id: expected
+    attributes:
+      label: Attendu
+      description: Ce qui devrait se passer.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Version de Bosco (Réglages › À propos), système, et application utilisée (navigateur, poste, téléphone).
+      placeholder: 0.1.0-beta.3, Ubuntu 26.04, application du poste
+    validations:
+      required: true
+  - type: input
+    id: specs
+    attributes:
+      label: Specs concernées
+      description: Écrans, règles ou critères des specs, s'ils sont connus.
+      placeholder: E15c, RF-SESS-08, CA-SESS-35
+  - type: checkboxes
+    id: gap
+    attributes:
+      label: Écart avec les specs
+      options:
+        - label: Le code ne fait pas ce que disent les specs. L'écart se tranche (le code a raison, les specs ont raison, ou question ouverte), puis se reporte dans les specs.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critères d'acceptation
+      description: Ce qui dira que le bug est corrigé, un par ligne. La correction commence par un test qui le reproduit.
+      value: |
+        - [ ]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journaux et captures
+      description: Messages d'erreur, extraits de journaux, captures d'écran, sans secret.

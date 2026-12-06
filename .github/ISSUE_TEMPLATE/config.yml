@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Signaler une faille grave, en privé
+    url: https://github.com/fpasquet/bosco/security/advisories/new
+    about: Une faille exploitable, ou des secrets exposés. Jamais dans une issue publique.
+  - name: Specs de Bosco
+    url: https://specs.bosco.suitebase.dev
+    about: Écrans, règles et critères de chaque fonctionnalité, et le cahier des charges (contributeurs).
+  - name: Contribuer
+    url: https://github.com/fpasquet/bosco/blob/main/CONTRIBUTING.md
+    about: Créer un ticket, le prendre, le livrer.

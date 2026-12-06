@@ -1,0 +1,48 @@
+name: Fonctionnalité
+description: Un besoin nouveau, ou une évolution de ce que fait Bosco.
+labels: [feature]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Titre en anglais, qui dit le changement (`Sessions: filter the overview by group`).
+        Une nouvelle fonctionnalité se maquette d'abord dans les specs (écrans, règles, critères), dans une PR de specs, avant le code.
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin
+      description: Pour qui, quoi, et pourquoi.
+      placeholder: En tant que …, je veux …, afin de …
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+      description: Comment y répondre, ce qui existe déjà, les pistes écartées.
+  - type: input
+    id: specs
+    attributes:
+      label: Specs concernées
+      description: Écrans, règles ou critères touchés, s'ils sont connus.
+      placeholder: E3a, RF-CONT-02
+  - type: checkboxes
+    id: specs-first
+    attributes:
+      label: Specs
+      options:
+        - label: 'Une PR de specs passe avant le code (nouvel écran, nouvel état ou nouvelle règle) : un sous-ticket de specs la suit et bloque ce ticket.'
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critères d'acceptation
+      description: Un critère par ligne, vérifiable. Ils sont repris un par un pour vérifier le travail.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions ouvertes
+      description: Ce qui reste à trancher.
