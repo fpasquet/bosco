@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import type { NotificationDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
-import { type NotificationFilter, NotificationList } from '../notification-list';
+import { type NotificationFilter, NotificationList } from '../center';
 
 export interface NotificationsDrawerProps {
   busy: boolean;

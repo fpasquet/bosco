@@ -4,13 +4,13 @@ import { useNow } from '@/shared/hooks/use-now';
 import { useNotificationsDrawer } from '../../hooks/use-drawer';
 import { useNotificationCenter } from '../../hooks/use-notification-center';
 import { useNotificationsLive } from '../../hooks/use-notifications-live';
-import { NotificationsDrawer } from '../notifications-drawer';
+import { NotificationsDrawer } from './notifications-drawer';
 
 /**
  * Monté une fois par l'application : notifications en direct, présence de l'onglet, et le tiroir des
  * notifications que les cloches ouvrent sur ordinateur.
  */
-export function NotificationsLive() {
+export function NotificationsLiveSlot() {
   useNotificationsLive();
   const phone = useIsPhone();
   const { open, setOpen } = useNotificationsDrawer();

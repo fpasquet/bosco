@@ -3,7 +3,7 @@ import { SectionSkeleton } from '@/shared/components/section-skeleton';
 import { useNow } from '@/shared/hooks/use-now';
 import { Button } from '@/shared/ui/button';
 import { useNotificationCenter } from '../../hooks/use-notification-center';
-import { NotificationList } from '../notification-list';
+import { NotificationList } from './notification-list';
 
 /** Notifications sur le téléphone : écran poussé depuis la cloche, mêmes filtres et réponses. */
 export function NotificationsScreen() {
