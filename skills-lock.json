@@ -3,18 +3,26 @@
   "skills": {
     "design-system": {
       "source": "fpasquet/skills",
-      "ref": "f8f16d8a154e9720cf342faf83d6c349be7fd63d",
+      "ref": "c39f7fdf1acf9ca98ac184b0e4cbd9f96b72ed8f",
       "sourceType": "github",
       "skillPath": "skills/design-system/SKILL.md",
-      "computedHash": "d1c87f9ae4fdadf7e0670d084d41167f3fbd419db2c2a6ba39db6d1722c8db08",
+      "computedHash": "0031def8d36575950ab7706d402e710a3fd38504b7411a80aceea4dea57a3c7c",
       "installMode": "copy"
     },
     "requirements-doc": {
       "source": "fpasquet/skills",
-      "ref": "f8f16d8a154e9720cf342faf83d6c349be7fd63d",
+      "ref": "c39f7fdf1acf9ca98ac184b0e4cbd9f96b72ed8f",
       "sourceType": "github",
       "skillPath": "skills/requirements-doc/SKILL.md",
-      "computedHash": "a27223b815e04d69788f90f154dbb0a2a514bdc1f5320dd0eb1ac5655ab59f0f",
+      "computedHash": "d859fd878a034c4dbe37d17aeae187952ebe95e24658786d3cc562a77cb2cb1f",
+      "installMode": "copy"
+    },
+    "specs-ui": {
+      "source": "fpasquet/skills",
+      "ref": "c39f7fdf1acf9ca98ac184b0e4cbd9f96b72ed8f",
+      "sourceType": "github",
+      "skillPath": "skills/specs-ui/SKILL.md",
+      "computedHash": "92bd1f59dbfb0a5f8eac0e04f7d1f1ca1efeb730c4d8447bf378772a627878ef",
       "installMode": "copy"
     }
   }

@@ -25,3 +25,13 @@ apps/desktop/out/
 apps/docs/out/
 # État local de wrangler (make docs-preview)
 .wrangler/
+# Specs, prototype et cahier des charges (skills specs-ui et requirements-doc) : les sites se reconstruisent,
+# seuls les fichiers de suivi des publications sont versionnés
+specs/ui/site/*
+!specs/ui/site/.published.json
+specs/prototype/site/*
+!specs/prototype/site/.published.json
+specs/prototype/node_modules/
+specs/requirements/requirements.html
+specs/requirements/publish/
+specs/requirements/changes.*
