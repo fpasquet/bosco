@@ -1,4 +1,4 @@
-import { SubscriptionScreen } from '@/features/sandbox/components/subscription-screen';
+import { SubscriptionScreen } from '@/features/sandbox/components/subscription';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Réglages › Abonnement Claude. */

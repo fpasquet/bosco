@@ -14,8 +14,8 @@ import {
   setQuotaThresholds,
   setSubscription,
 } from '../../api/isolation';
-import { QuotaPanel } from '../quota-panel';
-import { SubscriptionPanel } from '../subscription-panel';
+import { QuotaPanel } from './quota-panel';
+import { SubscriptionPanel } from './subscription-panel';
 
 /**
  * Réglages › Abonnement Claude : l'abonnement par défaut des nouvelles sessions, l'usage de chaque abonnement et

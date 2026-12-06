@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import type { IsolationDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
+import { IsolationCard } from './isolation-card';
 
 export interface IsolationEgressProps {
   busy: boolean;
@@ -14,17 +15,6 @@ export interface IsolationEgressProps {
   isolation: IsolationDto;
   onAdd: (domain: string) => void;
   onRemove: (domain: string) => void;
-}
-
-function Card({ children, id, title }: { children: React.ReactNode; id: string; title: string }) {
-  return (
-    <section aria-labelledby={id} className="rounded-card border border-line bg-surface shadow-card">
-      <h2 id={id} className="border-b border-line px-4 py-2.5 text-xs font-semibold text-muted">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
 }
 
 /**
@@ -41,7 +31,7 @@ export function IsolationEgress({ busy, domain = null, error, isolation, onAdd, 
   const { added, locked } = isolation.domains;
   return (
     <div className="flex flex-col gap-4">
-      <Card id="egress-domains" title="Domaines autorisés">
+      <IsolationCard id="egress-domains" title="Domaines autorisés">
         <div className="flex flex-col gap-3 px-4 py-3">
           <div>
             <p className="text-xs text-muted">Par défaut · nécessaires à Claude Code et aux installations</p>
@@ -102,7 +92,7 @@ export function IsolationEgress({ busy, domain = null, error, isolation, onAdd, 
             </p>
           </form>
         </div>
-      </Card>
+      </IsolationCard>
       <p role="note" className="flex items-start gap-2 rounded-card bg-warning-soft px-4 py-3 text-warning">
         <ShieldAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
         Le filtrage se fait par nom de domaine : un domaine autorisé reste une sortie possible.

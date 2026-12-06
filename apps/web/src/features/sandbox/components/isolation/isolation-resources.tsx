@@ -1,6 +1,8 @@
 import { Box, Lock } from 'lucide-react';
 import type { IsolationDto } from '@bosco/domain';
 import { gigabytes } from '../../lib/isolation';
+import { IsolationCard } from './isolation-card';
+import { ResourceValue } from './resource-value';
 
 export interface IsolationResourcesProps {
   isolation: IsolationDto;
@@ -21,27 +23,6 @@ const VISIBILITY = [
   { kind: 'Réseau', granted: 'Domaines autorisés', denied: 'Le reste d’Internet' },
 ] as const;
 
-function Card({ children, title }: { children: React.ReactNode; title: string }) {
-  const id = `isolation-${title.toLowerCase().replaceAll(/[^a-z]+/g, '-')}`;
-  return (
-    <section aria-labelledby={id} className="rounded-card border border-line bg-surface shadow-card">
-      <h2 id={id} className="border-b border-line px-4 py-2.5 text-xs font-semibold text-muted">
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-function Value({ label, value }: { label: string; value: React.ReactNode }) {
-  return (
-    <div className="flex items-center justify-between gap-4 px-4 py-2.5">
-      <dt className="text-muted">{label}</dt>
-      <dd className="font-medium">{value}</dd>
-    </div>
-  );
-}
-
 /**
  * Isolation du bac à sable, mode et ressources : un conteneur par session, ce que l'agent voit et les limites de
  * chaque bac à sable. Sur le téléphone, en lecture seule.
@@ -60,7 +41,7 @@ export function IsolationResources({ isolation }: IsolationResourcesProps) {
           </p>
         </div>
       </section>
-      <Card title="Ce que voit l’agent">
+      <IsolationCard title="Ce que voit l’agent">
         <div className="hidden overflow-x-auto md:block">
           <table className="table">
             <thead className="text-ink">
@@ -95,13 +76,13 @@ export function IsolationResources({ isolation }: IsolationResourcesProps) {
             {VISIBILITY.map(({ denied }) => denied.toLowerCase()).join(', ')}.
           </p>
         </div>
-      </Card>
-      <Card title="Ressources de chaque bac à sable">
+      </IsolationCard>
+      <IsolationCard title="Ressources de chaque bac à sable">
         <dl className="divide-y divide-line">
-          <Value label="Mémoire" value={gigabytes(limits.memory)} />
-          <Value label="Processeurs" value={limits.cpus} />
-          <Value label="Processus" value={limits.processes} />
-          <Value
+          <ResourceValue label="Mémoire" value={gigabytes(limits.memory)} />
+          <ResourceValue label="Processeurs" value={limits.cpus} />
+          <ResourceValue label="Processus" value={limits.processes} />
+          <ResourceValue
             label="Utilisateur"
             value={
               <span className="flex items-center gap-1.5">
@@ -111,7 +92,7 @@ export function IsolationResources({ isolation }: IsolationResourcesProps) {
             }
           />
         </dl>
-      </Card>
+      </IsolationCard>
       <p className="text-xs text-muted">
         Image : <span className="font-mono">{isolation.image}</span> (Claude Code, git, Node, Python, ripgrep).
       </p>

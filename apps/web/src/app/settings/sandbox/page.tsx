@@ -1,4 +1,4 @@
-import { IsolationScreen } from '@/features/sandbox/components/isolation-screen';
+import { IsolationScreen } from '@/features/sandbox/components/isolation';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Réglages › Bac à sable ; « ?domain= » remplit le champ d'ajout, depuis une sortie refusée d'une session. */

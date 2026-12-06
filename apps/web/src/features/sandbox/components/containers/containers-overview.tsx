@@ -1,10 +1,7 @@
-'use client';
 import { Box, Database, SquareTerminal, TriangleAlert } from 'lucide-react';
 import Link from 'next/link';
-import { PageSkeleton } from '@/shared/components/page-skeleton';
+import type { ContainersDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
-import { useContainerActions } from '../../hooks/use-container-actions';
-import { useLiveContainers } from '../../hooks/use-live-containers';
 import { coresOf, memoryOf, memoryUsageOf, nearCeiling, timeOf } from '../../lib/containers';
 
 /**
@@ -12,10 +9,17 @@ import { coresOf, memoryOf, memoryUsageOf, nearCeiling, timeOf } from '../../lib
  * et par tour piloté sur le poste.
  * Arrêter un tour s'y fait ; un bac à sable s'arrête depuis sa session.
  */
-export function ContainersScreen() {
-  const view = useLiveContainers();
-  const actions = useContainerActions();
-  if (!view) return <PageSkeleton variant="list" rows={3} />;
+export function ContainersOverview({
+  onInterrupt,
+  onRetry,
+  retrying,
+  view,
+}: {
+  onInterrupt: (sessionId: string) => void;
+  onRetry: () => void;
+  retrying: boolean;
+  view: ContainersDto;
+}) {
   const frozen = view.unreachableSince !== null;
   const empty = view.sandboxes.length === 0 && view.piloted.length === 0;
   return (
@@ -27,7 +31,7 @@ export function ContainersScreen() {
             Docker ne répond pas depuis {timeOf(view.unreachableSince)}
           </p>
           <p className="mt-1 text-xs text-muted">Ni mesure, ni nouveau bac à sable.</p>
-          <Button variant="outline" className="mt-2 h-11 w-full" disabled={actions.retrying} onClick={actions.retry}>
+          <Button variant="outline" className="mt-2 h-11 w-full" disabled={retrying} onClick={onRetry}>
             Réessayer
           </Button>
         </div>
@@ -116,7 +120,7 @@ export function ContainersScreen() {
               <p className="mt-0.5 pl-6 font-mono text-xs text-muted">
                 tour depuis {timeOf(turn.since)} · {coresOf(turn)} · {memoryOf(turn.memory)}
               </p>
-              <Button variant="outline" className="mt-2 h-11 w-full" onClick={() => actions.interrupt(turn.sessionId)}>
+              <Button variant="outline" className="mt-2 h-11 w-full" onClick={() => onInterrupt(turn.sessionId)}>
                 Arrêter le tour
               </Button>
               <Button variant="ghost" className="mt-1 h-11 w-full text-muted" asChild>

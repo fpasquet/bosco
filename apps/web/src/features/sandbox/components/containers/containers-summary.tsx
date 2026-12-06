@@ -1,18 +1,23 @@
 'use client';
 import { Box, PanelBottom, TriangleAlert } from 'lucide-react';
+import type { ContainersDto } from '@bosco/domain';
 import { cn } from '@/lib/cn';
-import { useContainersPanel } from '../../hooks/use-containers-panel';
-import { useLiveContainers } from '../../hooks/use-live-containers';
 import { countsOf, memoryOf, somethingRuns } from '../../lib/containers';
 
 /**
  * « Conteneurs » en bas de la barre latérale : seulement si quelque chose tourne, avec le nombre
  * de bacs à sable et de tours, et la mémoire au total ; en orange quand Docker ne répond pas. Un clic déplie le panneau.
  */
-export function ContainersSummary() {
-  const view = useLiveContainers();
-  const { open, toggle } = useContainersPanel();
-  if (!somethingRuns(view) || !view) return null;
+export function ContainersSummary({
+  onToggle,
+  open,
+  view,
+}: {
+  onToggle: () => void;
+  open: boolean;
+  view: ContainersDto;
+}) {
+  if (!somethingRuns(view)) return null;
   const down = view.unreachableSince !== null;
   return (
     <button
@@ -22,7 +27,7 @@ export function ContainersSummary() {
         'flex w-full items-center gap-2.5 rounded-control p-2 text-left text-xs',
         down ? 'border border-warning bg-warning-soft text-ink' : 'hover:bg-nav-active',
       )}
-      onClick={toggle}
+      onClick={onToggle}
     >
       {down ? (
         <TriangleAlert aria-hidden className="size-4 shrink-0 text-warning" />

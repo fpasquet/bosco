@@ -5,8 +5,8 @@ import type { IsolationDto } from '@bosco/domain';
 import { SectionSkeleton } from '@/shared/components/section-skeleton';
 import { SettingsHeader } from '@/shared/layouts/settings-tabs';
 import { addDomain, isolationQuery, IsolationRefused, removeDomain } from '../../api/isolation';
-import { IsolationEgress } from '../isolation-egress';
-import { IsolationResources } from '../isolation-resources';
+import { IsolationEgress } from './isolation-egress';
+import { IsolationResources } from './isolation-resources';
 
 /**
  * Réglages › Bac à sable : ce que voit l'agent, ses limites et les domaines qu'il peut joindre.
