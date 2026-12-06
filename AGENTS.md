@@ -10,10 +10,10 @@ Instructions pour les agents qui travaillent dans ce dépôt. La documentation d
 
 Les specs UI et le cahier des charges de Bosco vivent dans [`specs/`](specs/README.md) : `specs/ui` (skill `specs-ui`) et `specs/requirements` (skill `requirements-doc`). Le code en reçoit l'export du cahier des charges (`docs/requirements/`) et la copie des tokens (`apps/web/src/styles/tokens.css`), générés par `make requirements` et `make tokens`, et jamais modifiés à la main.
 
-- **Pour une question fonctionnelle**, lire d'abord `docs/requirements/README.md`, puis `docs/requirements/lots/<lot>.md` (règles RF, écrans, critères CA). Une maquette se lit dans `specs/ui/sources/<lot>/` (jamais dans `specs/ui/site/`, construit) ou dans l'artifact des specs, dont le lien est dans ce README.
+- **Pour une question fonctionnelle**, lire d'abord `docs/requirements/README.md`, puis `docs/requirements/lots/<fonctionnalité>.md` (règles RF, écrans, critères CA). Une maquette se lit dans `specs/ui/sources/<fonctionnalité>/` (jamais dans `specs/ui/site/`, construit) ou sur [specs.bosco.suitebase.dev](https://specs.bosco.suitebase.dev).
 - **PR de specs, puis PR de code** : une PR de specs ne touche que `specs/` ; le code part d'une branche créée depuis la branche de specs, dans sa propre PR vers elle, et ne touche jamais `specs/`. `node .claude/skills/specs-ui/scripts/pr-scope.mjs specs` dit ce que touche une branche.
-- **Écart entre le code et les specs** : ne jamais le laisser silencieux. Le trancher avec la personne (le code a raison, les specs ont raison, question ouverte), puis le reporter dans `specs/` (skills `specs-ui` et `requirements-doc`, section « Maintenir pendant les développements ») : sur la branche de specs si sa PR est ouverte, sinon dans une PR de specs qui cite la PR de code. Mettre à jour le statut de l'écran (`todo`, `doing`, `change`, `done`, `gap`) dans `specs/ui/sources/<lot>/lot.json`, puis `make specs` et `make requirements`.
-- **Fin d'un lot** : le sous-agent `specs-gap-reviewer` confronte le code aux règles et critères du lot.
+- **Écart entre le code et les specs** : ne jamais le laisser silencieux. Le trancher avec la personne (le code a raison, les specs ont raison, question ouverte), puis le reporter dans `specs/` (skills `specs-ui` et `requirements-doc`, section « Maintenir pendant les développements ») : sur la branche de specs si sa PR est ouverte, sinon dans une PR de specs qui cite la PR de code. Mettre à jour le statut de l'écran (`todo`, `doing`, `change`, `done`, `gap`) dans `specs/ui/sources/<fonctionnalité>/lot.json`, puis `make specs` et `make requirements`.
+- **Fin d'une fonctionnalité ou d'un écran** : le sous-agent `specs-gap-reviewer` confronte le code à ses règles et critères.
 - **Identifiants stables** : écrans (E2), états (E2b), règles (RF-SESS-03), critères (CA-SESS-12) et exigences (NF-13) ne sont jamais renumérotés ni réutilisés.
 
 ## Code
@@ -48,5 +48,5 @@ make requirements     # après une évolution du cahier des charges
 
 - [Conventional Commits](https://www.conventionalcommits.org/) en anglais (`feat(sessions): …`, `fix(api): …`), vérifiés par commitlint (hook `commit-msg`) ; le hook `pre-commit` formate les fichiers indexés avec Prettier.
 - **Commits atomiques** : un changement cohérent par commit, qui compile et passe ses tests.
-- Branches en anglais, `<type>/<sujet-en-kebab-case>` (`feat/session-overview`), sans numéro de lot ni identifiant des specs.
+- Branches en anglais, `<type>/<sujet-en-kebab-case>` (`feat/session-overview`), sans identifiant des specs.
 - `git push` et toute écriture distante demandent une confirmation explicite.
