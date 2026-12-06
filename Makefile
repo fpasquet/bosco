@@ -8,9 +8,11 @@ PROFILE ?= $(HOME)/.claude
 BETA_DIR ?= $(HOME)/.cache/bosco/beta
 # Projet Cloudflare Pages du site de documentation (le même que le workflow Docs)
 DOCS_PROJECT ?= bosco
+# Référence des contrôles limités aux paquets changés (make check-affected)
+CHECK_BASE ?= origin/main
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check
+.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check check-affected lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check
 
 help: ## List the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN { FS = ":.*## " } { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }'
@@ -67,6 +69,10 @@ build: ## Build every package
 
 check: ## Lint, typecheck, test and build every package
 	pnpm check
+
+check-affected: ## Same checks, with the format, on the packages changed since CHECK_BASE (origin/main) and their dependents
+	pnpm format:check
+	TURBO_SCM_BASE=$(CHECK_BASE) pnpm turbo run lint typecheck test build --affected
 
 lint: ## Lint every package (code, Gherkin scenarios, recordings)
 	pnpm lint
