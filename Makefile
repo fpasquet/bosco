@@ -1,5 +1,6 @@
 # Commandes courantes de Bosco : make help les liste. Chaque cible passe par pnpm et Turborepo.
-SPECS ?= ../specs
+# Specs UI et cahier des charges (skills specs-ui et requirements-doc)
+SPECS := specs
 SKILLS := .claude/skills
 PROFILE ?= $(HOME)/.claude
 BETA_DIR ?= $(HOME)/.cache/bosco/beta
@@ -7,7 +8,7 @@ BETA_DIR ?= $(HOME)/.cache/bosco/beta
 DOCS_PROJECT ?= bosco
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills tokens tokens-check requirements requirements-check
+.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs tokens tokens-check requirements requirements-check
 
 help: ## List the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN { FS = ":.*## " } { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }'
@@ -134,14 +135,19 @@ mcp-remove: ## Remove the MCP server of Bosco from a Claude Code profile (PROFIL
 skills: ## Install the skills pinned by skills-lock.json
 	pnpm skills:install
 
-tokens: ## Copy the tokens of the specs (../specs/bosco/ui) into the web app
-	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --from $(SPECS)/bosco/ui
+specs: ## Build the specs (specs/ui/site) and the requirements (specs/requirements/requirements.html)
+	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui
+	node $(SKILLS)/requirements-doc/scripts/extract.mjs $(SPECS)/requirements
+	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
+
+tokens: ## Copy the tokens of the specs (specs/ui) into the web app
+	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --from $(SPECS)/ui
 
 tokens-check: ## Check that the tokens copy is up to date with the specs
-	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --check --from $(SPECS)/bosco/ui
+	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --check --from $(SPECS)/ui
 
 requirements: ## Export the requirements of the specs into docs/requirements
-	cd $(SPECS) && node .claude/skills/requirements-doc/scripts/export.mjs bosco/requirements
+	node $(SKILLS)/requirements-doc/scripts/export.mjs $(SPECS)/requirements
 
 requirements-check: ## Check that docs/requirements is up to date with the specs
-	cd $(SPECS) && node .claude/skills/requirements-doc/scripts/export.mjs bosco/requirements --check
+	node $(SKILLS)/requirements-doc/scripts/export.mjs $(SPECS)/requirements --check

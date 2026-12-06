@@ -5,16 +5,16 @@ de chaque étape, sous 120 lignes. Les conventions sont dans `.claude/rules/desi
 
 ## Emplacements
 
-| Rôle             | Chemin                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------- |
-| Application      | `apps/web`                                                                                  |
-| Feuille d'entrée | `apps/web/src/app/globals.css`                                                              |
-| Tokens           | `apps/web/src/styles/tokens.css`                                                            |
-| Tokens des specs | fpasquet/specs · bosco/ui/tokens.css, clone local `../specs/bosco/ui` (`tokens.mjs --from`) |
-| Thème, classes   | `apps/web/src/styles/theme.css`, `apps/web/src/styles/components.css`                       |
-| Composants       | `apps/web/src/shared/ui`, `apps/web/src/shared/components`                                  |
-| Documentation    | `apps/web/src/design-system` (Storybook)                                                    |
-| Conventions      | `.claude/rules/design-system.md`                                                            |
+| Rôle             | Chemin                                                                |
+| ---------------- | --------------------------------------------------------------------- |
+| Application      | `apps/web`                                                            |
+| Feuille d'entrée | `apps/web/src/app/globals.css`                                        |
+| Tokens           | `apps/web/src/styles/tokens.css`                                      |
+| Tokens des specs | `specs/ui/tokens.css` (`tokens.mjs --from specs/ui`, `make tokens`)   |
+| Thème, classes   | `apps/web/src/styles/theme.css`, `apps/web/src/styles/components.css` |
+| Composants       | `apps/web/src/shared/ui`, `apps/web/src/shared/components`            |
+| Documentation    | `apps/web/src/design-system` (Storybook)                              |
+| Conventions      | `.claude/rules/design-system.md`                                      |
 
 ## Mode et état
 

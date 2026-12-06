@@ -43,12 +43,12 @@ Avant de rendre la main : `make format-check`, `make check`, puis `make e2e-api`
 
 ## Specs et exigences
 
-Les specs UI et le cahier des charges vivent dans un dépôt à part, `fpasquet/specs`, dossier `bosco/`, cloné à côté du dépôt (`~/www/specs` et `~/www/bosco`). Ce dépôt n'en reçoit que deux copies, qu'on ne modifie jamais à la main :
+Les specs UI et le cahier des charges vivent dans le dossier `specs/` du dépôt (`specs/ui`, `specs/requirements`). Le code en reçoit deux copies, qu'on ne modifie jamais à la main :
 
 - **`docs/requirements/`**, l'export du cahier des charges : règles fonctionnelles (RF), critères d'acceptation (CA), exigences non fonctionnelles (NF) et décisions techniques (DT), par lot. `make requirements` le régénère.
 - **`apps/web/src/styles/tokens.css`**, la copie des tokens de la marque. `make tokens` la régénère.
 
-Pour une question fonctionnelle, lis d'abord `docs/requirements/README.md`, puis le lot : `lots/sessions.md`, `lots/contexte.md`, `lots/apps.md`, `lots/reglages.md`. Un écart entre le code et les specs se tranche, puis se reporte dans le dépôt de specs.
+Pour une question fonctionnelle, lis d'abord `docs/requirements/README.md`, puis le lot : `lots/sessions.md`, `lots/contexte.md`, `lots/apps.md`, `lots/reglages.md`. Un écart entre le code et les specs se tranche, puis se reporte dans `specs/`, dans une PR de specs.
 
 Les identifiants (écrans `E2`, états `E2b`, règles `RF-SESS-03`, critères `CA-SESS-12`) ne sont jamais renumérotés. Un test cite le critère qu'il vérifie dans son nom.
 

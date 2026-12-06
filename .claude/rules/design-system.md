@@ -15,7 +15,7 @@ n'est pas forcément installé dans le dépôt.
 ## Trois couches
 
 1. **Tokens** : `apps/web/src/styles/tokens.css`, source unique des couleurs, polices, tailles de texte, rayons, hauteurs et ombres (bloc
-   `@theme` de Tailwind v4). Une valeur se change là, jamais dans un composant. Le fichier est une copie des tokens des specs (skill `specs-ui`, dépôt de specs) : une couleur, un rayon ou une police se change dans les specs, puis `tokens.mjs` recopie le fichier ; jamais dans l'application.
+   `@theme` de Tailwind v4). Une valeur se change là, jamais dans un composant. Le fichier est une copie des tokens des specs (skill `specs-ui`, `specs/ui/tokens.css`) : une couleur, un rayon ou une police se change dans les specs, puis `tokens.mjs` recopie le fichier ; jamais dans l'application.
 2. **Thème et classes** : `apps/web/src/styles/theme.css` (thème daisyUI et variables de shadcn/ui pointés sur les tokens, mode
    sombre `.dark`, entrées nommées des mises en page, `@custom-variant`) ; les classes de daisyUI 5.7.50,
    et celles du projet pour ce que daisyUI n'a pas : la feuille d'un composant **à côté de lui**, les classes sans
