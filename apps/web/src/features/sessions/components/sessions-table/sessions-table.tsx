@@ -5,8 +5,8 @@ import { cn } from '@/lib/cn';
 import { clockOf } from '../../lib/detail';
 import { actionLabel, elapsed, formatCost, formatTokens, sessions as sessionsLabel } from '../../lib/format';
 import { type ProjectGroup, projectLabel, totalTokens } from '../../lib/overview';
-import { SandboxMark } from '../sandbox-mark';
-import { SessionStateBadge } from '../session-state-badge';
+import { SandboxMark } from './sandbox-mark';
+import { SessionStateBadge } from './session-state-badge';
 
 export interface SessionsTableProps {
   /** Bosco injoignable : les données sont figées, « Vu à » remplace les durées */

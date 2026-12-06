@@ -1,4 +1,4 @@
-import { HistoryScreen } from '@/features/sessions/components/history-screen';
+import { HistoryScreen } from '@/features/sessions/components/history';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 const TITLE = 'Historique';

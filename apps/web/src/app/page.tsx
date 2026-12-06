@@ -1,5 +1,5 @@
 import { ProjectRedirectScreen } from '@/features/projects/components/project';
-import { OverviewScreen } from '@/features/sessions/components/overview-screen';
+import { OverviewScreen } from '@/features/sessions/components/overview';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 const TITLE = 'Vue d’ensemble';

@@ -1,4 +1,4 @@
-import { PhoneSettingsScreen } from '@/features/sessions/components/phone-access';
+import { PhoneSettingsScreen } from '@/features/sessions/components/phone';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Réglages › Téléphone. */
