@@ -5,7 +5,7 @@ paths:
 
 # Application serveur NestJS (apps/api)
 
-Conception complète : cahier des charges, §6.7 et §6.8 (`docs/requirements/architecture.md`).
+Conception complète : cahier des charges, §6.7 et §6.8 (`specs/requirements/sources/60-architecture.md`).
 
 ## Architecture hexagonale par modules
 

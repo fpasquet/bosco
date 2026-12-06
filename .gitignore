@@ -35,3 +35,5 @@ specs/prototype/node_modules/
 specs/requirements/requirements.html
 specs/requirements/publish/
 specs/requirements/changes.*
+# Site statique assemblé par make specs-site
+.specs-site/
