@@ -2,9 +2,11 @@
 import { FolderGit2, GitBranch } from 'lucide-react';
 import { useId, useState } from 'react';
 import { cn } from '@/lib/cn';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/shared/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandList } from '@/shared/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/popover';
-import type { CheckoutOption, CheckoutOptions } from '../../lib/checkouts';
+import type { CheckoutOptions } from '../../lib/checkouts';
+import { CheckoutBadge } from './checkout-badge';
+import { CheckoutItem } from './checkout-item';
 
 export interface CheckoutSelectProps {
   /** Nom accessible, quand le champ n'a pas d'étiquette visible (une ligne du tableau des projets) */
@@ -19,23 +21,6 @@ export interface CheckoutSelectProps {
   /** Ligne du tableau de plusieurs projets */
   size?: 'md' | 'sm';
   value: string;
-}
-
-function Badge({ text }: { text: string }) {
-  return <span className="badge shrink-0 badge-soft font-sans badge-sm badge-primary">{text}</span>;
-}
-
-/** Nom d'une branche et son badge ; pour un worktree, son dossier dessous. */
-function OptionText({ option }: { option: CheckoutOption }) {
-  return (
-    <span className="flex min-w-0 flex-col">
-      <span className="flex min-w-0 items-center gap-2">
-        <span className="min-w-0 truncate font-mono">{option.label}</span>
-        {option.badge && <Badge text={option.badge} />}
-      </span>
-      {option.hint && <span className="truncate text-xs text-muted">{option.hint}</span>}
-    </span>
-  );
 }
 
 /**
@@ -64,17 +49,6 @@ export function CheckoutSelect({
     onChange(next);
     setOpen(false);
   };
-  const item = (option: CheckoutOption) => (
-    <CommandItem
-      key={option.value}
-      value={option.value}
-      keywords={[option.label, option.hint ?? '', option.badge ?? '']}
-      checked={option.value === chosen.value}
-      onSelect={choose}
-    >
-      <OptionText option={option} />
-    </CommandItem>
-  );
   return (
     <Popover open={open} onOpenChange={setOpen} modal={false}>
       <PopoverTrigger asChild>
@@ -92,7 +66,7 @@ export function CheckoutSelect({
           <Icon aria-hidden className="size-4 shrink-0 text-muted" />
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <span className="min-w-0 truncate font-mono">{chosen.label}</span>
-            {chosen.badge && <Badge text={chosen.badge} />}
+            {chosen.badge && <CheckoutBadge text={chosen.badge} />}
           </span>
           {worktree && <span className="sr-only">, worktree</span>}
         </button>
@@ -108,12 +82,36 @@ export function CheckoutSelect({
           <CommandInput placeholder="Rechercher…" />
           <CommandEmpty>Aucune branche ni aucun worktree à ce nom.</CommandEmpty>
           <CommandList>
-            <CommandGroup>{item(options.default)}</CommandGroup>
+            <CommandGroup>
+              <CheckoutItem
+                option={options.default}
+                checked={options.default.value === chosen.value}
+                onSelect={choose}
+              />
+            </CommandGroup>
             {options.worktrees.length > 0 && (
-              <CommandGroup heading="Worktrees">{options.worktrees.map(item)}</CommandGroup>
+              <CommandGroup heading="Worktrees">
+                {options.worktrees.map((option) => (
+                  <CheckoutItem
+                    key={option.value}
+                    option={option}
+                    checked={option.value === chosen.value}
+                    onSelect={choose}
+                  />
+                ))}
+              </CommandGroup>
             )}
             {options.branches.length > 0 && (
-              <CommandGroup heading="Branches">{options.branches.map(item)}</CommandGroup>
+              <CommandGroup heading="Branches">
+                {options.branches.map((option) => (
+                  <CheckoutItem
+                    key={option.value}
+                    option={option}
+                    checked={option.value === chosen.value}
+                    onSelect={choose}
+                  />
+                ))}
+              </CommandGroup>
             )}
           </CommandList>
         </Command>

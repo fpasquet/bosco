@@ -1,5 +1,5 @@
 'use client';
-import { Folders, KeyRound, MessagesSquare, Monitor, SquareTerminal, TriangleAlert } from 'lucide-react';
+import { Folders, MessagesSquare, Monitor, SquareTerminal } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -13,8 +13,9 @@ import {
 } from '@/shared/lib/session-settings';
 import { Button } from '@/shared/ui/button';
 import { APP_NAME, type EffortDto, type PermissionModeDto, type ProfileSettingsDto } from '@bosco/domain';
-import { SettingsMenu } from '../composer/settings-menu';
-import { DEFAULT_VALUE, permissionOptions } from '../composer/settings-options';
+import { DEFAULT_VALUE, permissionOptions, SettingsMenu } from '../composer';
+import { AccessLine } from './access-line';
+import { ReadOnlySetting } from './read-only-setting';
 
 export interface ProfileSettingsViewProps {
   busy: boolean;
@@ -55,73 +56,10 @@ function shown(own: null | string, claude: null | string, name: (value: string) 
   return defaultLabel(claude ? name(claude) : null);
 }
 
-/** Une valeur lue sur le téléphone. */
-function ReadOnly({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3 py-1.5">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-medium">{value}</dd>
-    </div>
-  );
-}
-
 /** Compte de l'abonnement : son adresse, sinon la forme de son accès. */
 function accountLine(settings: ProfileSettingsDto): string {
   if (settings.account) return settings.account;
   return settings.access.kind === 'token' ? 'Jeton longue durée' : 'Aucun accès à un abonnement Claude';
-}
-
-/**
- * Accès du profil à son abonnement : sa connexion (/login), ou un jeton longue durée (claude setup-token) lu dans le
- * fichier déclaré ; sans accès, les deux voies. Les boutons sont réservés au poste.
- */
-function AccessLine({
-  access,
-  busy,
-  onRemoveToken,
-  onUseToken,
-  tokenPath,
-}: {
-  access: ProfileSettingsDto['access'];
-  busy: boolean;
-  onRemoveToken: () => void;
-  onUseToken: () => void;
-  tokenPath: null | string;
-}) {
-  const declared = access.tokenFile !== null;
-  let state = 'Aucun accès';
-  if (access.kind === 'login') state = 'Connexion Claude (/login)';
-  else if (declared) state = `Jeton longue durée (claude setup-token) · ${tokenPath ?? ''}`;
-  return (
-    <div className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 border-t border-line pt-3">
-      <KeyRound aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" />
-      <div className="min-w-0 flex-1">
-        <p className="font-medium">Accès à l’abonnement</p>
-        <p className="text-xs break-all text-muted">{state}</p>
-        {access.problem && (
-          <p role="alert" className="mt-1 flex items-start gap-1.5 text-xs text-warning">
-            <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-            {access.problem}
-          </p>
-        )}
-        {access.kind === 'none' && !declared && (
-          <p className="mt-1 text-xs text-muted">
-            Connecte-toi avec <code>/login</code> dans ce profil, ou utilise un jeton longue durée.
-          </p>
-        )}
-      </div>
-      <div className="flex shrink-0 items-center gap-3 max-md:hidden">
-        <button type="button" className="link text-sm font-medium link-primary" disabled={busy} onClick={onUseToken}>
-          {declared ? 'Changer de fichier' : 'Utiliser un jeton longue durée'}
-        </button>
-        {declared && (
-          <button type="button" className="link text-sm text-muted" disabled={busy} onClick={onRemoveToken}>
-            Retirer<span className="sr-only"> le jeton longue durée</span>
-          </button>
-        )}
-      </div>
-    </div>
-  );
 }
 
 /**
@@ -258,12 +196,12 @@ export function ProfileSettingsView({
           </div>
         </form>
         <dl className="flex flex-col divide-y divide-line md:hidden">
-          <ReadOnly
+          <ReadOnlySetting
             label="Autorisations"
             value={shown(defaults.permissionMode, claude.permissionMode ?? 'ask', modeName)}
           />
-          <ReadOnly label="Modèle" value={shown(defaults.model, claude.model, modelName)} />
-          <ReadOnly label="Effort" value={shown(defaults.effort, claude.effort, effortWord)} />
+          <ReadOnlySetting label="Modèle" value={shown(defaults.model, claude.model, modelName)} />
+          <ReadOnlySetting label="Effort" value={shown(defaults.effort, claude.effort, effortWord)} />
         </dl>
         <p className="flex items-center gap-2 text-xs text-muted md:hidden">
           <Monitor aria-hidden className="size-3.5 shrink-0" />
