@@ -1,6 +1,6 @@
 name: Fonctionnalité
 description: Un besoin nouveau, ou une évolution de ce que fait Bosco.
-labels: [feature]
+type: Feature
 body:
   - type: markdown
     attributes:

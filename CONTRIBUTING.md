@@ -7,7 +7,7 @@ Avec Claude Code, le skill `github-tickets` (installé par `make install`) fait 
 ## Créer un ticket
 
 1. Chercher d'abord un ticket qui existe déjà, ouvert ou fermé.
-2. Choisir le modèle : **Bug**, **Fonctionnalité**, **Sécurité** ou **Tâche technique**. Le modèle pose le label du type (`bug`, `feature`, `security`, `task`) : bosco est un dépôt personnel, sans types de tickets GitHub.
+2. Choisir le modèle : **Bug**, **Fonctionnalité**, **Sécurité** ou **Tâche technique**. Le modèle pose le type du ticket (Bug, Feature, Task) et, pour un bug ou une faille, son label.
 3. Titre en anglais, qui dit le problème ou le changement ; texte en français.
 4. Remplir les **critères d'acceptation**, un par ligne : ils sont repris un par un pour vérifier le travail.
 5. Ajouter les labels du domaine et de ce qui sera touché (tableau ci-dessous), s'ils sont connus ; le tri les complète sinon, avec la priorité.
@@ -19,12 +19,12 @@ Aucun secret dans un ticket, ni transcript copié : au plus les 4 derniers carac
 
 | Famille        | Labels                                                                                | Pour quoi                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Type           | `bug`, `feature`, `security`, `task`                                                  | posé par le modèle du ticket                                                                                                     |
+| Thème          | `bug`, `security`                                                                     | un bug, une faille ; posés par le modèle du ticket                                                                               |
 | Domaine        | `domain/sessions`, `domain/tasks`, `domain/context`, `domain/apps`, `domain/settings` | la fonctionnalité des specs : sa description cite le dossier `specs/ui/sources/<fonctionnalité>`, le préfixe des règles et l'API |
 | Partie touchée | `api`, `web`, `desktop`, `mobile`, `docs`, `ci`, `release`, `specs`                   | ce que la correction modifiera ; `specs` : sous-ticket de specs, fermé par une PR de specs                                       |
 | Autres         | `accessibility`, `good first issue`, `help wanted`, `question`                        | un défaut d'accessibilité (NF-18), un bon premier ticket, une aide demandée, une question                                        |
 
-Un doublon ou un ticket refusé se ferme avec la raison « not planned ».
+Le type d'un ticket passe par son type GitHub (Bug, Feature, Task), sa priorité par le champ **Priority** du projet. Un doublon ou un ticket refusé se ferme avec la raison « not planned ».
 
 ## Le projet
 
@@ -38,7 +38,7 @@ Les vues du projet :
 | Stabilisation | bugs et failles non terminés, regroupés par priorité |
 | Security      | failles non terminées, par priorité                  |
 | Domains       | les tickets ouverts, à découper par label de domaine |
-| Features      | les fonctionnalités non terminées (label `feature`)  |
+| Features      | les fonctionnalités non terminées (type Feature)     |
 
 Corriger les bugs et fermer les failles passe avant les nouvelles fonctionnalités : la vue **Stabilisation** les réunit.
 
