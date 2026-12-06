@@ -1,10 +1,8 @@
 # Messages de commit, format, lint, types, tests et build, puis les scénarios de l'API et les parcours du web, en trois
 # jobs parallèles. Un filtre de chemins saute ceux que les fichiers modifiés ne touchent pas : ceux de la PR, ou sur
 # main ceux du push (une PR de specs ou de documentation fusionnée ne lance ni le lint ni les tests).
-# Le cache distant de Turborepo, sur Cloudflare R2, est commun à toutes les branches et PR
-# (.github/actions/turbo-remote-cache) : une tâche dont les fichiers n'ont pas changé est rejouée depuis le cache au lieu
-# d'être relancée, y compris sur main après la fusion d'une PR qui l'a déjà calculée. Sans lui, chaque job garde le cache
-# de GitHub Actions, cloisonné par branche.
+# Chaque job garde le cache de Turborepo dans celui de GitHub Actions : une tâche dont les fichiers n'ont pas changé est
+# rejouée au lieu d'être relancée. Une PR lit le cache de main ; main ne lit pas celui d'une PR.
 name: CI
 
 on:
@@ -27,7 +25,7 @@ permissions:
   pull-requests: read
 
 env:
-  # Cache local de Turborepo, repris par le cache de GitHub Actions quand le cache distant manque
+  # Cache local de Turborepo, repris d'une exécution à l'autre par le cache de GitHub Actions
   TURBO_CACHE_DIR: .turbo/cache
 
 jobs:
@@ -57,7 +55,7 @@ jobs:
         with:
           # Sur une PR, l'action ignore « base » : il ne sert qu'aux push
           base: ${{ github.event_name == 'push' && github.ref || '' }}
-          # La CI elle-même compte avec les fichiers partagés : avec le cache distant, l'éprouver ne coûte presque rien
+          # La CI elle-même compte avec les fichiers partagés : un changement de la CI l'éprouve en entier
           filters: |
             shared: &shared
               - 'packages/**'
@@ -68,7 +66,6 @@ jobs:
               - 'turbo.json'
               - '.nvmrc'
               - '.github/workflows/ci.yml'
-              - '.github/actions/**'
             code:
               - *shared
               - 'apps/**'
@@ -125,18 +122,8 @@ jobs:
         run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
       - name: Format
         run: pnpm format:check
-      - name: Turborepo remote cache
-        id: remote
-        if: ${{ needs.changes.outputs.code == 'true' }}
-        uses: ./.github/actions/turbo-remote-cache
-        continue-on-error: true
-        with:
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
-          secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
-          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
-        if: ${{ needs.changes.outputs.code == 'true' && steps.remote.outputs.enabled != 'true' }}
+        if: ${{ needs.changes.outputs.code == 'true' }}
         uses: actions/cache@v6
         with:
           path: .turbo/cache
@@ -161,7 +148,7 @@ jobs:
         run: pnpm check
       # Le cache de GitHub Actions est repris d'une exécution à l'autre puis réenregistré : sans tri, il grossit à chaque fois
       - name: Prune the Turborepo cache
-        if: ${{ needs.changes.outputs.code == 'true' && steps.remote.outputs.enabled != 'true' }}
+        if: ${{ needs.changes.outputs.code == 'true' }}
         run: find .turbo/cache -type f -mtime +7 -delete
 
   e2e-api:
@@ -178,17 +165,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Turborepo remote cache
-        id: remote
-        uses: ./.github/actions/turbo-remote-cache
-        continue-on-error: true
-        with:
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
-          secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
-          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
-        if: ${{ steps.remote.outputs.enabled != 'true' }}
         uses: actions/cache@v6
         with:
           path: .turbo/cache
@@ -198,7 +175,6 @@ jobs:
       - name: Scenarios of the API
         run: pnpm e2e:api
       - name: Prune the Turborepo cache
-        if: ${{ steps.remote.outputs.enabled != 'true' }}
         run: find .turbo/cache -type f -mtime +7 -delete
 
   e2e-web:
@@ -215,17 +191,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Turborepo remote cache
-        id: remote
-        uses: ./.github/actions/turbo-remote-cache
-        continue-on-error: true
-        with:
-          account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          access-key-id: ${{ secrets.TURBO_R2_ACCESS_KEY_ID }}
-          secret-access-key: ${{ secrets.TURBO_R2_SECRET_ACCESS_KEY }}
-          analytics-token: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
       - name: Turborepo cache
-        if: ${{ steps.remote.outputs.enabled != 'true' }}
         uses: actions/cache@v6
         with:
           path: .turbo/cache
@@ -246,5 +212,4 @@ jobs:
       - name: Journeys of the web
         run: pnpm e2e:web
       - name: Prune the Turborepo cache
-        if: ${{ steps.remote.outputs.enabled != 'true' }}
         run: find .turbo/cache -type f -mtime +7 -delete
