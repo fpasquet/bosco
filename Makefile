@@ -134,15 +134,17 @@ mcp-install-dev: ## Same, pointed at the development service (make dev: port 488
 mcp-remove: ## Remove the MCP server of Bosco from a Claude Code profile (PROFILE=~/.claude by default)
 	node apps/api/dist/cli/main.js mcp remove --profile $(PROFILE)
 
-skills: ## Install the skills pinned by skills-lock.json
-	pnpm skills:install
+skills: ## Reinstall the skills at the versions of skills-lock.json
+	node scripts/install-skills.mjs --force
 
 specs: ## Build the specs (specs/ui/site) and the requirements (specs/requirements/requirements.html)
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui
 	node $(SKILLS)/requirements-doc/scripts/extract.mjs $(SPECS)/requirements
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
 
 specs-site: ## Assemble the static specs site in .specs-site, as the Specs workflow deploys it (status view included)
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui --status
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
 	rm -rf .specs-site
@@ -153,7 +155,9 @@ specs-deploy: specs-site ## Deploy the specs site to Cloudflare Pages (wrangler 
 	pnpm --filter @bosco/docs exec wrangler pages deploy $(CURDIR)/.specs-site --project-name=$(SPECS_PROJECT) --branch=main
 
 tokens: ## Copy the tokens of the specs (specs/ui) into the web app
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --from $(SPECS)/ui
 
 tokens-check: ## Check that the tokens copy is up to date with the specs
+	@node scripts/install-skills.mjs
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --check --from $(SPECS)/ui
