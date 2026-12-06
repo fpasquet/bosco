@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { fn } from 'storybook/test';
-import { ManagedSourceCard, SourceCard } from './source-card';
+import { ManagedSourceCard } from './managed-source-card';
+import { SourceCard } from './source-card';
 
 const meta = {
   title: 'Features/Sessions/SourceCard',
