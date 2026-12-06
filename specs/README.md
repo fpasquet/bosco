@@ -18,10 +18,27 @@ Depuis la racine du dépôt :
 ```bash
 make specs            # construit les specs (specs/ui/site) et le cahier des charges (specs/requirements/requirements.html)
 make tokens           # recopie specs/ui/tokens.css dans apps/web
-make requirements     # régénère l'export docs/requirements depuis specs/requirements
 ```
 
 Les scripts des skills se lancent aussi directement, avec le dossier du livrable : `node .claude/skills/specs-ui/scripts/build.mjs specs/ui`, `node .claude/skills/requirements-doc/scripts/extract.mjs specs/requirements`.
+
+## Lire le cahier des charges
+
+Le code et ses agents lisent le cahier des charges sur place, sans export. Ne jamais ouvrir `requirements/requirements.md` (assemblé, près de 500 Ko) ni `ui/site/` (construit) : lire seulement la partie utile.
+
+| Question | Fichier |
+|---|---|
+| Écrans, états et statut d'implémentation | `requirements/sources/generated/inventaire.md` |
+| Règles fonctionnelles (RF) et écrans d'une fonctionnalité | `requirements/sources/generated/lot-<fonctionnalité>.md` |
+| Critères d'acceptation (CA) d'une fonctionnalité | `requirements/sources/lots/<fonctionnalité>-criteres.md` |
+| Règles et critères mis de côté avec les tâches | `requirements/sources/lots/mis-de-cote.md` |
+| Exigences non fonctionnelles (NF) | `requirements/sources/50-exigences-non-fonctionnelles.md` |
+| Architecture et décisions techniques (DT) | `requirements/sources/60-architecture.md` |
+| Stack, infrastructure | `requirements/sources/70-stack.md`, `requirements/sources/80-infrastructure.md` |
+| Identité visuelle, tokens | `requirements/sources/40-interface.md`, `ui/tokens.css` |
+| Maquette d'un état d'écran | `ui/sources/<fonctionnalité>/NNN-<état>.html` |
+
+Les fonctionnalités : `sessions` (Sessions), `contexte` (Projets, groupes et contexte), `apps` (Applications), `reglages` (Réglages). Les fichiers de `generated/` se régénèrent par `make specs` et ne se modifient jamais à la main.
 
 ## Travailler sur les specs
 
