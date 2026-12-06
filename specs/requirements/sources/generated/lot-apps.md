@@ -1,17 +1,17 @@
 <!-- Généré par extract.mjs depuis les specs (apps) : ne pas modifier, relancer l'extraction. -->
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-APPS-01** · **1. Une seule interface** : les applications montrent l'interface de Bosco telle qu'elle est, sur ordinateur et sur téléphone ; tout écran existe une fois. Seuls la barre système, les notifications, l'appairage et le certificat sont propres à une application.
 - **RF-APPS-02** · **2. L'application du poste est facultative** : Bosco se lance toujours comme avant, en service ouvert dans le navigateur, sur Linux comme sur macOS (où il n'y a pas d'application). Sur Linux, l'application fait tourner Bosco : l'ouvrir démarre le service, la fermer le garde dans la barre système ; « Quitter Bosco » l'arrête ; elle peut se lancer à l'ouverture de session. Si un service Bosco tourne déjà sur le poste, l'application s'y relie par défaut, ou le remplace si on le choisit. Elle s'installe par un paquet pour Debian et Ubuntu, qui contient tout Bosco : rien d'autre à installer. Un paquet plus récent installé pendant que Bosco tourne se signale, et Bosco ne passe à la nouvelle version que quand on le relance ; une version plus ancienne ne démarre jamais sur les données qu'une plus récente a mises à jour.
-- **RF-APPS-03** · **3. Rien ne quitte le réseau local** (règle 7 du lot 1) : le téléphone parle au poste sur le réseau local, sans service de notification d'Apple ou de Google. Les notifications du téléphone n'arrivent que tant que l'application est ouverte, ou connectée en arrière-plan si on l'a choisi (option désactivée par défaut, avec une notification permanente).
+- **RF-APPS-03** · **3. Rien ne quitte le réseau local** (règle 7 de la fonctionnalité « Sessions ») : le téléphone parle au poste sur le réseau local, sans service de notification d'Apple ou de Google. Les notifications du téléphone n'arrivent que tant que l'application est ouverte, ou connectée en arrière-plan si on l'a choisi (option désactivée par défaut, avec une notification permanente).
 - **RF-APPS-04** · **4. L'appairage se fait par le QR code du poste** ([E4c](#e4c)) : il porte l'adresse, le code et l'empreinte du certificat de Bosco ; l'application ne fait confiance qu'à ce certificat, sans avertissement de sécurité. Le téléphone garde son accès dans le trousseau du système.
 - **RF-APPS-05** · **5. Les versions se publient depuis un workflow** : le workflow « Release » de GitHub, lancé à la main sur le canal stable ou bêta (X.Y.Z-beta.N, en pre-release), calcule la version depuis les Conventional Commits de main (une nouveauté monte la version mineure, une correction le correctif, avant la 1.0), l'écrit dans le service et les deux applications (avec un versionCode Android toujours croissant), régénère le journal des versions et construit le paquet .deb, l'AppImage, leurs fichiers de mise à jour et l'APK signé avec la clé de release. Une fois tout construit, il pousse le commit et l'étiquette vX.Y.Z, puis crée la release avec les notes de la version, les fichiers et leurs sommes SHA-256. Un essai à blanc construit tout sans rien publier.
-- **RF-APPS-06** · **6. L'AppImage se met à jour seule** : une fois par jour au plus, sur le canal choisi dans [E4k](#e4k), elle cherche une version plus récente dans les releases, la télécharge en arrière-plan, puis la barre système propose « Relancer pour mettre à jour · version X » et une notification le dit. Le paquet .deb et l'APK ne se mettent pas à jour seuls : Bosco signale la nouvelle version (règle 10 du lot 5), et un paquet installé par-dessus se signale comme avant ([E17c](#e17c)).
+- **RF-APPS-06** · **6. L'AppImage se met à jour seule** : une fois par jour au plus, sur le canal choisi dans [E4k](#e4k), elle cherche une version plus récente dans les releases, la télécharge en arrière-plan, puis la barre système propose « Relancer pour mettre à jour · version X » et une notification le dit. Le paquet .deb et l'APK ne se mettent pas à jour seuls : Bosco signale la nouvelle version (règle 10 de la fonctionnalité « Réglages »), et un paquet installé par-dessus se signale comme avant ([E17c](#e17c)).
 
 #### <a id="e17"></a>E17 · Application desktop
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.)**
+[specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable.)**
 
 ##### <a id="e17a"></a>E17a · Application du poste : barre système
 
@@ -76,7 +76,7 @@ Règles de l'écran :
 
 #### <a id="e18"></a>E18 · Application Android
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e18.html` · implémentation : **Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.)**
+[specs](https://specs.bosco.suitebase.dev/ui/apps/e18.html) · `apps/e18.html` · implémentation : **Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.)**
 
 ##### <a id="e18a"></a>E18a · Application Android : appairage par QR code
 
@@ -128,8 +128,8 @@ Les réglages propres à l'application : le poste appairé et les notifications.
 Règles de l'écran :
 
 1. « Oublier ce poste » retire l'accès du trousseau du téléphone et révoque l'appairage côté poste aussi : le téléphone doit être appairé de nouveau pour revenir ([E18a](#e18a)).
-2. « Rester connecté en arrière-plan » garde une connexion au poste pour notifier application fermée, tant que le téléphone est sur le réseau du poste. C'est une option, désactivée par défaut (point ouvert du lot) : rien ne quitte le réseau local.
+2. « Rester connecté en arrière-plan » garde une connexion au poste pour notifier application fermée, tant que le téléphone est sur le réseau du poste. C'est une option, désactivée par défaut : rien ne quitte le réseau local.
 3. Tant que l'option est active, Android affiche une notification permanente « Bosco suit tes sessions », avec le nombre de sessions qui t'attendent.
-4. « Autoriser » depuis la notification demande la confirmation du téléphone, comme dans Bosco (règle 7 du lot 1, [E2b](#e2b)). « Ouvrir » ouvre la session.
+4. « Autoriser » depuis la notification demande la confirmation du téléphone, comme dans Bosco (règle 7 de la fonctionnalité « Sessions », [E2b](#e2b)). « Ouvrir » ouvre la session.
 5. Ce qui notifie (autorisations, questions, fins de tour) se règle dans Bosco ([E15b](#e15b)).
 

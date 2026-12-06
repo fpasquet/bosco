@@ -1,6 +1,6 @@
 <!-- Généré par extract.mjs depuis les specs (sessions) : ne pas modifier, relancer l'extraction. -->
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-SESS-01** · **1. Une session est découverte sans action de ta part** : toute session Claude Code écrite dans un dossier de configuration surveillé apparaît dans Bosco, avec son projet, sa branche et son profil (pro ou perso, ou les bacs à sable tenus par Bosco). Elle se range dans le projet qui contient son dossier de travail, sinon sous « Hors projet » ([E20a](#e20a)). Bosco lit ces fichiers sans jamais les modifier.
 - **RF-SESS-02** · **2. Une session a un seul état** : T'attend (autorisation demandée, ou tour terminé : l'agent a rendu la main), En cours, Inactive (aucun événement depuis 15 min sans être close ; délai réglable dans les sources). Un tour terminé resté sans réponse devient lui aussi Inactive après ce délai. Sans suivi en direct, Bosco ne peut pas savoir qu'une session attend : seuls En cours et Inactive sont disponibles, Terminée et En échec. T'attend passe toujours en premier.
@@ -24,7 +24,7 @@
 
 #### <a id="e1"></a>E1 · Vue d'ensemble
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e1.html` · implémentation : **Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (Écart accepté : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne.)**
 
 ##### <a id="e1a"></a>E1a · Vue d'ensemble : premier lancement
 
@@ -38,7 +38,7 @@ Règles de l'écran :
 1. Bienvenue : le logo, ce que fait Bosco en une phrase et ses trois usages (sessions qui t'attendent, autorisations, bacs à sable), au-dessus du choix des profils, sans fenêtre à fermer (règle 11). Le même texte, avec l'origine du nom, se rouvre à tout moment depuis le logo de la barre latérale ou de l'en-tête du téléphone (« À propos de Bosco »).
 2. Détection automatique des dossiers de configuration de Claude Code présents sur le poste : le dossier par défaut et ceux des autres profils (règle 1). Les deux sont cochés d'office ; en décocher un l'exclut de la surveillance.
 3. Rien n'est lu avant « Surveiller ces profils ». Bosco lit les sessions sans jamais modifier les fichiers des profils (règles 1 et 7) ; les nombres de dossiers et la date de la dernière session viennent d'un simple aperçu des dossiers.
-4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](#e4i), règle 5 du lot 5). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
+4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](#e4i), règle 5 de la fonctionnalité « Réglages »). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
 5. Le suivi en direct est facultatif, mais indispensable pour savoir qu'une session t'attend : sans lui, Bosco lit les sessions mais ne voit pas les attentes en temps réel, et le bandeau T'attend n'apparaît pas. L'installation se fait par profil dans [E4b](#e4b) ; « Plus tard » masque l'encart, qui reste disponible dans les sources.
 
 **Mobile** : le même bloc en pleine largeur, avec le bouton principal collé en bas (44 px). L'ajout d'un autre dossier se fait depuis le poste, comme l'installation du suivi en direct.
@@ -133,7 +133,7 @@ Règles de l'écran :
 
 #### <a id="e2"></a>E2 · Détail d'une session
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Écarts acceptés : « Arrêter » en bouton contour ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
 
 ##### <a id="e2a"></a>E2a · Détail d'une session : en cours
 
@@ -292,7 +292,7 @@ Règles de l'écran :
 
 #### <a id="e3"></a>E3 · Historique
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e3.html` · implémentation : **Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
 
 ##### <a id="e3a"></a>E3a · Historique : recherche et liste
 
@@ -316,50 +316,9 @@ Règles de l'écran :
 
 Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé par projet, puis la répartition par projet et par modèle. L'identifiant est gardé pour ne pas le réutiliser.
 
-#### <a id="e23"></a>E23 · Usage
-
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
-
-##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
-
-La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
-
-- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
-- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
-2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
-3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
-4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
-5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
-6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
-7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
-8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
-
-**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
-
-##### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
-
-La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
-
-- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
-- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
-2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
-3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
-4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
-5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
-
-**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
-
 #### <a id="e15"></a>E15 · Notifications
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Écart accepté : le titre d'une session sans titre est sa première demande ; la notification du bureau la coupe à la fin d'un mot, la liste des notifications et le téléphone à la largeur.)**
 
 ##### <a id="e15a"></a>E15a · Notifications : centre de notifications
 
@@ -380,7 +339,7 @@ Règles de l'écran :
 
 ##### <a id="e15b"></a>E15b · Réglages : notifications
 
-L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([lot 5](#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
+L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([E4a](#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
 
 - **Depuis** « Réglages » en bas de la barre latérale, onglet « Notifications » · « Réglages des notifications » de [E15a](#e15a)
 - **Ensuite** [E15a](#e15a), qui suit les mêmes réglages
@@ -412,7 +371,7 @@ Règles de l'écran :
 
 #### <a id="e16"></a>E16 · Nouvelle session
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e16.html` · implémentation : **Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Écarts : Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas.)**
 
 ##### <a id="e16a"></a>E16a · Nouvelle session : formulaire
 
@@ -502,4 +461,45 @@ Règles de l'écran :
 4. « Donner l'accès complet » ferme la confirmation ; le formulaire garde la puce orange, et « Démarrer » lance la session, dont la barre d'outils montre la puce orange ([E2e](#e2e)).
 
 **Mobile** : la confirmation est une feuille du bas, avec le même texte ; « Donner l'accès complet » est en tête, pleine largeur.
+
+#### <a id="e23"></a>E23 · Usage
+
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré**
+
+##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
+
+La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
+
+- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
+- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
+2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
+3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
+4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
+5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
+6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
+7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
+8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
+
+**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
+
+##### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
+
+La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
+
+- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
+- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
+2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
+3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
+4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
+5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
+
+**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
 

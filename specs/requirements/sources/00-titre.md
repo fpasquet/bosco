@@ -8,6 +8,6 @@
 | Specs UI | [artifact des specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) |
 | Cadrage | [document de cadrage](https://claude.ai/artifact/5zNvQgowE6pa2zYRTJwh4J) |
 | Prototype | aucun |
-| Rédigé à partir de | specs du 07/11/2026 : 3 lots, 14 écrans, 40 états |
+| Rédigé à partir de | specs du 07/11/2026 : 4 fonctionnalités, 14 écrans, 40 états |
 
 <!-- toc -->

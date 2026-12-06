@@ -7,6 +7,7 @@
     "Interface retenue : proposition A « Tour de contrôle », thème « Atelier clair » (voir <a href=\"propositions.html#a\" class=\"text-doc-accent underline\">les propositions</a>)."
   ],
   "artifact": "https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1",
+  "url": "https://specs.bosco.suitebase.dev/ui/",
   "assets": "../../apps/web/public",
   "lots": [
     "sessions",
@@ -15,5 +16,6 @@
     "reglages"
   ],
   "daisyui": "5.7.50",
-  "implementation": true
+  "implementation": true,
+  "grouping": "features"
 }

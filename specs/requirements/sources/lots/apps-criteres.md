@@ -1,4 +1,4 @@
-<!-- Critères d'acceptation du lot Lot 4 · Applications. -->
+<!-- Critères d'acceptation de la fonctionnalité Applications : rédigés depuis generated/lot-apps.md (voir references/redacteur.md du skill). Regroupés le 06/12/2026 : identifiants inchangés. -->
 
 #### Critères d'acceptation
 

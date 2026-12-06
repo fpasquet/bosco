@@ -6,17 +6,19 @@ Moins de 200 lignes : renvoyer vers les sources plutôt que recopier. Dernière 
 ## État
 
 - **Emplacement** : `specs/` de l'application `fpasquet/bosco` (PR de specs, puis PR de code empilée), importé le 06/12/2026 depuis le dépôt de specs `fpasquet/specs` (dossier `bosco/`, commit `2c24e9d2`).
-- **Publication** : artifact.
+- **Publication** : artifact (claude.ai) et site statique https://specs.bosco.suitebase.dev, réservé aux contributeurs (Cloudflare Access) et non indexé (en-tête `noindex`), déployé sur Cloudflare Pages par le workflow « Specs » (`.github/workflows/specs.yml`) à chaque push sur `main`, avec une preview par PR de specs ; `sources/site.json` → `url`.
+- **Découpage** : par fonctionnalités depuis le 06/12/2026 (`site.json` → `grouping`), mêmes groupes que les lots 1, 3, 4 et 5, sans numéro : Sessions, Projets, groupes et contexte, Applications, Réglages. Les dossiers des sources gardent leur nom (`sessions`, `contexte`, `apps`, `reglages`).
 
 Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1 (aussi dans `sources/site.json`).
 
-| Lot | Sources | Écrans | Itération | Statut |
+| Fonctionnalité | Sources | Écrans | Itération | Statut |
 |---|---|---|---|---|
 | Propositions et décision | `propositions.html` | écran représentatif | 1 | Décision du 06/11/2026 · https://claude.ai/artifact/7DKDDdveJhUTwMntJNUxw9 |
-| 1 · Sessions | `sources/sessions/` | E1–E3, E15, E16 | 20 | It. 20 : navigation (barre latérale, fil d'Ariane), E1c retiré (→ E21c) ; it. 19 : projets et groupes ; E4 parti au lot 5 |
-| 2 · Tâches | retiré des specs le 17/11 (DT-43) | — | — | Branche `docs/tasks-return` (PR brouillon) : tout ce qui touche aux tâches et au worker, à reprendre sur un bac à sable de session (DT-37) |
-| 3 · Projets, groupes et contexte | `sources/contexte/` | E20–E22, E9, E10, E14 | 16 | It. 16 : lot refondu (17/11) : reçoit E20–E22 (ex-lot projets), cède E11, E12, E19 au lot 5 ; règles RF-CONT gardées, projets en 16–24 |
-| 5 · Réglages | `sources/reglages/` | E4, E11, E12, E19 (+ E15b du lot 1) | 5 | It. 5 (18/11) : retirer une source (E4h), onglet Données (E4i : période importée, base, réinitialisation E4j) ; créé le 17/11 : réglages globaux sous ⚙, en onglets |
+| Sessions (ex-lot 1) | `sources/sessions/` | E1–E3, E15, E16 | 20 | It. 20 : navigation (barre latérale, fil d'Ariane), E1c retiré (→ E21c) ; it. 19 : projets et groupes ; E4 parti au lot 5 |
+| Tâches (ex-lot 2) | retiré des specs le 17/11 (DT-43) | — | — | Branche `docs/tasks-return` (PR brouillon) : tout ce qui touche aux tâches et au worker, à reprendre sur un bac à sable de session (DT-37) |
+| Projets, groupes et contexte (ex-lot 3) | `sources/contexte/` | E20–E22, E9, E10, E14 | 16 | It. 16 : lot refondu (17/11) : reçoit E20–E22 (ex-lot projets), cède E11, E12, E19 au lot 5 ; règles RF-CONT gardées, projets en 16–24 |
+| Applications (ex-lot 4) | `sources/apps/` | E17, E18 | 3 | Application du poste et application Android, livrées ; versions et releases (DT-49, 18/11) |
+| Réglages (ex-lot 5) | `sources/reglages/` | E4, E11, E12, E19 (+ E15b du lot 1) | 5 | It. 5 (18/11) : retirer une source (E4h), onglet Données (E4i : période importée, base, réinitialisation E4j) ; créé le 17/11 : réglages globaux sous ⚙, en onglets |
 
 - **Implémentation** (dépôt `fpasquet/bosco`, PR fusionnées en squash sur `main`, branches supprimées à la fusion) : les trois lots sont développés et tous les écrans livrés, dépôts découverts (E4d), annulation défaite (E13c), socles modifiables (E14c), secrets du worker et comptes par dépôt (E11b, E8a), lecture Jira et Confluence par les agents (E11b, règle 14) compris. Statut et écarts de chaque écran dans `lot.json` → `status`, affichés sur les pages. Document de cadrage : https://claude.ai/artifact/5zNvQgowE6pa2zYRTJwh4J
 

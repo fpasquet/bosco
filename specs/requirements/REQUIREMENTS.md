@@ -5,7 +5,9 @@ Mémoire du cahier des charges. À lire en premier à chaque reprise, à mettre 
 ## État
 
 - **Artifact** : https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4 (aussi dans `requirements.json` → `artifacts.requirements`)
-- **Specs de référence** : extraction du 07/11/2026 (3 lots, 14 écrans, 40 états, aucun point ouvert)
+- **Emplacement** : `specs/requirements/` de l'application `fpasquet/bosco` (importé le 06/12/2026 du dépôt de specs `fpasquet/specs`), lu sur place par le code et ses agents : plus d'export vers `docs/requirements/` depuis le 06/12/2026.
+- **Découpage** : par fonctionnalités depuis le 06/12/2026 (Sessions, Projets, groupes et contexte, Applications, Réglages), comme les specs ; l'ancienne partie 9 « Lots et estimations » est dans `archive/90-lots.md`.
+- **Specs de référence** : extraction du 06/12/2026 (4 fonctionnalités, 68 états d'écran, tous livrés, 1 point ouvert)
 - **Prochaine étape** : lot 9 livré (fpasquet/bosco#47, les sessions d'abord, DT-40) ; le retour des tâches est préparé dans la PR brouillon fpasquet/bosco#48, à reprendre sur un bac à sable de session (DT-37). Version 0.36 du 17/11/2026.
 
 ## Sources et avancement
@@ -14,13 +16,13 @@ Mémoire du cahier des charges. À lire en premier à chaque reprise, à mettre 
 |---|---|---|
 | `sources/10-presentation.md` | Présentation | rédigé |
 | `sources/20-utilisateurs.md` | Utilisateurs | rédigé |
-| `sources/lots/*-criteres.md` | Critères d'acceptation | rédigés par lot |
+| `sources/lots/*-criteres.md` | Critères d'acceptation | rédigés par fonctionnalité |
 | `sources/40-interface.md` | Interface | rédigé |
 | `sources/50-exigences-non-fonctionnelles.md` | Exigences NF | rédigé |
 | `sources/60-architecture.md` | Architecture | rédigé |
 | `sources/70-stack.md` | Stack | rédigé |
 | `sources/80-infrastructure.md` | Infrastructure | rédigé |
-| `sources/90-lots.md` | Lots et estimations | rédigé |
+| `archive/90-lots.md` | Lots et estimations (avant le découpage par fonctionnalités) | archivé |
 | `sources/95-risques.md` | Risques | rédigé |
 | `sources/99-annexes.md` | Annexes | rédigé |
 

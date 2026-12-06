@@ -1,4 +1,4 @@
-<!-- Critères d'acceptation du lot Lot 3 · Projets, groupes et contexte : rédigés depuis generated/lot-contexte.md (voir references/redacteur.md du skill). -->
+<!-- Critères d'acceptation de la fonctionnalité Projets, groupes et contexte : rédigés depuis generated/lot-contexte.md (voir references/redacteur.md du skill). Regroupés le 06/12/2026 : identifiants inchangés. -->
 
 #### Critères d'acceptation
 

@@ -1,0 +1,71 @@
+<section id="e15b" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E15b</span>Réglages : notifications<span class="rounded bg-doc-changed/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-changed">Modifié</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable (<a href="#e4a" class="text-doc-accent hover:underline">E4a</a>). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> « Réglages » en bas de la barre latérale, onglet « Notifications » · « Réglages des notifications » de <a href="#e15a" class="font-semibold text-doc-accent hover:underline">E15a</a></span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e15a" class="font-semibold text-doc-accent hover:underline">E15a</a>, qui suit les mêmes réglages</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 960 (page entière)</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e15b-desktop" class="relative h-[960px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="reglages">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <div class="flex items-end gap-3"><div><p class="text-xs text-muted">Réglages › Notifications</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Réglages</h1></div><span class="ml-auto inline-flex h-control items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="lock" class="size-4"></i>Réservé à toi</span></div>
+        <div class="mt-5"><div class="flex items-center gap-5 border-b border-line"><span class="pb-2.5 text-muted">Sources</span><span class="pb-2.5 text-muted">Téléphone</span><span class="-mb-px border-b-2 border-primary pb-2.5 font-medium">Notifications</span><span class="pb-2.5 text-muted">Abonnement Claude</span><span class="pb-2.5 text-muted">Bac à sable</span><span class="pb-2.5 text-muted">Données</span></div></div>
+        <div class="mt-4 grid min-h-0 grid-cols-[minmax(0,1fr)_400px] gap-4">
+          <div class="flex flex-col gap-4">
+            <div class="relative divide-y divide-line rounded-card border border-line bg-surface shadow-card">
+              <p class="px-4 py-2.5 text-xs font-semibold text-muted">Notifications du bureau</p>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Envoyer des notifications du bureau</p><p class="text-xs text-muted">Même sans onglet Bosco ouvert, tant que le service tourne.</p></div><input type="checkbox" class="toggle toggle-primary" checked></div>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Message bref quand Bosco est devant toi</p><p class="text-xs text-muted">Si l'onglet Bosco est au premier plan, un message en bas de l'écran remplace la notification du bureau.</p></div><input type="checkbox" class="toggle toggle-primary" checked></div>
+              <span class="anno -top-3 -right-3">1</span>
+            </div>
+            <div class="relative divide-y divide-line rounded-card border border-line bg-surface shadow-card">
+              <p class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-muted"><i data-lucide="message-circle-question" class="size-4 text-warning"></i>Une question t'attend</p>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Autorisation demandée</p><p class="text-xs text-muted">Une commande ou une modification attend ton accord ; tu peux répondre depuis la notification de Bosco.</p></div><input type="checkbox" class="toggle toggle-primary" checked></div>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Question de l'agent</p><p class="text-xs text-muted">L'agent te propose des choix et attend ta réponse.</p></div><input type="checkbox" class="toggle toggle-primary" checked></div>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Fin de tour qui finit par une question</p><p class="text-xs text-muted">L'agent rend la main en te posant une question (« Veux-tu que je lance les tests ? »).</p></div><input type="checkbox" class="toggle toggle-primary" checked></div>
+              <span class="anno -top-3 -right-3">2</span>
+            </div>
+            <div class="relative divide-y divide-line rounded-card border border-line bg-surface shadow-card">
+              <p class="flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-muted"><i data-lucide="flag" class="size-4 text-primary"></i>Un travail est fini</p>
+              <div class="relative flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Fin de tour d'une session</p><p class="text-xs text-muted">L'agent rend la main sans question. Un aller-retour rapide ne mérite pas d'être interrompu.</p></div><span class="select select-sm w-44">Après un long tour</span><span class="select select-sm w-24">2 min</span><span class="anno -top-3 -right-3">3</span></div>
+              <div class="flex items-center gap-4 px-4 py-3"><div class="min-w-0 flex-1"><p class="font-medium">Session terminée</p><p class="text-xs text-muted">La session se ferme (fin dans le terminal).</p></div><input type="checkbox" class="toggle toggle-primary"></div>
+            </div>
+          </div>
+          <div class="relative flex flex-col gap-3 self-start rounded-card border border-line bg-surface-alt p-4">
+            <p class="text-xs font-semibold text-muted">Aperçu · notification du bureau</p>
+            <div class="flex gap-3 rounded-card border border-line bg-surface p-3 shadow-overlay"><span class="grid size-8 shrink-0 place-items-center rounded-control bg-primary text-on-primary"><i data-lucide="bell-ring" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="flex items-baseline gap-2 text-xs text-muted"><span class="font-medium text-ink">Bosco</span>· maintenant</p><p class="mt-0.5 truncate font-semibold"><span class="text-warning">Question</span> · creneaux</p><p class="mt-0.5 truncate text-xs font-semibold text-ink">Récapitulatif quotidien des réservations</p><p class="line-clamp-2 text-xs text-muted">Le récapitulatif est généré. Veux-tu que je lance les tests ?</p><div class="mt-2 flex gap-2"><span class="btn btn-xs btn-primary">Ouvrir</span></div></div></div>
+            <div class="flex gap-3 rounded-card border border-line bg-surface p-3 shadow-overlay"><span class="grid size-8 shrink-0 place-items-center rounded-control bg-primary text-on-primary"><i data-lucide="bell-ring" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="flex items-baseline gap-2 text-xs text-muted"><span class="font-medium text-ink">Bosco</span>· maintenant</p><p class="mt-0.5 truncate font-semibold"><span class="text-warning">Autorisation</span> · maison</p><p class="mt-0.5 truncate text-xs font-semibold text-ink">Ajouter les catégories au budget du foyer</p><p class="line-clamp-2 text-xs text-muted"><span class="font-mono">Bash · npm run db:migrate</span></p><div class="mt-2 flex gap-2"><span class="btn btn-xs btn-primary">Ouvrir</span></div></div></div>
+            <p class="text-xs text-muted">Une seule notification par session : la suivante remplace la précédente. Une question passe en priorité haute.</p>
+            <span class="anno -top-3 -right-3">4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e15b-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-pushed" data-slot-back="Réglages" data-slot-title="Notifications">
+          <div class="h-full overflow-hidden px-3 pt-3" data-clip-ok>
+            <p class="text-xs text-muted">Notifications · lecture seule</p>
+            <div class="mt-3 divide-y divide-line rounded-card border border-line bg-surface px-3"><div class="flex items-center justify-between gap-3 py-2.5"><span class="font-medium">Notifications du bureau</span><span class="text-xs text-muted">Oui</span></div><div class="flex items-center justify-between gap-3 py-2.5"><span class="font-medium">Message bref devant Bosco</span><span class="text-xs text-muted">Oui</span></div></div>
+            <div class="mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="text-xs font-semibold text-muted">Une question t'attend</p><p class="mt-1">Autorisation demandée · Question de l'agent · Fin de tour qui finit par une question</p></div>
+            <div class="relative mt-3 rounded-card border border-line bg-surface px-3 py-2.5"><p class="text-xs font-semibold text-muted">Un travail est fini</p><p class="mt-1">Fin de tour après 2 min</p><p class="mt-1 text-xs text-muted">Session terminée : non</p><span class="anno -top-3 -right-1">5</span></div>
+            <div class="mt-3 flex items-start gap-2 rounded-card border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><i data-lucide="monitor" class="mt-0.5 size-4 shrink-0"></i><p>Modifiable depuis le poste. Ces réglages sont réservés à toi.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>La notification du bureau est envoyée par le service, même sans onglet ouvert (règle 8) ; elle se coupe sans toucher au tiroir des notifications (<a href="#e15a" class="text-doc-accent hover:underline">E15a</a>), qui garde tout. Quand l'onglet Bosco est au premier plan, un message bref (<a href="#e15c" class="text-doc-accent hover:underline">E15c</a>) la remplace : inutile de doubler ce qui est déjà sous tes yeux.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>« Une question t'attend » : une autorisation demandée, une question de l'agent (il propose des choix) et une fin de tour dont le dernier message finit par une question. Les trois sont activées par défaut.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>« Un travail est fini » : une fin de tour sans question et une session terminée (désactivée par défaut). La fin de tour propose Jamais, Après un long tour (par défaut, à partir de 2 min, réglable de 1 à 30 min) ou Toujours : un tour se mesure de ta demande jusqu'à la main rendue.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>La notification du bureau porte l'icône de Bosco ; son titre dit le type (Question, Autorisation, En échec, Fin de tour, Session terminée) et le projet ; son texte donne la session en gras, coupée à la fin d'un mot, puis un extrait : les dernières phrases entières du message, sans mise en forme, ou la commande à autoriser. « Ouvrir » ou un clic ouvre la session dans Bosco. Une seule notification par session : la suivante remplace la précédente au lieu de s'empiler. Une question ou une autorisation passe en priorité haute et reste affichée ; le reste disparaît seul.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>Sur le téléphone, les réglages se lisent sans se changer ; la mention « Modifiable depuis le poste » l'explique.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : écran poussé en lecture seule, ouvert depuis Réglages.</p>
+    </div>
+  </div>
+</section>
