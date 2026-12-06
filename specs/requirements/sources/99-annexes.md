@@ -27,5 +27,6 @@
 | 18/11/2026 | Chaque dépôt git où une session a tourné devient un projet de lui-même ; l'Usage liste tous les projets et détaille le hors projet par dossier (DT-47) |
 | 18/11/2026 | Un bac à sable démarre les services de données du fichier Compose de son projet (bases, caches), isolés et propres à la session ; un mode d'autorisation choisi pendant un tour vaut pour ce tour (DT-48) |
 | 18/11/2026 | Versions publiées par un workflow Release, en stable ou en bêta, avec un journal des versions ; onglet À propos, version plus récente signalée, AppImage qui se met à jour seule (DT-49) |
+| 19/11/2026 | Chaque session choisit la branche ou le worktree de chaque projet, la branche active par défaut ; sur le poste, une autre branche reçoit son worktree plutôt que de changer la branche du dossier du projet (DT-50) |
 
 <!-- include: lots/mis-de-cote.md -->

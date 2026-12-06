@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Version | 0.47 · 19/11/2026 |
+| Version | 0.48 · 19/11/2026 |
 | Statut | Brouillon, à relire |
 | Lecteurs | Claude Code (développement), le développeur (relecture et validation) |
 | Specs UI | [artifact des specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) |

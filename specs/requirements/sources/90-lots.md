@@ -165,6 +165,16 @@ L'ordre suit la dépendance réelle : observer avant d'agir. Le lot 0 pose le d�
 - **Critères de fin** : critères du périmètre ; un essai à blanc du workflow construit tous les fichiers sans rien publier ; aucune étiquette ni release n'est créée sans la personne.
 - **Estimation** : 1 à 2 j.
 
+#### Lot 16 · Branche ou worktree d'une session
+
+- **Statut** : proposé le 19/11/2026 (demande de l'utilisateur, selon la recommandation, DT-50), développé dans fpasquet/bosco#72.
+- **Objectif** : choisir, pour chaque projet d'une session, la branche ou le worktree où elle travaille, sur le poste comme en bac à sable, sans jamais changer la branche du dossier où la personne travaille.
+- **Périmètre** : évolutions d'[E16a](#e16a) (« Branche ou worktree ») et d'[E16b](#e16b) (« Partir de » devient la même liste). Règle RF-SESS-19 ; critères CA-SESS-195 à CA-SESS-197.
+- **Dépendances** : lot 6 (bacs à sable), lot 10 (projets, worktrees rangés avec leur projet).
+- **Livrables** : lecture des branches et des worktrees d'un projet ; démarrage sur un worktree, ou sur une branche avec son worktree créé dans `.claude/worktrees` ; départ d'une copie depuis une branche ou un worktree ; liste groupée par type dans le formulaire.
+- **Critères de fin** : critères du périmètre ; la branche active reste le défaut, et le dossier du projet garde sa branche quel que soit le choix.
+- **Estimation** : 0,5 à 1 j.
+
 ### 9.3 Synthèse des charges
 
 Charge en journées de relecture et de validation humaines, Claude Code écrivant le code.
