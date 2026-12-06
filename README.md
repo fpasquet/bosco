@@ -96,6 +96,15 @@ Mise en place, une seule fois :
 
 L'adresse du site est la valeur par défaut de `SITE_URL` (`apps/docs/src/lib/constants.ts`). Le domaine se rattache dans **Workers & Pages › bosco › Custom domains**. Pour en changer : le rattacher là, modifier les deux noms d'hôte du middleware, puis `SITE_URL` ou la variable du dépôt `NEXT_PUBLIC_SITE_URL` (`gh variable set NEXT_PUBLIC_SITE_URL --repo fpasquet/bosco --body https://…`). Le nom du projet est `CLOUDFLARE_PAGES_PROJECT` dans `docs.yml` (et `DOCS_PROJECT` du Makefile). `make docs-deploy` publie depuis le poste, après `wrangler login`.
 
+## Specs
+
+Les specs UI et le cahier des charges ([`specs/`](specs/README.md)) se lisent sur [specs.bosco.suitebase.dev](https://specs.bosco.suitebase.dev), site statique public assemblé par les skills `specs-ui` et `requirements-doc` (`stage.mjs`) et publié sur Cloudflare Pages par le workflow « Specs » (`.github/workflows/specs.yml`) :
+
+- à chaque push sur `main` qui touche `specs/` ou `skills-lock.json`, et à la main depuis l'onglet Actions : site principal ;
+- pour chaque PR de specs (qui ne touche que `specs/`) : une preview sur `pr-<n>.<projet>.pages.dev`, avec la vue des seuls changements depuis la base de la PR, résumée en commentaire. Une PR qui mêle `specs/` et le code échoue : les specs passent par leur propre PR, et le code par une PR empilée dessus.
+
+Il utilise les mêmes secrets que le workflow « Docs » (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Le premier passage crée le projet Pages `bosco-specs` (branche de production `main`). Une seule fois ensuite, rattacher le domaine dans **Workers & Pages › bosco-specs › Custom domains › Set up a domain** : `specs.bosco.suitebase.dev` (la zone `suitebase.dev` étant sur le même compte, Cloudflare crée l'enregistrement DNS). Le nom du projet est `CLOUDFLARE_PAGES_PROJECT` dans `specs.yml` (et `SPECS_PROJECT` du Makefile). `make specs-site` assemble le site dans `.specs-site/` comme la CI, et `make specs-deploy` le publie depuis le poste, après `wrangler login`.
+
 ## Commandes
 
 `make help` liste toutes les commandes. Les plus courantes :

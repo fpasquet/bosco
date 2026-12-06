@@ -1,6 +1,8 @@
 # Commandes courantes de Bosco : make help les liste. Chaque cible passe par pnpm et Turborepo.
 # Specs UI et cahier des charges (skills specs-ui et requirements-doc)
 SPECS := specs
+# Projet Cloudflare Pages du site des specs (le même que le workflow Specs)
+SPECS_PROJECT ?= bosco-specs
 SKILLS := .claude/skills
 PROFILE ?= $(HOME)/.claude
 BETA_DIR ?= $(HOME)/.cache/bosco/beta
@@ -8,7 +10,7 @@ BETA_DIR ?= $(HOME)/.cache/bosco/beta
 DOCS_PROJECT ?= bosco
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs tokens tokens-check requirements requirements-check
+.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check requirements requirements-check
 
 help: ## List the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN { FS = ":.*## " } { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }'
@@ -139,6 +141,15 @@ specs: ## Build the specs (specs/ui/site) and the requirements (specs/requiremen
 	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui
 	node $(SKILLS)/requirements-doc/scripts/extract.mjs $(SPECS)/requirements
 	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
+
+specs-site: ## Assemble the static specs site in .specs-site, as the Specs workflow deploys it (status view included)
+	node $(SKILLS)/specs-ui/scripts/build.mjs $(SPECS)/ui --status
+	node $(SKILLS)/requirements-doc/scripts/build.mjs $(SPECS)/requirements
+	rm -rf .specs-site
+	node $(SKILLS)/specs-ui/scripts/stage.mjs $(SPECS) .specs-site --url https://specs.bosco.suitebase.dev
+
+specs-deploy: specs-site ## Deploy the specs site to Cloudflare Pages (wrangler login, or CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)
+	pnpm --filter @bosco/docs exec wrangler pages deploy $(CURDIR)/.specs-site --project-name=$(SPECS_PROJECT) --branch=main
 
 tokens: ## Copy the tokens of the specs (specs/ui) into the web app
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --from $(SPECS)/ui
