@@ -141,6 +141,20 @@ jobs:
           path: .turbo/cache
           key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ github.job }}-${{ runner.os }}-
+      # Les tests de l'interface (Vitest) tournent dans Chromium, comme les parcours du web
+      - name: Playwright version
+        id: playwright
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: echo "version=$(node -p "require('./e2e/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Playwright browser cache
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: pnpm --filter @bosco/e2e exec playwright install --only-shell chromium
       - name: Lint, types, tests and build
         if: ${{ needs.changes.outputs.code == 'true' }}
         run: pnpm check
