@@ -106,6 +106,24 @@ Il utilise les mêmes secrets que le workflow « Docs » (`CLOUDFLARE_API_TOKEN`
 
 Le site ne sert qu'aux contributeurs : chaque page porte l'en-tête `X-Robots-Tag: noindex, nofollow` (fichier `_headers` écrit par le workflow et `make specs-site`), et Cloudflare Access en réserve la lecture. Une seule fois, dans **Zero Trust › Access › Applications › Add an application › Self-hosted** : les noms d'hôte `specs.bosco.suitebase.dev`, `bosco-specs.pages.dev` et `*.bosco-specs.pages.dev` (previews des PR), et une politique **Allow** dont la règle **Include › Emails** liste les contributeurs (connexion par code reçu par e-mail, la méthode par défaut). Un contributeur s'ajoute ou se retire dans cette politique.
 
+## CI
+
+Le workflow « CI » (`.github/workflows/ci.yml`) commence par lister les chemins modifiés (job « Changed paths », `dorny/paths-filter`), puis lance en parallèle ce qu'ils touchent :
+
+| Job                                           | Quand                                                               | Contenu                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Commits, format, lint, types, tests and build | toujours ; lint, types, tests et build si le code change            | commitlint sur chaque commit de la PR, Prettier, `pnpm check` |
+| End-to-end tests of the API                   | `apps/api`, les paquets partagés ou les scénarios de l'API          | `pnpm e2e:api`, en rejeu                                      |
+| End-to-end tests of the web                   | `apps/api`, `apps/web`, les paquets partagés ou les parcours du web | `pnpm e2e:web`, ordinateur et téléphone                       |
+
+Une PR de specs ou de documentation du dépôt s'arrête donc au format. Lancé à la main depuis l'onglet Actions, le workflow joue tous les jobs.
+
+Le cache de Turborepo est distant, dans le bucket R2 `bosco-turbo-cache` de Cloudflare, et commun à toutes les branches : une tâche déjà calculée sur une PR est rejouée sur `main` après la fusion. Chaque job lance un serveur de cache (`.github/actions/turbo-remote-cache`), qui écrit dans R2 par son API compatible S3. Sans identifiants, ou si R2 refuse l'écriture d'essai, le job garde le cache de GitHub Actions, cloisonné par branche. Une seule fois :
+
+1. **R2 › Create bucket** : `bosco-turbo-cache`. Dans ses **Settings › Object lifecycle rules**, supprimer les objets après 30 jours, pour que le cache ne grossisse pas.
+2. **R2 › Manage API tokens › Create API token** : permission **Object Read & Write**, limitée au bucket `bosco-turbo-cache`.
+3. Ranger ses identifiants S3 dans les secrets du dépôt : `gh secret set TURBO_R2_ACCESS_KEY_ID` et `gh secret set TURBO_R2_SECRET_ACCESS_KEY`. Le compte est `CLOUDFLARE_ACCOUNT_ID`, déjà là pour les workflows « Docs » et « Specs ».
+
 ## Commandes
 
 `make help` liste toutes les commandes. Les plus courantes :
