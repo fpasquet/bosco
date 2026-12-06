@@ -1,6 +1,6 @@
 'use client';
 import { ProjectsSidebarSlot } from '@/features/projects/components/sidebar';
-import { ProfilesSidebar } from '@/features/sessions/components/sidebar-profiles';
+import { ProfilesSidebar } from '@/features/sessions/components/sidebar';
 import { useSidebarActivity } from '@/features/sessions/hooks/use-sidebar-activity';
 import { Skeleton } from '@/shared/ui/skeleton';
 

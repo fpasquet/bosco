@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { PairingScreen } from '@/features/sessions/components/pairing-screen';
+import { PairingScreen } from '@/features/sessions/components/phone';
 
 /**
  * Page ouverte par le téléphone avant son appairage : la seule accessible sans jeton. Elle lit le code

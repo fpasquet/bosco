@@ -1,5 +1,5 @@
 import { GroupScreen } from '@/features/projects/components/group';
-import { PlaceSessions } from '@/features/sessions/components/place-sessions';
+import { PlaceSessions } from '@/features/sessions/components/overview';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un groupe, onglet Sessions : les sessions de tous ses projets. */

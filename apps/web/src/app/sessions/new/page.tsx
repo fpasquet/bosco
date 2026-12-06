@@ -1,4 +1,4 @@
-import { NewSessionScreen } from '@/features/sessions/components/new-session-screen';
+import { NewSessionScreen } from '@/features/sessions/components/new-session';
 import { AppShell, type ShellPlace } from '@/shared/layouts/app-shell';
 
 function idOf(value: string | undefined): null | number {

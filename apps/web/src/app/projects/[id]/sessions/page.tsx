@@ -1,5 +1,5 @@
 import { ProjectPage } from '@/features/projects/components/project';
-import { PlaceSessions } from '@/features/sessions/components/place-sessions';
+import { PlaceSessions } from '@/features/sessions/components/overview';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un projet, onglet Sessions. */

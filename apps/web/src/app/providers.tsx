@@ -6,7 +6,7 @@ import { NotificationBellSlot } from '@/features/notifications/components/bell';
 import { NotificationsLiveSlot } from '@/features/notifications/components/drawer';
 import { ProjectActionsProvider } from '@/features/projects/components/actions';
 import { ContainersDockSlot, ContainersSummarySlot } from '@/features/sandbox/components/containers';
-import { SourcesStatus } from '@/features/sessions/components/sidebar-status';
+import { SourcesStatus } from '@/features/sessions/components/sidebar';
 import { ShellSlotsProvider } from '@/shared/layouts/app-shell';
 import { AppSidebar } from './app-sidebar';
 

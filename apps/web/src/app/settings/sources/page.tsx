@@ -1,4 +1,4 @@
-import { SourcesScreen } from '@/features/sessions/components/sources-screen';
+import { SourcesScreen } from '@/features/sessions/components/sources';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Réglages › Sources ; la racine des Réglages sur le téléphone. */

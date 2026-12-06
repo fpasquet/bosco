@@ -1,4 +1,4 @@
-import { ProfileSettingsScreen } from '@/features/sessions/components/profile-settings-screen';
+import { ProfileSettingsScreen } from '@/features/sessions/components/profile-settings';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Réglages › Sources › un profil : ses valeurs par défaut des sessions. */

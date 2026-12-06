@@ -1,5 +1,5 @@
 'use client';
-import { SessionDetailScreen } from '@/features/sessions/components/session-detail-screen';
+import { SessionDetailScreen } from '@/features/sessions/components/session-detail';
 import { useSessionProject } from '@/features/sessions/hooks/use-session-project';
 import { AppShell } from '@/shared/layouts/app-shell';
 
