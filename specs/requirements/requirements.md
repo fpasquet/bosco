@@ -168,7 +168,7 @@ Cette partie reprend les specs UI, fonctionnalité par fonctionnalité. Chaque �
 
 #### <a id="e1"></a>E1 · Vue d'ensemble
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` · implémentation : **Livré (Écart accepté : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne.)**
 
 ##### <a id="e1a"></a>E1a · Vue d'ensemble : premier lancement
 
@@ -277,7 +277,7 @@ Règles de l'écran :
 
 #### <a id="e2"></a>E2 · Détail d'une session
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` · implémentation : **Livré (Écarts acceptés : « Arrêter » en bouton contour ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.)**
 
 ##### <a id="e2c"></a>E2c · Détail d'une session : à relire, usage et diff
 
@@ -470,7 +470,7 @@ Règles de l'écran :
 
 #### <a id="e3"></a>E3 · Historique
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` · implémentation : **Livré (Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).)**
 
 ##### <a id="e3a"></a>E3a · Historique : recherche et liste
 
@@ -496,7 +496,7 @@ Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé
 
 #### <a id="e15"></a>E15 · Notifications
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` · implémentation : **Livré (Écart accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
 
 ##### <a id="e15a"></a>E15a · Notifications : centre de notifications
 
@@ -549,7 +549,7 @@ Règles de l'écran :
 
 #### <a id="e16"></a>E16 · Nouvelle session
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` · implémentation : **Livré (Écarts : Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas.)**
 
 ##### <a id="e16a"></a>E16a · Nouvelle session : formulaire
 
@@ -642,7 +642,7 @@ Règles de l'écran :
 
 #### <a id="e23"></a>E23 · Usage
 
-[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
+[specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` · implémentation : **Livré**
 
 ##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
 
@@ -1305,7 +1305,7 @@ Règles de l'écran :
 
 #### <a id="e20"></a>E20 · Projets
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` · implémentation : **Livré**
 
 ##### <a id="e20a"></a>E20a · Projets : liste, suggestions et groupes
 
@@ -1398,7 +1398,7 @@ Règles de l'écran :
 
 #### <a id="e21"></a>E21 · Page d'un projet
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` · implémentation : **Livré (Écart accepté : les menus des valeurs par défaut n'ont pas d'icône ; les modes en ont, dans la zone de message et E4g.)**
 
 ##### <a id="e21c"></a>E21c · Page d'un projet : sessions
 
@@ -1452,7 +1452,7 @@ Règles de l'écran :
 
 #### <a id="e22"></a>E22 · Page d'un groupe
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` · implémentation : **Livré**
 
 ##### <a id="e22d"></a>E22d · Page d'un groupe : sessions
 
@@ -1523,7 +1523,7 @@ Règles de l'écran :
 
 #### <a id="e9"></a>E9 · Contexte d'un projet
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` · implémentation : **Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` · implémentation : **Livré (Écart accepté : sur le téléphone, les blocs ne se replient pas.)**
 
 ##### <a id="e9a"></a>E9a · Contexte d'un projet
 
@@ -1627,7 +1627,7 @@ Règles de l'écran :
 
 #### <a id="e14"></a>E14 · Socles (retiré)
 
-[specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` · implémentation : **Livré (Retiré du code (feat/project-groups).)**
+[specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` · implémentation : **Livré (Retiré du code.)**
 
 ##### <a id="e14a"></a>E14a · SoclesRetiré
 
@@ -1829,7 +1829,7 @@ Remplacé par les groupes (E22) ; E14a, E14b et E14c sont gardés pour ne pas ê
 
 #### <a id="e17"></a>E17 · Application desktop
 
-[specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.)**
+[specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable.)**
 
 ##### <a id="e17a"></a>E17a · Application du poste : barre système
 
@@ -1992,7 +1992,7 @@ Règles de l'écran :
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4a"></a>E4a · Sources : profils surveillés et réglages
 
@@ -2036,7 +2036,7 @@ Règles de l'écran :
 
 #### <a id="e11"></a>E11 · Bac à sable et abonnement
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré**
 
 ##### <a id="e11b"></a>E11b · Sortie réseau et secretsMis de côté
 
@@ -2044,7 +2044,7 @@ Ancien second sous-onglet de l'isolation du worker. L'identifiant est gardé pou
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4c"></a>E4c · Téléphone : accès depuis le téléphone
 
@@ -2099,7 +2099,7 @@ Règles de l'écran :
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4d"></a>E4d · Réglages : dépôts découvertsRetiré
 
@@ -2216,7 +2216,7 @@ Règles de l'écran :
 
 #### <a id="e11"></a>E11 · Bac à sable et abonnement
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré**
 
 ##### <a id="e11a"></a>E11a · Isolation du bac à sable
 
@@ -3127,27 +3127,27 @@ Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, san
 
 | Fonctionnalité | Écran | Titre | États | Implémentation | Specs |
 |---|---|---|---|---|---|
-| Sessions | E1 | Vue d'ensemble | [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E1f](#e1f), [E1g](#e1g) | Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` |
-| Sessions | E2 | Détail d'une session | [E2c](#e2c), [E2d](#e2d), [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` |
-| Sessions | E3 | Historique | [E3a](#e3a), [E3b](#e3b) | Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` |
-| Sessions | E15 | Notifications | [E15a](#e15a), [E15b](#e15b), [E15c](#e15c) | Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` |
-| Sessions | E16 | Nouvelle session | [E16a](#e16a), [E16b](#e16b), [E16c](#e16c), [E16d](#e16d), [E16e](#e16e) | Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` |
-| Sessions | E23 | Usage | [E23a](#e23a), [E23b](#e23b) | Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` |
+| Sessions | E1 | Vue d'ensemble | [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E1f](#e1f), [E1g](#e1g) | Livré (Écart accepté : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e1.html) · `sessions/e1.html` |
+| Sessions | E2 | Détail d'une session | [E2c](#e2c), [E2d](#e2d), [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Écarts acceptés : « Arrêter » en bouton contour ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e2.html) · `sessions/e2.html` |
+| Sessions | E3 | Historique | [E3a](#e3a), [E3b](#e3b) | Livré (Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e3.html) · `sessions/e3.html` |
+| Sessions | E15 | Notifications | [E15a](#e15a), [E15b](#e15b), [E15c](#e15c) | Livré (Écart accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e15.html) · `sessions/e15.html` |
+| Sessions | E16 | Nouvelle session | [E16a](#e16a), [E16b](#e16b), [E16c](#e16c), [E16d](#e16d), [E16e](#e16e) | Livré (Écarts : Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas.) | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e16.html) · `sessions/e16.html` |
+| Sessions | E23 | Usage | [E23a](#e23a), [E23b](#e23b) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/sessions/e23.html) · `sessions/e23.html` |
 | Tâches | E5 | File de tâches | [E5a](#e5a), [E5b](#e5b), [E5c](#e5c) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e5.html) · `taches/e5.html` |
 | Tâches | E6 | Nouvelle tâche | [E6a](#e6a), [E6b](#e6b) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : modèle et effort ne se choisissent pas encore.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e6.html) · `taches/e6.html` |
 | Tâches | E7 | Revue d'une tâche | [E7a](#e7a), [E7b](#e7b), [E7c](#e7c) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écarts à reprendre au retour : « Voir le texte transmis » déplie le texte dans le fil au lieu d'ouvrir E9f ; pas de puces de contexte sur la consigne ; sur le téléphone, la revue se lit en une colonne, sans onglets ; le lien de la PR ne rejoint pas encore la session.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e7.html) · `taches/e7.html` |
 | Tâches | E8 | Droits des agents | [E8a](#e8a) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48. Écart à reprendre au retour : l'effort n'est pas réglable.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e8.html) · `taches/e8.html` |
 | Tâches | E13 | Détail d'une tâche | [E13a](#e13a), [E13b](#e13b), [E13c](#e13c), [E13d](#e13d) | Écart (Mis de côté le 17/11/2026 avec les tâches (DT-40) : retiré dans fpasquet/bosco#47, retour préparé dans fpasquet/bosco#48.) | [specs](https://specs.bosco.suitebase.dev/ui/taches/e13.html) · `taches/e13.html` |
-| Projets, groupes et contexte | E20 | Projets | [E20a](#e20a), [E20b](#e20b), [E20c](#e20c), [E20d](#e20d) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` |
+| Projets, groupes et contexte | E20 | Projets | [E20a](#e20a), [E20b](#e20b), [E20c](#e20c), [E20d](#e20d) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e20.html) · `contexte/e20.html` |
 | Projets, groupes et contexte | E10 | Liens d'une tâche | [E10b](#e10b) | Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e10.html) · `contexte/e10.html` |
-| Projets, groupes et contexte | E21 | Page d'un projet | [E21c](#e21c), [E21a](#e21a), [E21b](#e21b) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` |
-| Projets, groupes et contexte | E22 | Page d'un groupe | [E22d](#e22d), [E22a](#e22a), [E22b](#e22b), [E22c](#e22c) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` |
-| Projets, groupes et contexte | E9 | Contexte d'un projet | [E9a](#e9a), [E9b](#e9b), [E9c](#e9c), [E9d](#e9d), [E9e](#e9e), [E9f](#e9f) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` |
-| Projets, groupes et contexte | E14 | Socles (retiré) | [E14a](#e14a) | Livré (Retiré du code (feat/project-groups).) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` |
-| Applications | E17 | Application desktop | [E17a](#e17a), [E17b](#e17b), [E17c](#e17c), [E17d](#e17d) | Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.) | [specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` |
+| Projets, groupes et contexte | E21 | Page d'un projet | [E21c](#e21c), [E21a](#e21a), [E21b](#e21b) | Livré (Écart accepté : les menus des valeurs par défaut n'ont pas d'icône ; les modes en ont, dans la zone de message et E4g.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e21.html) · `contexte/e21.html` |
+| Projets, groupes et contexte | E22 | Page d'un groupe | [E22d](#e22d), [E22a](#e22a), [E22b](#e22b), [E22c](#e22c) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e22.html) · `contexte/e22.html` |
+| Projets, groupes et contexte | E9 | Contexte d'un projet | [E9a](#e9a), [E9b](#e9b), [E9c](#e9c), [E9d](#e9d), [E9e](#e9e), [E9f](#e9f) | Livré (Écart accepté : sur le téléphone, les blocs ne se replient pas.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e9.html) · `contexte/e9.html` |
+| Projets, groupes et contexte | E14 | Socles (retiré) | [E14a](#e14a) | Livré (Retiré du code.) | [specs](https://specs.bosco.suitebase.dev/ui/contexte/e14.html) · `contexte/e14.html` |
+| Applications | E17 | Application desktop | [E17a](#e17a), [E17b](#e17b), [E17c](#e17c), [E17d](#e17d) | Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable.) | [specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` |
 | Applications | E18 | Application Android | [E18a](#e18a), [E18b](#e18b), [E18c](#e18c), [E18d](#e18d) | Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.) | [specs](https://specs.bosco.suitebase.dev/ui/apps/e18.html) · `apps/e18.html` |
-| Réglages | E4 | Sources, téléphone et données | [E4a](#e4a), [E4b](#e4b), [E4c](#e4c), [E4d](#e4d), [E4f](#e4f), [E4g](#e4g), [E4h](#e4h), [E4i](#e4i), [E4j](#e4j), [E4k](#e4k) | Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` |
-| Réglages | E11 | Bac à sable et abonnement | [E11b](#e11b), [E11a](#e11a), [E11c](#e11c) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` |
+| Réglages | E4 | Sources, téléphone et données | [E4a](#e4a), [E4b](#e4b), [E4c](#e4c), [E4d](#e4d), [E4f](#e4f), [E4g](#e4g), [E4h](#e4h), [E4i](#e4i), [E4j](#e4j), [E4k](#e4k) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` |
+| Réglages | E11 | Bac à sable et abonnement | [E11b](#e11b), [E11a](#e11a), [E11c](#e11c) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` |
 | Réglages | E19 | Conteneurs en cours | [E19b](#e19b), [E19d](#e19d), [E19a](#e19a), [E19c](#e19c) | Livré | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` |
 | Réglages | E12 | Environnement de test | [E12a](#e12a) | Écart (Mis de côté avec les tâches (DT-40, DT-43) : à reprendre sur un bac à sable de session (DT-37).) | [specs](https://specs.bosco.suitebase.dev/ui/reglages/e12.html) · `reglages/e12.html` |
 

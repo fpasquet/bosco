@@ -16,7 +16,7 @@
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4a"></a>E4a · Sources : profils surveillés et réglages
 
@@ -60,7 +60,7 @@ Règles de l'écran :
 
 #### <a id="e11"></a>E11 · Bac à sable et abonnement
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré**
 
 ##### <a id="e11b"></a>E11b · Sortie réseau et secretsMis de côté
 
@@ -68,7 +68,7 @@ Ancien second sous-onglet de l'isolation du worker. L'identifiant est gardé pou
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4c"></a>E4c · Téléphone : accès depuis le téléphone
 
@@ -123,7 +123,7 @@ Règles de l'écran :
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré**
 
 ##### <a id="e4d"></a>E4d · Réglages : dépôts découvertsRetiré
 
@@ -240,7 +240,7 @@ Règles de l'écran :
 
 #### <a id="e11"></a>E11 · Bac à sable et abonnement
 
-[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré**
 
 ##### <a id="e11a"></a>E11a · Isolation du bac à sable
 
