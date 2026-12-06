@@ -1,4 +1,4 @@
-import { EditDecisionScreen } from '@/features/context/components/decision-screen';
+import { EditDecisionScreen } from '@/features/context/components/decision';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Nouvelle version d'une décision acceptée. */

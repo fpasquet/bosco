@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { PageSkeleton } from '@/shared/components/page-skeleton';
 import { decisionQuery, projectsQuery } from '../../api/context';
 
-export interface LegacyContextRedirectProps {
+export interface LegacyContextRedirectScreenProps {
   /** Ancienne adresse d'une décision (« /context/decisions/6 ») ; null : le contexte d'un projet ou une nouvelle */
   decision: null | number;
   /** La page de modification de la décision */
@@ -21,13 +21,13 @@ export interface LegacyContextRedirectProps {
  * Anciennes adresses du contexte, avant que le contexte ne devienne un onglet de la page d'un projet : elles
  * mènent à la même page sous le projet, ou à la liste des projets quand le projet n'existe plus.
  */
-export function LegacyContextRedirect({
+export function LegacyContextRedirectScreen({
   decision,
   edit = false,
   newDecision = false,
   project,
   replaces = null,
-}: LegacyContextRedirectProps) {
+}: LegacyContextRedirectScreenProps) {
   const router = useRouter();
   const { data: known } = useQuery(projectsQuery);
   const found = useQuery({ ...decisionQuery(decision ?? 0), enabled: decision !== null });

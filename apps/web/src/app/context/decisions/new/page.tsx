@@ -1,4 +1,4 @@
-import { LegacyContextRedirect } from '@/features/context/components/legacy-context-redirect';
+import { LegacyContextRedirectScreen } from '@/features/context/components/legacy-redirect';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Ancienne adresse d'une nouvelle décision : sous le contexte de son projet. */
@@ -10,7 +10,7 @@ export default async function NewDecisionPage({
   const { project, replaces } = await searchParams;
   return (
     <AppShell title="Nouvelle décision" place={{ kind: 'projects' }}>
-      <LegacyContextRedirect
+      <LegacyContextRedirectScreen
         project={project ?? null}
         decision={null}
         newDecision

@@ -1,4 +1,4 @@
-import { LegacyContextRedirect } from '@/features/context/components/legacy-context-redirect';
+import { LegacyContextRedirectScreen } from '@/features/context/components/legacy-redirect';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Ancienne adresse d'une décision : sous le contexte de son projet. */
@@ -6,7 +6,7 @@ export default async function DecisionPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   return (
     <AppShell title={`DEC-${id}`} place={{ kind: 'projects' }}>
-      <LegacyContextRedirect project={null} decision={Number(id)} />
+      <LegacyContextRedirectScreen project={null} decision={Number(id)} />
     </AppShell>
   );
 }

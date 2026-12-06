@@ -5,13 +5,14 @@ import type { ArchitectureDto } from '@bosco/domain';
 import { ContextPreviewDialog } from '@/shared/components/context-preview-dialog';
 import { SectionSkeleton } from '@/shared/components/section-skeleton';
 import { contextQuery, previewQuery, projectsQuery, saveArchitecture } from '../../api/context';
-import { ContextOverview } from '../context-overview';
+import { ContextOverview } from './context-overview';
 
 /**
- * Onglet Contexte de la page d'un projet : ce que reçoit chaque agent qui y travaille, instructions des groupes,
- * décisions et place dans l'architecture. Il n'y a plus de choix du projet : on arrive par la page du projet.
+ * Onglet Contexte de la page d'un projet, placé par la route dans l'écran du projet : ce que reçoit chaque agent
+ * qui y travaille, instructions des groupes, décisions et place dans l'architecture. Il n'y a plus de choix du
+ * projet : on arrive par la page du projet.
  */
-export function ProjectContext({ projectId }: { projectId: number }) {
+export function ProjectContextSlot({ projectId }: { projectId: number }) {
   const client = useQueryClient();
   const { data: known } = useQuery(projectsQuery);
   const project = known?.find(({ id }) => id === projectId)?.name ?? null;

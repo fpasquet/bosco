@@ -1,13 +1,15 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import type { DecisionDetailDto, DecisionDto, DecisionTextDto } from '@bosco/domain';
+import type { DecisionDetailDto, DecisionTextDto } from '@bosco/domain';
 import { cn } from '@/lib/cn';
 import { Breadcrumbs } from '@/shared/ui/breadcrumbs';
 import { Button } from '@/shared/ui/button';
 import { dateOf, DECISION_STATES, titleOf } from '../../lib/decisions';
 import { DecisionForm } from '../decision-form';
+import { DecisionRelation } from './decision-relation';
+import { ReasonForm } from './reason-form';
+import { VersionAuthor } from './version-author';
 
 export interface DecisionViewProps {
   busy: boolean;
@@ -27,65 +29,6 @@ const SECTIONS: { key: keyof DecisionTextDto; label: string }[] = [
   { key: 'consequences', label: 'Conséquences' },
   { key: 'alternatives', label: 'Alternatives écartées' },
 ];
-
-function ReasonForm({
-  action,
-  label,
-  onCancel,
-  onSubmit,
-}: {
-  action: string;
-  label: string;
-  onCancel: () => void;
-  onSubmit: (reason: null | string) => void;
-}) {
-  const { handleSubmit, register } = useForm({ defaultValues: { reason: '' } });
-  return (
-    <form
-      className="flex flex-col gap-2 rounded-card border border-line bg-surface-alt p-3"
-      onSubmit={(event) => void handleSubmit(({ reason }) => onSubmit(reason.trim() || null))(event)}
-    >
-      <label className="flex flex-col gap-1.5">
-        <span className="text-xs font-medium">{label}</span>
-        <textarea className="textarea w-full" rows={2} {...register('reason')} />
-      </label>
-      <div className="flex gap-2">
-        <Button type="submit" size="sm" variant="destructive">
-          {action}
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={onCancel}>
-          Annuler
-        </Button>
-      </div>
-    </form>
-  );
-}
-
-function Relation({ decision, href, label }: { decision: DecisionDto; href: string; label: string }) {
-  return (
-    <li>
-      <Link href={`${href}/${decision.id}`} className="link font-mono text-xs">
-        DEC-{decision.id}
-      </Link>{' '}
-      <span className="text-sm">{label}</span>
-    </li>
-  );
-}
-
-/** Auteur d'une version : toi, ou l'agent d'une session, avec le lien vers elle. */
-function Author({ version }: { version: DecisionDto['versions'][number] }) {
-  const { session } = version;
-  if (!session) return <>{version.author}</>;
-  return (
-    <>
-      l’agent de la session «{' '}
-      <Link href={`/sessions/${encodeURIComponent(session.id)}`} className="link link-primary">
-        {session.title ?? session.id.slice(0, 8)}
-      </Link>{' '}
-      »
-    </>
-  );
-}
 
 /**
  * Une décision : proposée par un agent, elle attend que tu l'acceptes, la modifies ou la refuses ; acceptée,
@@ -123,7 +66,7 @@ export function DecisionView({
         </h1>
         <p className="mt-1 text-xs text-muted">
           {proposed ? 'Proposée par ' : `Version ${shown + 1} · ${dateOf(version.at, now)} · `}
-          <Author version={version} />
+          <VersionAuthor version={version} />
           {proposed ? ` · ${dateOf(version.at, now)} · ${targetLabel}` : ` · ${targetLabel}`}
         </p>
       </header>
@@ -227,7 +170,7 @@ export function DecisionView({
             </h2>
             <ul className="flex flex-col gap-1.5">
               {specifiedBy.map((other) => (
-                <Relation href={decisionsHref} key={other.id} decision={other} label="la précise" />
+                <DecisionRelation href={decisionsHref} key={other.id} decision={other} label="la précise" />
               ))}
               {decision.fromTask !== null && (
                 <li className="text-sm">

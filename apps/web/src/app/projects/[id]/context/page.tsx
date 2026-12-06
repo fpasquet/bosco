@@ -1,4 +1,4 @@
-import { ProjectContext } from '@/features/context/components/project-context';
+import { ProjectContextSlot } from '@/features/context/components/overview';
 import { ProjectPage } from '@/features/projects/components/project-page';
 import { AppShell } from '@/shared/layouts/app-shell';
 
@@ -8,7 +8,7 @@ export default async function ProjectContextPage({ params }: { params: Promise<{
   return (
     <AppShell title="Projet" place={{ kind: 'project', id }}>
       <ProjectPage id={id} tab="context">
-        <ProjectContext projectId={id} />
+        <ProjectContextSlot projectId={id} />
       </ProjectPage>
     </AppShell>
   );
