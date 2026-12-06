@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import type { SessionStateDto } from '@bosco/domain';
 import type { HistoryFilters as Filters } from '../../api/history';
 import { STATE_LABELS } from '../../lib/overview';
+import { FilterChip } from './filter-chip';
 
 export interface HistoryFiltersProps {
   filters: Filters;
@@ -21,32 +22,6 @@ const PERIODS: { label: string; value: null | number }[] = [
 ];
 
 const STATES: SessionStateDto[] = ['waiting', 'running', 'inactive', 'ended'];
-
-function Chip({
-  children,
-  label,
-  onChange,
-  value,
-}: {
-  children: React.ReactNode;
-  label: string;
-  onChange: (value: string) => void;
-  value: string;
-}) {
-  return (
-    <label className="flex items-center gap-1.5 rounded-control border border-line bg-surface pl-3 text-xs text-muted">
-      {label}
-      <select
-        aria-label={`Filtrer par ${label.toLocaleLowerCase('fr')}`}
-        className="select select-ghost font-medium text-ink select-sm"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        {children}
-      </select>
-    </label>
-  );
-}
 
 /** Recherche et filtres en puces de l'historique, qui se cumulent. */
 export function HistoryFilters({ filters, groups, onChange, profiles, projects }: HistoryFiltersProps) {
@@ -77,7 +52,7 @@ export function HistoryFilters({ filters, groups, onChange, profiles, projects }
         <kbd className="kbd kbd-sm">/</kbd>
       </label>
       <div className="flex flex-wrap gap-2">
-        <Chip
+        <FilterChip
           label="Période"
           value={String(filters.days ?? '')}
           onChange={(value) => set({ days: value ? Number(value) : null })}
@@ -87,16 +62,16 @@ export function HistoryFilters({ filters, groups, onChange, profiles, projects }
               {period.label}
             </option>
           ))}
-        </Chip>
-        <Chip label="Projet" value={filters.project ?? ''} onChange={(value) => set({ project: value || null })}>
+        </FilterChip>
+        <FilterChip label="Projet" value={filters.project ?? ''} onChange={(value) => set({ project: value || null })}>
           <option value="">tous</option>
           {projects.map((name) => (
             <option key={name} value={name}>
               {name}
             </option>
           ))}
-        </Chip>
-        <Chip
+        </FilterChip>
+        <FilterChip
           label="Groupe"
           value={String(filters.group ?? '')}
           onChange={(value) => set({ group: value ? Number(value) : null })}
@@ -107,16 +82,16 @@ export function HistoryFilters({ filters, groups, onChange, profiles, projects }
               {group.name}
             </option>
           ))}
-        </Chip>
-        <Chip label="Profil" value={filters.profile ?? ''} onChange={(value) => set({ profile: value || null })}>
+        </FilterChip>
+        <FilterChip label="Profil" value={filters.profile ?? ''} onChange={(value) => set({ profile: value || null })}>
           <option value="">tous</option>
           {profiles.map((profile) => (
             <option key={profile.id} value={profile.id}>
               {profile.label}
             </option>
           ))}
-        </Chip>
-        <Chip
+        </FilterChip>
+        <FilterChip
           label="État"
           value={filters.state ?? ''}
           onChange={(value) => set({ state: (value || null) as null | SessionStateDto })}
@@ -127,7 +102,7 @@ export function HistoryFilters({ filters, groups, onChange, profiles, projects }
               {STATE_LABELS[state]}
             </option>
           ))}
-        </Chip>
+        </FilterChip>
       </div>
     </div>
   );
