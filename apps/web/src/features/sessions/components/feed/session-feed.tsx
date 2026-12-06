@@ -3,14 +3,11 @@ import type { ReactNode } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { JournalEntryDto, SessionConversationDto, SessionDto } from '@bosco/domain';
-import { cn } from '@/lib/cn';
 import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
+import type { ConversationViewProps } from './conversation-view';
 import { clockOf } from '../../lib/detail';
-import { actionLabel, elapsed } from '../../lib/format';
-import { AutoModeSuspended } from './auto-mode-suspended';
-import { ConversationView, type ConversationViewProps } from './conversation-view';
-import { SandboxRefusals } from './sandbox-refusals';
+import { elapsed } from '../../lib/format';
+import { FeedContent } from './feed-content';
 
 export interface SessionFeedProps {
   /** Fil complet lu dans le transcript ; sans lui (transcript effacé, encore en chargement), le journal */
@@ -30,88 +27,6 @@ export interface SessionFeedProps {
 
 /** Écart sous lequel on est encore « en bas » du fil : le fil suit alors les nouveaux événements. */
 const BOTTOM_SLACK_PX = 48;
-
-function Entry({ current, entry }: { current: boolean; entry: JournalEntryDto }) {
-  if (entry.kind === 'autoModeSuspended')
-    return (
-      <li>
-        <AutoModeSuspended suspended={entry} />
-      </li>
-    );
-  if (entry.kind === 'tool') {
-    return (
-      <li className="flex items-center gap-3 font-mono text-xs text-muted">
-        <time dateTime={entry.at} className="w-10 shrink-0 tabular-nums">
-          {clockOf(entry.at)}
-        </time>
-        <span className="min-w-0 truncate" title={entry.text}>
-          {actionLabel(entry.text)}
-        </span>
-        {current && (
-          <span className="flex shrink-0 items-center gap-1.5 text-info">
-            <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-info" />
-            en cours
-          </span>
-        )}
-      </li>
-    );
-  }
-  const yours = entry.kind === 'prompt';
-  return (
-    <li className="flex gap-3">
-      <time dateTime={entry.at} className="w-10 shrink-0 pt-0.5 font-mono text-xs text-muted tabular-nums">
-        {clockOf(entry.at)}
-      </time>
-      <div className={cn('min-w-0 flex-1 rounded-card px-3 py-2', yours ? 'bg-primary-soft' : 'bg-surface-alt')}>
-        <p className="text-xs font-semibold text-muted">{yours ? 'Toi' : 'Agent'}</p>
-        <p className="wrap-break-word whitespace-pre-line">{yours ? `« ${entry.text} »` : entry.text}</p>
-      </div>
-    </li>
-  );
-}
-
-/** Le fil complet quand le transcript se lit, sinon le journal, ou « rien à montrer ». */
-function FeedContent({
-  conversation,
-  journal,
-  live,
-  loading,
-  refusals,
-}: Pick<SessionFeedProps, 'conversation' | 'journal' | 'loading' | 'refusals'> & { live: boolean }) {
-  if (loading)
-    return (
-      <div role="status" aria-busy className="flex flex-col gap-3">
-        <span className="sr-only">Chargement du fil…</span>
-        <Skeleton className="ml-auto h-12 w-2/3" />
-        {['w-1/3', 'w-5/6', 'w-1/2', 'w-4/6', 'w-2/5'].map((width) => (
-          <Skeleton key={width} className={`h-4 ${width}`} />
-        ))}
-      </div>
-    );
-  if (conversation && conversation.turns.length > 0) {
-    const notices = journal.filter((entry) => entry.kind === 'autoModeSuspended');
-    return <ConversationView conversation={conversation} live={live} notices={notices} refusals={refusals} />;
-  }
-  const refused = refusals && <SandboxRefusals refusals={[...refusals.list]} project={refusals.project} />;
-  if (journal.length === 0)
-    return (
-      <>
-        <p className="text-muted">Rien à montrer pour l’instant.</p>
-        {refused}
-      </>
-    );
-  const last = journal.at(-1);
-  return (
-    <>
-      <ol className="flex flex-col gap-3">
-        {journal.map((entry) => (
-          <Entry key={entry.seq} entry={entry} current={live && entry === last && entry.kind === 'tool'} />
-        ))}
-      </ol>
-      {refused}
-    </>
-  );
-}
 
 /**
  * Fil d'une session : le plus récent en bas, mis à jour sans recharger. Il suit les nouveaux événements tant

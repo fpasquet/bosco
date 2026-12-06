@@ -1,5 +1,4 @@
 'use client';
-import { CircleXIcon, ListChecksIcon, LoaderCircleIcon } from 'lucide-react';
 import { useState } from 'react';
 import type { ConversationStepDto } from '@bosco/domain';
 import {
@@ -12,8 +11,8 @@ import {
   TraceTitle,
 } from '@/shared/ui/trace';
 import { stepView, summarizeSteps, TASK_THRESHOLD } from '../../lib/conversation';
-import { ReasoningStep } from './reasoning-step';
-import { ToolStep } from './tool-step';
+import { StepList } from './step-list';
+import { StepSummaryIcon } from './step-summary-icon';
 
 export interface StepGroupProps {
   /** Dernier groupe d'un agent qui travaille : le résumé reste ouvert sur l'étape en cours */
@@ -22,32 +21,13 @@ export interface StepGroupProps {
   steps: ConversationStepDto[];
 }
 
-function Steps({ live, steps }: Omit<StepGroupProps, 'current'>) {
-  return (
-    <Trace>
-      {steps.map((step) =>
-        step.kind === 'reasoning' ? (
-          <ReasoningStep key={`r-${step.at}`} seconds={step.seconds} text={step.text} />
-        ) : (
-          <ToolStep key={step.id} view={stepView(step, live)} live={live} />
-        ),
-      )}
-    </Trace>
-  );
-}
-
-function SummaryIcon({ failed, running }: { failed: boolean; running: boolean }) {
-  if (running) return <LoaderCircleIcon className="animate-spin motion-reduce:animate-none" />;
-  return failed ? <CircleXIcon /> : <ListChecksIcon />;
-}
-
 /**
  * Étapes de l'agent entre deux textes. Peu nombreuses, elles s'affichent telles quelles ; au-delà, elles se replient
  * sous un résumé (Chain of Thought), ouvert tant que l'agent y travaille, sauf si la personne l'a ouvert ou fermé.
  */
 export function StepGroup({ current, live, steps }: StepGroupProps) {
   const [open, setOpen] = useState<boolean>();
-  if (steps.length < TASK_THRESHOLD) return <Steps steps={steps} live={live} />;
+  if (steps.length < TASK_THRESHOLD) return <StepList steps={steps} live={live} />;
   const views = steps.flatMap((step) => (step.kind === 'tool' ? [stepView(step, live)] : []));
   const running = current && views.some((view) => view.status === 'running');
   const failed = views.filter((view) => view.status === 'error').length;
@@ -59,7 +39,7 @@ export function StepGroup({ current, live, steps }: StepGroupProps) {
         <TraceCollapsibleTrigger>
           <TraceLine status={running ? 'running' : status}>
             <TraceIcon>
-              <SummaryIcon running={running} failed={failed > 0} />
+              <StepSummaryIcon running={running} failed={failed > 0} />
             </TraceIcon>
             <TraceTitle>
               {running ? 'Travaille · ' : ''}
@@ -69,7 +49,7 @@ export function StepGroup({ current, live, steps }: StepGroupProps) {
           </TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>
-          <Steps steps={steps} live={live} />
+          <StepList steps={steps} live={live} />
         </TraceCollapsibleContent>
       </TraceCollapsible>
     </Trace>
