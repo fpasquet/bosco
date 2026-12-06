@@ -1,5 +1,4 @@
 pnpm-lock.yaml
-docs/requirements/
 # Sources des specs, écrites et reformatées par les skills de la chaîne (specs-ui, requirements-doc)
 specs/
 **/recordings/
