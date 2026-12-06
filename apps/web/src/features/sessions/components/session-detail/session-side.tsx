@@ -5,6 +5,7 @@ import { Button } from '@/shared/ui/button';
 import { cacheShare, clockOf, durationEnd } from '../../lib/detail';
 import { elapsed, formatCost, formatTokens, modelName, relativePath } from '../../lib/format';
 import { totalTokens } from '../../lib/overview';
+import { SideRow } from './side-row';
 
 export interface SessionSideProps {
   now: Date;
@@ -16,15 +17,6 @@ export interface SessionSideProps {
   /** Carte du bac à sable d'une session qui y tourne, en tête de la colonne */
   sandbox?: ReactNode;
   session: SessionDto;
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-muted">{label}</dt>
-      <dd className="font-mono text-xs tabular-nums">{value}</dd>
-    </div>
-  );
 }
 
 /** Colonne du détail : usage estimé, fichiers modifiés par l'agent, identifiant et reprise. */
@@ -39,29 +31,29 @@ export function SessionSide({ now, onCopy, projects, resume, sandbox, session }:
           Usage
         </h2>
         <dl className="flex flex-col gap-1.5 text-sm">
-          <Row label="Modèle" value={modelName(session.model)} />
+          <SideRow label="Modèle" value={modelName(session.model)} />
           {closed ? (
             <>
-              <Row label="Tokens en entrée" value={formatTokens(usage.input)} />
-              <Row label="Tokens en sortie" value={formatTokens(usage.output)} />
-              <Row label="Cache lu" value={formatTokens(usage.cacheRead)} />
-              <Row label="Cache écrit" value={formatTokens(usage.cacheCreation)} />
+              <SideRow label="Tokens en entrée" value={formatTokens(usage.input)} />
+              <SideRow label="Tokens en sortie" value={formatTokens(usage.output)} />
+              <SideRow label="Cache lu" value={formatTokens(usage.cacheRead)} />
+              <SideRow label="Cache écrit" value={formatTokens(usage.cacheCreation)} />
             </>
           ) : (
             <>
-              <Row label="Tokens" value={formatTokens(totalTokens(usage))} />
-              <Row label="Cache" value={`${cacheShare(usage)} %`} />
+              <SideRow label="Tokens" value={formatTokens(totalTokens(usage))} />
+              <SideRow label="Cache" value={`${cacheShare(usage)} %`} />
             </>
           )}
-          <Row label="Coût estimé" value={formatCost(session.cost)} />
+          <SideRow label="Coût estimé" value={formatCost(session.cost)} />
           {session.subagents && (
-            <Row
+            <SideRow
               label="dont sous-agents"
               value={`${formatCost({ unpriced: false, usd: session.subagents.usd })} · ${formatTokens(session.subagents.tokens)}`}
             />
           )}
-          <Row label="Durée" value={elapsed(new Date(session.startedAt), durationEnd(session, now))} />
-          <Row label="Tours" value={String(session.turns)} />
+          <SideRow label="Durée" value={elapsed(new Date(session.startedAt), durationEnd(session, now))} />
+          <SideRow label="Tours" value={String(session.turns)} />
         </dl>
       </section>
       {projects ?? (
@@ -92,7 +84,7 @@ export function SessionSide({ now, onCopy, projects, resume, sandbox, session }:
           Session
         </h2>
         <dl className="flex flex-col gap-1.5 text-sm">
-          <Row label="Identifiant" value={session.id.slice(0, 8)} />
+          <SideRow label="Identifiant" value={session.id.slice(0, 8)} />
         </dl>
         {session.pilot && (
           <p className="mt-1 flex items-center gap-1.5 text-xs">
