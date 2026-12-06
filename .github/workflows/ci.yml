@@ -1,3 +1,8 @@
+# Messages de commit, format, lint, types, tests et build, puis les scénarios de l'API et les parcours du web, en trois
+# jobs parallèles. Un filtre de chemins saute ceux que les fichiers modifiés ne touchent pas : ceux de la PR, ou sur
+# main ceux du push (une PR de specs ou de documentation fusionnée ne lance ni le lint ni les tests).
+# Chaque job garde le cache de Turborepo dans celui de GitHub Actions : une tâche dont les fichiers n'ont pas changé est
+# rejouée au lieu d'être relancée. Une PR lit le cache de main ; main ne lit pas celui d'une PR.
 name: CI
 
 on:
@@ -6,36 +11,192 @@ on:
   # Une PR en brouillon ne lance pas la CI : elle part quand la PR est prête pour la relecture, puis à chaque push
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  # Tous les jobs, sans filtre de chemins
+  workflow_dispatch:
 
+# Un nouveau push sur une PR annule le run en cours de cette PR ; sur main, un run commencé va jusqu'au bout
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  # Le filtre de chemins lit les fichiers de la PR par l'API de GitHub
+  pull-requests: read
+
+env:
+  # Cache local de Turborepo, repris d'une exécution à l'autre par le cache de GitHub Actions
+  TURBO_CACHE_DIR: .turbo/cache
 
 jobs:
-  check:
-    name: Lint, types, tests and build
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+  changes:
+    name: Changed paths
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      # Le code ou ses outils : sans eux (specs, documentation du dépôt, skills-lock.json), les contrôles s'arrêtent aux
+      # messages de commit et au format
+      code: ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.code == 'true' }}
+      e2e-api: >-
+        ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.shared == 'true'
+        || steps.filter.outputs.api == 'true' || steps.e2e.outputs.api == 'true' }}
+      e2e-web: >-
+        ${{ github.event_name == 'workflow_dispatch' || steps.filter.outputs.shared == 'true'
+        || steps.filter.outputs.api == 'true' || steps.filter.outputs.web == 'true' || steps.e2e.outputs.web == 'true' }}
+    steps:
+      # Sur une PR, la liste de ses fichiers vient de l'API de GitHub, sans checkout. Sur main, le filtre compare le
+      # commit poussé à celui qui le précédait (github.event.before), qu'il va chercher lui-même
+      - uses: actions/checkout@v5
+        if: ${{ github.event_name == 'push' }}
+      - id: filter
+        if: ${{ github.event_name != 'workflow_dispatch' }}
+        uses: dorny/paths-filter@v4
+        with:
+          # Sur une PR, l'action ignore « base » : il ne sert qu'aux push
+          base: ${{ github.event_name == 'push' && github.ref || '' }}
+          # La CI elle-même compte avec les fichiers partagés : un changement de la CI l'éprouve en entier
+          filters: |
+            shared: &shared
+              - 'packages/**'
+              - 'patches/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'turbo.json'
+              - '.nvmrc'
+              - '.github/workflows/ci.yml'
+            code:
+              - *shared
+              - 'apps/**'
+              - 'e2e/**'
+              - 'tools/**'
+            api:
+              - 'apps/api/**'
+            web:
+              - 'apps/web/**'
+      # Les fichiers des scénarios : un fichier doit passer chaque motif (« every »). Ceux du web ne relancent pas les
+      # scénarios de l'API, et inversement ; les captures de la documentation (e2e/docs) ne relancent ni les uns ni
+      # les autres
+      - id: e2e
+        if: ${{ github.event_name != 'workflow_dispatch' }}
+        uses: dorny/paths-filter@v4
+        with:
+          base: ${{ github.event_name == 'push' && github.ref || '' }}
+          predicate-quantifier: every
+          filters: |
+            api:
+              - 'e2e/**'
+              - '!e2e/web/**'
+              - '!e2e/docs/**'
+            web:
+              - 'e2e/**'
+              - '!e2e/api/**'
+              - '!e2e/docs/**'
+
+  check:
+    name: Commits, format, lint, types, tests and build
+    needs: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 0
+          # Tout l'historique sur une PR, pour en revérifier chaque commit
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+      - uses: pnpm/action-setup@v6
+      # Sans code à contrôler, ni le store de pnpm (tout le dépôt, long à restaurer) ni l'installation des applications :
+      # commitlint, Prettier et sa configuration se téléchargent en quelques secondes
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: ${{ needs.changes.outputs.code == 'true' && 'pnpm' || '' }}
+          package-manager-cache: false
+      - name: Install
+        run: >-
+          pnpm install --frozen-lockfile
+          ${{ needs.changes.outputs.code != 'true' && '--filter=bosco --filter=@bosco/configs' || '' }}
+      # Les hooks locaux peuvent être contournés : la PR revérifie chacun de ses commits
+      - name: Commit messages
+        if: ${{ github.event_name == 'pull_request' }}
+        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
+      - name: Format
+        run: pnpm format:check
+      - name: Turborepo cache
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-${{ runner.os }}-
+      # Les tests de l'interface (Vitest) tournent dans Chromium, comme les parcours du web
+      - name: Playwright version
+        id: playwright
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: echo "version=$(node -p "require('./e2e/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Playwright browser cache
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: pnpm --filter @bosco/e2e exec playwright install --only-shell chromium
+      - name: Lint, types, tests and build
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: pnpm check
+      # Le cache de GitHub Actions est repris d'une exécution à l'autre puis réenregistré : sans tri, il grossit à chaque fois
+      - name: Prune the Turborepo cache
+        if: ${{ needs.changes.outputs.code == 'true' }}
+        run: find .turbo/cache -type f -mtime +7 -delete
+
+  e2e-api:
+    name: End-to-end tests of the API
+    needs: changes
+    if: ${{ needs.changes.outputs.e2e-api == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      - run: pnpm install --frozen-lockfile
       - name: Turborepo cache
         uses: actions/cache@v6
         with:
           path: .turbo/cache
-          key: turbo-${{ runner.os }}-${{ github.sha }}
-          restore-keys: turbo-${{ runner.os }}-
+          key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-${{ runner.os }}-
+      # Les scénarios de l'API n'ouvrent pas de navigateur
+      - name: Scenarios of the API
+        run: pnpm e2e:api
+      - name: Prune the Turborepo cache
+        run: find .turbo/cache -type f -mtime +7 -delete
+
+  e2e-web:
+    name: End-to-end tests of the web
+    needs: changes
+    if: ${{ needs.changes.outputs.e2e-web == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Commit messages
-        if: github.event_name == 'pull_request'
-        run: pnpm exec commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }}
-      - run: pnpm format:check
+      - name: Turborepo cache
+        uses: actions/cache@v6
+        with:
+          path: .turbo/cache
+          key: turbo-${{ github.job }}-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ github.job }}-${{ runner.os }}-
       - name: Playwright version
         id: playwright
         run: echo "version=$(node -p "require('./e2e/node_modules/@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -48,11 +209,7 @@ jobs:
       # ajoutait que des polices de secours, en 5 min. Les tests tournent sans fenêtre : le shell headless suffit
       - name: Install Chromium
         run: pnpm --filter @bosco/e2e exec playwright install --only-shell chromium
-      - run: pnpm check --cache-dir=.turbo/cache
-      - name: End-to-end tests of the API
-        run: pnpm e2e:api --cache-dir=.turbo/cache
-      - name: End-to-end tests of the web
-        run: pnpm e2e:web --cache-dir=.turbo/cache
-      # Le cache de Turborepo est repris d'une exécution à l'autre puis réenregistré : sans tri, il grossit à chaque fois
+      - name: Journeys of the web
+        run: pnpm e2e:web
       - name: Prune the Turborepo cache
         run: find .turbo/cache -type f -mtime +7 -delete

@@ -106,6 +106,20 @@ Il utilise les mêmes secrets que le workflow « Docs » (`CLOUDFLARE_API_TOKEN`
 
 Le site ne sert qu'aux contributeurs : chaque page porte l'en-tête `X-Robots-Tag: noindex, nofollow` (fichier `_headers` écrit par le workflow et `make specs-site`), et Cloudflare Access en réserve la lecture. Une seule fois, dans **Zero Trust › Access › Applications › Add an application › Self-hosted** : les noms d'hôte `specs.bosco.suitebase.dev`, `bosco-specs.pages.dev` et `*.bosco-specs.pages.dev` (previews des PR), et une politique **Allow** dont la règle **Include › Emails** liste les contributeurs (connexion par code reçu par e-mail, la méthode par défaut). Un contributeur s'ajoute ou se retire dans cette politique.
 
+## CI
+
+Le workflow « CI » (`.github/workflows/ci.yml`) commence par lister les chemins modifiés (job « Changed paths », `dorny/paths-filter`), puis lance en parallèle ce qu'ils touchent :
+
+| Job                                           | Quand                                                               | Contenu                                                       |
+| --------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Commits, format, lint, types, tests and build | toujours ; lint, types, tests et build si le code change            | commitlint sur chaque commit de la PR, Prettier, `pnpm check` |
+| End-to-end tests of the API                   | `apps/api`, les paquets partagés ou les scénarios de l'API          | `pnpm e2e:api`, en rejeu                                      |
+| End-to-end tests of the web                   | `apps/api`, `apps/web`, les paquets partagés ou les parcours du web | `pnpm e2e:web`, ordinateur et téléphone                       |
+
+Une PR de specs ou de documentation du dépôt s'arrête donc au format. Lancé à la main depuis l'onglet Actions, le workflow joue tous les jobs.
+
+Chaque job garde le cache de Turborepo dans celui de GitHub Actions : une tâche dont les fichiers n'ont pas changé est rejouée au lieu d'être relancée. Une PR lit le cache de `main`, mais `main` ne lit pas celui d'une PR : après une fusion, `main` recalcule ce que le code fusionné change.
+
 ## Commandes
 
 `make help` liste toutes les commandes. Les plus courantes :
