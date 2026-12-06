@@ -10,7 +10,7 @@ BETA_DIR ?= $(HOME)/.cache/bosco/beta
 DOCS_PROJECT ?= bosco
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check requirements requirements-check
+.PHONY: help install dev start changelog desktop desktop-install desktop-package desktop-release desktop-package-install desktop-update beta android build check lint typecheck test format format-check e2e e2e-api e2e-web e2e-record e2e-clean storybook docs-dev docs-build docs-deploy docs-preview docs-screenshots claude-compat db-migration service-install mcp-install mcp-install-dev mcp-remove skills specs specs-site specs-deploy tokens tokens-check
 
 help: ## List the commands
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN { FS = ":.*## " } { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 }'
@@ -156,9 +156,3 @@ tokens: ## Copy the tokens of the specs (specs/ui) into the web app
 
 tokens-check: ## Check that the tokens copy is up to date with the specs
 	node $(SKILLS)/design-system/scripts/tokens.mjs apps/web --check --from $(SPECS)/ui
-
-requirements: ## Export the requirements of the specs into docs/requirements
-	node $(SKILLS)/requirements-doc/scripts/export.mjs $(SPECS)/requirements
-
-requirements-check: ## Check that docs/requirements is up to date with the specs
-	node $(SKILLS)/requirements-doc/scripts/export.mjs $(SPECS)/requirements --check

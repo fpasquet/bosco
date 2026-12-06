@@ -14,8 +14,8 @@ Tu dis, pour une fonctionnalité, **ce que l'application fait par rapport à ce 
 
 ## Sources, dans cet ordre
 
-1. `docs/requirements/README.md` (version, écrans, statuts), puis `docs/requirements/lots/<fonctionnalité>.md` (règles RF, écrans, critères CA ; ignorer ceux marqués « Retiré »).
-2. Une maquette seulement si un écran est ambigu : `specs/ui/sources/<fonctionnalité>/<n>-<état>.html`, lue sans les classes (`sed 's/class="[^"]*"//g'`). Ne jamais lire `specs/ui/site/` ni le cahier des charges assemblé.
+1. `specs/requirements/sources/generated/inventaire.md` (écrans, statuts), puis `specs/requirements/sources/generated/lot-<fonctionnalité>.md` (règles RF, écrans) et `specs/requirements/sources/lots/<fonctionnalité>-criteres.md` (critères CA ; ignorer ceux marqués « Retiré »).
+2. Une maquette seulement si un écran est ambigu : `specs/ui/sources/<fonctionnalité>/<n>-<état>.html`, lue sans les classes (`sed 's/class="[^"]*"//g'`). Ne jamais lire `specs/ui/site/` ni le cahier des charges assemblé (`specs/requirements/requirements.md`).
 3. Le code : routes de `apps/web/src/app`, fonctionnalités de `apps/web/src/features`, modules de `apps/api/src/<contexte>` (domaine, cas d'usage, contrôleurs de `interface/http`).
 4. La couverture : les tests et scénarios qui citent chaque critère (`grep -rn "CA-<PRÉFIXE>-" --include=*.ts --include=*.feature`).
 
