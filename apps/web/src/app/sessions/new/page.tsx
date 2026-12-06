@@ -23,7 +23,8 @@ export default async function NewSessionPage({
   const origin = { group: idOf(group), project: idOf(project) };
   return (
     <AppShell title="Nouvelle session" place={placeOf(origin)}>
-      <NewSessionScreen origin={origin} />
+      {/* Une autre origine (un autre groupe, un autre projet) repart d'un formulaire neuf */}
+      <NewSessionScreen key={`${origin.group}-${origin.project}`} origin={origin} />
     </AppShell>
   );
 }
