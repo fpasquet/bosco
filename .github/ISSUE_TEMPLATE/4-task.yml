@@ -1,6 +1,6 @@
 name: Tâche technique
 description: Refactorisation, CI, outillage, documentation, dépendances, ou une investigation.
-labels: [task]
+type: Task
 body:
   - type: markdown
     attributes:

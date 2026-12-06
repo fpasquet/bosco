@@ -22,7 +22,7 @@ Instructions pour les agents qui travaillent dans ce dépôt. La documentation d
 Les tickets sont les issues GitHub du dépôt, suivies dans le [projet Bosco](https://github.com/users/fpasquet/projects/15) ; les créer, les prendre et les livrer : [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 - Lire le ticket en entier, commentaires compris (`gh issue view <n> --comments`). Ses **critères d'acceptation** sont la liste de ce qui doit être fait et vérifié, un par un ; un critère ambigu ou impossible se signale, il ne s'interprète pas.
-- Les labels orientent la lecture : `bug`, `feature`, `security`, `task` donnent le type ; `domain/<nom>` la fonctionnalité des specs (sa description cite le dossier, le préfixe des règles et l'API) ; `api`, `web`, `desktop`, `mobile`, `docs`, `ci`, `release` ce qui sera touché ; `specs` marque le sous-ticket de specs d'une fonctionnalité, qui la bloque jusqu'à la fusion de la PR de specs.
+- Les labels orientent la lecture : le type du ticket (Bug, Feature, Task) dit sa nature, `bug` et `security` son thème ; `domain/<nom>` la fonctionnalité des specs (sa description cite le dossier, le préfixe des règles et l'API) ; `api`, `web`, `desktop`, `mobile`, `docs`, `ci`, `release` ce qui sera touché ; `specs` marque le sous-ticket de specs d'une fonctionnalité, qui la bloque jusqu'à la fusion de la PR de specs.
 - Un bug se corrige en commençant par un test qui le reproduit ([`tests.md`](.claude/rules/tests.md)).
 - La PR cite le ticket : `Fixes #<n>` s'il est entièrement traité, `Refs #<n>` sinon.
 - Le skill `github-tickets` crée, prend, termine et trie les tickets selon ces conventions (statut et priorité dans le projet compris, `--project fpasquet/15`).

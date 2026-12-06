@@ -1,5 +1,6 @@
 name: Bug
 description: Bosco ne fait pas ce qu'il devrait, ou pas ce que disent les specs.
+type: Bug
 labels: [bug]
 body:
   - type: markdown

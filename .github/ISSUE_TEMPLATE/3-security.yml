@@ -1,6 +1,7 @@
 name: Sécurité
 description: Une faille sans gravité, ou un accès plus large que nécessaire.
 title: 'Security: '
+type: Bug
 labels: [security]
 body:
   - type: markdown
