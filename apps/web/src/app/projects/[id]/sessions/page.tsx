@@ -1,5 +1,5 @@
 import { ProjectPage } from '@/features/projects/components/project';
-import { PlaceSessions } from '@/features/sessions/components/overview';
+import { PlaceSessionsSlot } from '@/features/sessions/components/overview';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un projet, onglet Sessions. */
@@ -8,7 +8,7 @@ export default async function ProjectSessionsPage({ params }: { params: Promise<
   return (
     <AppShell title="Projet" place={{ kind: 'project', id }}>
       <ProjectPage id={id} tab="sessions">
-        <PlaceSessions place={{ kind: 'project', id }} />
+        <PlaceSessionsSlot place={{ kind: 'project', id }} />
       </ProjectPage>
     </AppShell>
   );

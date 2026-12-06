@@ -1,5 +1,5 @@
 import { GroupScreen } from '@/features/projects/components/group';
-import { PlaceSessions } from '@/features/sessions/components/overview';
+import { PlaceSessionsSlot } from '@/features/sessions/components/overview';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Page d'un groupe, onglet Sessions : les sessions de tous ses projets. */
@@ -8,7 +8,7 @@ export default async function GroupSessionsPage({ params }: { params: Promise<{ 
   return (
     <AppShell title="Groupe" place={{ kind: 'group', id }}>
       <GroupScreen id={id} tab="sessions">
-        <PlaceSessions place={{ kind: 'group', id }} />
+        <PlaceSessionsSlot place={{ kind: 'group', id }} />
       </GroupScreen>
     </AppShell>
   );

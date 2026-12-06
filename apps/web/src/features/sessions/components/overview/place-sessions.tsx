@@ -1,68 +1,64 @@
-'use client';
-import { useQuery } from '@tanstack/react-query';
-import { SectionSkeleton } from '@/shared/components/section-skeleton';
-import { useNow } from '@/shared/hooks/use-now';
-import { groupQuery } from '../../api/groups';
-import { sessionsQuery } from '../../api/sessions';
-import { sourcesQuery } from '../../api/sources';
-import { useLiveEvents } from '../../hooks/use-live-events';
-import { usePermissionAnswers } from '../../hooks/use-permission-answers';
-import { useOffline } from '../../lib/connection';
-import {
-  alsoIn,
-  endedToday,
-  indicatorsOf,
-  openSessions,
-  profileMark,
-  sessionsIn,
-  sortSessions,
-  waitingSessions,
-} from '../../lib/overview';
-import { ConnectionStatus } from '../connection';
+import type { ReactNode } from 'react';
+import type { SessionDto, SourceDto } from '@bosco/domain';
+import { endedToday, indicatorsOf, openSessions, profileMark, sortSessions, waitingSessions } from '../../lib/overview';
 import { SessionsTable } from '../sessions-table';
-import { AllowDialog } from '../waiting';
-import { WaitingBanner } from '../waiting';
+import { AllowDialog, WaitingBanner } from '../waiting';
 import { EndedToday } from './ended-today';
 import { OverviewIndicators } from './overview-indicators';
 
-/** Page d'un projet ou d'un groupe, dont l'onglet Sessions réunit les sessions. */
-export type SessionsPlace = { id: number; kind: 'group' } | { id: number; kind: 'project' };
+export interface PlaceSessionsProps {
+  /** Sessions dont ce projet n'est qu'un projet ajouté (page d'un projet) ; vide pour un groupe */
+  also: SessionDto[];
+  /** Session dont la réponse part : ses boutons attendent */
+  busyId: null | string;
+  /** Session dont on confirme l'autorisation sur téléphone ; null : fenêtre fermée */
+  confirming: null | SessionDto;
+  /** Bandeau de coupure du lien avec Bosco */
+  connection: ReactNode;
+  kind: 'group' | 'project';
+  now: Date;
+  /** Bosco injoignable : les données sont figées et les réponses désactivées */
+  offline: boolean;
+  onAllow: (session: SessionDto) => void;
+  onCancelAllow: () => void;
+  onConfirmAllow: () => void;
+  /** Sessions du projet ou du groupe */
+  sessions: SessionDto[];
+  /** Profils surveillés : marque de profil et suivi en direct */
+  sources: SourceDto[];
+}
 
 /**
  * Onglet Sessions de la page d'un projet ou d'un groupe : le bandeau T'attend, les indicateurs et le tableau ne
  * comptent que les sessions de ses projets, avec les mêmes boutons et règles que la vue d'ensemble ; les terminées
  * du jour mènent à l'historique.
  */
-export function PlaceSessions({ place }: { place: SessionsPlace }) {
-  const now = useNow();
-  const { data: sources } = useQuery(sourcesQuery);
-  useLiveEvents((sources?.sources.length ?? 0) > 0);
-  const { data: sessions } = useQuery(sessionsQuery);
-  const { data: group } = useQuery({ ...groupQuery(place.id), enabled: place.kind === 'group' });
-  const answers = usePermissionAnswers();
-  const offline = useOffline();
-  const projects = place.kind === 'project' ? [place.id] : group?.projects.map(({ id }) => id);
-  if (!sessions || !sources || !projects) return <SectionSkeleton rows={4} />;
-  // Un groupe réunit aussi les sessions qui voient l'un de ses projets ; un projet, celles dont il est le principal
-  const all = sessionsIn(sessions, projects, place.kind === 'group' ? 'also' : 'principal');
-  const also = place.kind === 'project' ? openSessions(alsoIn(sessions, place.id), now) : [];
+export function PlaceSessions({
+  also: alsoSessions,
+  busyId,
+  confirming,
+  connection,
+  kind,
+  now,
+  offline,
+  onAllow,
+  onCancelAllow,
+  onConfirmAllow,
+  sessions: all,
+  sources,
+}: PlaceSessionsProps) {
+  const also = openSessions(alsoSessions, now);
   const open = openSessions(all, now);
   const indicators = indicatorsOf(open, all, now);
-  const liveTracking = sources.sources.some((source) => source.liveTracking);
+  const liveTracking = sources.some((source) => source.liveTracking);
   const ended = endedToday(all, now);
   const projectName = all[0]?.project?.name;
-  const inProject = place.kind === 'project';
+  const inProject = kind === 'project';
   return (
     <div className="flex flex-col gap-4">
-      <ConnectionStatus />
+      {connection}
       {liveTracking && (
-        <WaitingBanner
-          now={now}
-          sessions={waitingSessions(open)}
-          busyId={answers.busyId}
-          offline={offline}
-          onAllow={answers.onAllow}
-        />
+        <WaitingBanner now={now} sessions={waitingSessions(open)} busyId={busyId} offline={offline} onAllow={onAllow} />
       )}
       <div className="hidden md:block">
         <OverviewIndicators indicators={indicators} now={now} />
@@ -71,7 +67,7 @@ export function PlaceSessions({ place }: { place: SessionsPlace }) {
         <SessionsTable
           groups={[{ name: null, sessions: sortSessions(open) }]}
           column={inProject ? 'folder' : 'project'}
-          markOf={(session) => profileMark(session, sources.sources)}
+          markOf={(session) => profileMark(session, sources)}
           now={now}
           frozen={offline}
         />
@@ -89,7 +85,7 @@ export function PlaceSessions({ place }: { place: SessionsPlace }) {
           <SessionsTable
             groups={[{ name: null, sessions: sortSessions(also) }]}
             column="project"
-            markOf={(session) => profileMark(session, sources.sources)}
+            markOf={(session) => profileMark(session, sources)}
             now={now}
             frozen={offline}
           />
@@ -103,7 +99,7 @@ export function PlaceSessions({ place }: { place: SessionsPlace }) {
             : { history: '/history', label: 'dans ce groupe' }
         }
       />
-      <AllowDialog session={answers.confirming} onCancel={answers.cancel} onConfirm={answers.confirm} />
+      <AllowDialog session={confirming} onCancel={onCancelAllow} onConfirm={onConfirmAllow} />
     </div>
   );
 }

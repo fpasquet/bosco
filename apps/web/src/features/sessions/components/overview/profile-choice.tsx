@@ -1,12 +1,10 @@
 'use client';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Check, History, Radar, SquareTerminal } from 'lucide-react';
 import { useState } from 'react';
 import type { HistoryPeriodDto, ProfileCandidateDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
 import { Segmented } from '@/shared/ui/segmented';
 import { APP_NAME } from '@bosco/domain';
-import { sourcesQuery, watchProfiles } from '../../api/sources';
 import { displayPath, projects, sinceNow } from '../../lib/format';
 
 /** Sessions passées importées : les 30 derniers jours d'office, ou tout ce que gardent les profils cochés. */
@@ -18,20 +16,25 @@ const HISTORY_OPTIONS = [
 interface ProfileChoiceProps {
   candidates: ProfileCandidateDto[];
   home: string;
+  /** Surveille les profils cochés ; un échec s'affiche sous le bouton */
+  onWatch: (paths: string[], history: HistoryPeriodDto) => Promise<unknown>;
 }
 
 /**
  * Choix des profils au premier lancement : tous cochés d'office ; rien n'est lu avant « Surveiller ces profils »,
  * l'aperçu ne vient que des noms et dates des fichiers.
  */
-export function ProfileChoice({ candidates, home }: ProfileChoiceProps) {
-  const queryClient = useQueryClient();
+export function ProfileChoice({ candidates, home, onWatch }: ProfileChoiceProps) {
   const [selected, setSelected] = useState(() => new Set(candidates.map((candidate) => candidate.path)));
   const [history, setHistory] = useState<HistoryPeriodDto>('30-days');
-  const watch = useMutation({
-    mutationFn: () => watchProfiles([...selected], history),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: sourcesQuery.queryKey }),
-  });
+  const [sending, setSending] = useState<'failed' | 'idle' | 'pending'>('idle');
+  const watch = () => {
+    setSending('pending');
+    onWatch([...selected], history).then(
+      () => setSending('idle'),
+      () => setSending('failed'),
+    );
+  };
   const now = new Date();
   const toggle = (path: string) =>
     setSelected((current) => {
@@ -99,11 +102,11 @@ export function ProfileChoice({ candidates, home }: ProfileChoiceProps) {
         />
       </div>
       <div className="flex items-center gap-3 px-6 pt-4 pb-6">
-        <Button disabled={watch.isPending} onClick={() => watch.mutate()}>
+        <Button disabled={sending === 'pending'} onClick={watch}>
           <Check aria-hidden className="size-4" />
           Surveiller ces profils
         </Button>
-        {watch.isError ? (
+        {sending === 'failed' ? (
           <p role="alert" className="text-sm text-danger">
             Les profils n’ont pas pu être enregistrés. Réessaie.
           </p>

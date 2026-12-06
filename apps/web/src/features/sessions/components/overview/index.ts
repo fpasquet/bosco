@@ -1,2 +1,2 @@
 export { OverviewScreen } from './overview-screen';
-export { PlaceSessions } from './place-sessions';
+export { PlaceSessionsSlot } from './place-sessions-slot';

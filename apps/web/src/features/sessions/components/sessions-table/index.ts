@@ -1,3 +1,4 @@
 export { SandboxMark } from './sandbox-mark';
+export { lastActionOf, titleOf } from './session-labels';
 export { SessionStateBadge } from './session-state-badge';
-export { lastActionOf, SessionsTable, titleOf } from './sessions-table';
+export { SessionsTable } from './sessions-table';
