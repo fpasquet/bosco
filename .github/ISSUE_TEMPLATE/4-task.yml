@@ -1,0 +1,36 @@
+name: Tâche technique
+description: Refactorisation, CI, outillage, documentation, dépendances, ou une investigation.
+labels: [task]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Titre en anglais, qui dit le travail (`CI: pin the actions by commit`).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Nature
+      options:
+        - Refactorisation
+        - CI
+        - Outillage
+        - Documentation
+        - Dépendances
+        - Specs
+        - Investigation
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Quoi et pourquoi
+      description: Le travail, ce qu'il apporte, et ce qui existe aujourd'hui.
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critères d'acceptation
+      description: Ce qui dira que c'est fait. Pour une investigation, le résultat attendu (relevé, recommandation, issues de suite).
+      value: |
+        - [ ]

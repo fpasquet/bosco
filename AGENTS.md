@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions pour les agents qui travaillent dans ce dépôt. La documentation destinée aux humains est dans [`README.md`](README.md).
+Instructions pour les agents qui travaillent dans ce dépôt. La documentation destinée aux humains est dans [`README.md`](README.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) (tickets) et [`specs/README.md`](specs/README.md).
 
 ## Langue
 
@@ -16,6 +16,16 @@ Instructions pour les agents qui travaillent dans ce dépôt. La documentation d
 - **Écart entre le code et les specs** : ne jamais le laisser silencieux. Le trancher avec la personne (le code a raison, les specs ont raison, question ouverte), puis le reporter dans les specs.
 - **Fin d'une fonctionnalité ou d'un écran** : le sous-agent `specs-gap-reviewer` confronte le code à ses règles et critères.
 - **Tokens** : `apps/web/src/styles/tokens.css` est une copie de `specs/ui/tokens.css` (`make tokens`), jamais modifiée à la main.
+
+## Tickets
+
+Les tickets sont les issues GitHub du dépôt, suivies dans le [projet Bosco](https://github.com/users/fpasquet/projects/15) ; les créer, les prendre et les livrer : [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+- Lire le ticket en entier, commentaires compris (`gh issue view <n> --comments`). Ses **critères d'acceptation** sont la liste de ce qui doit être fait et vérifié, un par un ; un critère ambigu ou impossible se signale, il ne s'interprète pas.
+- Les labels orientent la lecture : `bug`, `feature`, `security`, `task` donnent le type ; `domain/<nom>` la fonctionnalité des specs (sa description cite le dossier, le préfixe des règles et l'API) ; `api`, `web`, `desktop`, `mobile`, `docs`, `ci`, `release` ce qui sera touché ; `specs` marque le sous-ticket de specs d'une fonctionnalité, qui la bloque jusqu'à la fusion de la PR de specs.
+- Un bug se corrige en commençant par un test qui le reproduit ([`tests.md`](.claude/rules/tests.md)).
+- La PR cite le ticket : `Fixes #<n>` s'il est entièrement traité, `Refs #<n>` sinon.
+- Le skill `github-tickets` crée, prend, termine et trie les tickets selon ces conventions (statut et priorité dans le projet compris, `--project fpasquet/15`).
 
 ## Code
 

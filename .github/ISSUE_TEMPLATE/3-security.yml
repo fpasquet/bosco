@@ -1,0 +1,63 @@
+name: Sécurité
+description: Une faille sans gravité, ou un accès plus large que nécessaire.
+title: 'Security: '
+labels: [security]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Aucun secret dans l'issue** : au plus les 4 derniers caractères d'un jeton ou d'une clé, jamais un transcript copié.
+        Décrire le risque sans mode d'emploi pour l'exploiter. Une faille grave ne s'ouvre pas ici : elle se signale en privé ([SECURITY.md](https://github.com/fpasquet/bosco/blob/main/SECURITY.md)).
+  - type: textarea
+    id: risk
+    attributes:
+      label: Risque
+      description: Qui peut faire quoi qu'il ne devrait pas pouvoir faire.
+    validations:
+      required: true
+  - type: dropdown
+    id: exposed
+    attributes:
+      label: Ce qui est exposé
+      multiple: true
+      options:
+        - Transcripts et données des sessions
+        - Identifiants du poste (Claude Code, GitHub, intégrations)
+        - Accès du téléphone (appairage)
+        - Code ou dépôts du poste
+        - Autre
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Accès nécessaire
+      options:
+        - Aucun (depuis le réseau)
+        - Un téléphone appairé
+        - Un compte sur le poste
+        - Un agent lancé par Bosco
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Gravité
+      options:
+        - Haute
+        - Moyenne
+        - Basse
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Où
+      description: Fichier, route, écran ou commande.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Critères d'acceptation
+      description: Ce qui dira que la faille est fermée.
+      value: |
+        - [ ]
