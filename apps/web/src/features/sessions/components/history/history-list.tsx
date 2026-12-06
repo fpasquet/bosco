@@ -1,13 +1,9 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { HistoryDayDto, SessionDto } from '@bosco/domain';
-import { clockOf, durationEnd } from '../../lib/detail';
-import { elapsed, formatCost, sessions as sessionsLabel } from '../../lib/format';
-import { dayTitle, whereOf } from '../../lib/history';
-import { SandboxMark } from '../sessions-table';
-import { SessionStateBadge } from '../sessions-table';
-import { titleOf } from '../sessions-table';
+import { formatCost, sessions as sessionsLabel } from '../../lib/format';
+import { dayTitle } from '../../lib/history';
+import { HistoryRow } from './history-row';
 
 export interface HistoryListProps {
   days: HistoryDayDto[];
@@ -17,34 +13,6 @@ export interface HistoryListProps {
 
 /** Jours affichés d'abord, puis à chaque arrivée en bas de la liste. */
 const DAYS_PER_PAGE = 7;
-
-function Row({ now, profile, session }: { now: Date; profile: null | string; session: SessionDto }) {
-  return (
-    <tr className="relative h-row border-b border-line hover:bg-surface-alt">
-      <td className="pl-4">
-        <SessionStateBadge state={session.state} />
-      </td>
-      <td className="min-w-0">
-        <span className="flex min-w-0 items-center gap-2">
-          <Link
-            href={`/sessions/${encodeURIComponent(session.id)}`}
-            className="truncate font-medium after:absolute after:inset-0"
-          >
-            {titleOf(session)}
-          </Link>
-          {session.pilot?.sandbox && <SandboxMark />}
-        </span>
-        <span className="block truncate font-mono text-xs text-muted">{whereOf(session)}</span>
-      </td>
-      <td className="text-xs text-muted">{profile ?? '—'}</td>
-      <td className="text-xs text-muted tabular-nums">
-        {elapsed(new Date(session.startedAt), durationEnd(session, now))}
-      </td>
-      <td className="font-mono text-xs tabular-nums">{formatCost(session.cost)}</td>
-      <td className="pr-4 text-right font-mono text-xs text-muted tabular-nums">{clockOf(session.startedAt)}</td>
-    </tr>
-  );
-}
 
 /** Historique jour par jour, du plus récent au plus ancien, chaque jour avec son total. */
 export function HistoryList({ days, now, profileOf }: HistoryListProps) {
@@ -83,7 +51,7 @@ export function HistoryList({ days, now, profileOf }: HistoryListProps) {
               </th>
             </tr>
             {day.sessions.map((session) => (
-              <Row key={session.id} now={now} session={session} profile={profileOf(session)} />
+              <HistoryRow key={session.id} now={now} session={session} profile={profileOf(session)} />
             ))}
           </tbody>
         ))}

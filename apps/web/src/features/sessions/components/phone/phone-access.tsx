@@ -1,78 +1,47 @@
 'use client';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Smartphone } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { useNotices } from '@/shared/hooks/use-notices';
-import { useNow } from '@/shared/hooks/use-now';
 import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import {
-  devicesQuery,
-  issuePairingCode,
-  type PairingCodeDto,
-  phoneAccessQuery,
-  revokeDevice,
-  setPhoneAccess,
-} from '../../api/access';
-import { useCopy } from '../../hooks/use-copy';
+import type { DeviceDto, PairingCodeDto, PhoneAccessDto } from '../../api/access';
 import { sinceNow } from '../../lib/format';
 import { PairingDialog } from './pairing-dialog';
 
-/** Pendant l'appairage, la liste des téléphones se relit à cet intervalle pour voir arriver le nouveau. */
-const WAITING_REFRESH_MS = 2000;
+export interface PhoneAccessProps {
+  access: PhoneAccessDto;
+  /** Code d'appairage affiché ; null : fenêtre fermée */
+  code: null | PairingCodeDto;
+  /** Téléphones appairés ; undefined tant qu'ils se chargent */
+  devices: DeviceDto[] | undefined;
+  /** Un nouveau code est demandé */
+  issuing: boolean;
+  now: Date;
+  onCancelCode: () => void;
+  onCopy: (text: string, label: string) => void;
+  onEnabledChange: (enabled: boolean) => void;
+  onNewCode: () => void;
+  onPair: () => void;
+  onRevoke: (id: string) => void;
+  /** L'accès s'ouvre ou se ferme */
+  switching: boolean;
+}
 
 /**
  * Accès depuis le téléphone : désactivé par défaut ; l'activer ouvre l'appairage par code, « Appairer un
  * téléphone » en ouvre un autre, et un téléphone appairé se retire d'un clic.
  */
-export function PhoneAccess() {
-  const now = useNow();
-  const client = useQueryClient();
-  const copy = useCopy();
-  const push = useNotices((state) => state.push);
-  const [code, setCode] = useState<null | PairingCodeDto>(null);
-  const known = useRef<Set<string>>(new Set());
-  const { data: access, isPending } = useQuery(phoneAccessQuery);
-  const { data: devices } = useQuery({ ...devicesQuery, refetchInterval: code ? WAITING_REFRESH_MS : false });
-  const newCode = useMutation({ mutationFn: issuePairingCode, onSuccess: setCode });
-  const enable = useMutation({
-    mutationFn: () => setPhoneAccess(true),
-    onSuccess: (status) => {
-      client.setQueryData(phoneAccessQuery.queryKey, status);
-      known.current = new Set((devices ?? []).map((device) => device.id));
-      newCode.mutate();
-    },
-    onError: () =>
-      push('L’accès du téléphone n’a pas pu s’ouvrir : ce poste n’a pas d’adresse sur le réseau local.', 'warning'),
-  });
-  const disable = useMutation({
-    mutationFn: () => setPhoneAccess(false),
-    onSuccess: (status) => client.setQueryData(phoneAccessQuery.queryKey, status),
-  });
-  const revoke = useMutation({
-    mutationFn: revokeDevice,
-    onSuccess: () => client.invalidateQueries({ queryKey: devicesQuery.queryKey }),
-  });
-  // Un téléphone nouvellement appairé ferme la fenêtre et rejoint la liste
-  useEffect(() => {
-    if (!code || !devices) return;
-    if (devices.some((device) => !known.current.has(device.id))) {
-      setCode(null);
-      push('Téléphone appairé', 'success');
-    }
-  }, [code, devices, push]);
-  if (isPending)
-    return (
-      <div className="px-4 py-3">
-        <Skeleton className="h-10 w-full" />
-      </div>
-    );
-  // Réservé au poste : depuis le téléphone, la carte n'apparaît pas
-  if (!access) return null;
-  const pair = () => {
-    known.current = new Set((devices ?? []).map((device) => device.id));
-    newCode.mutate();
-  };
+export function PhoneAccess({
+  access,
+  code,
+  devices,
+  issuing,
+  now,
+  onCancelCode,
+  onCopy,
+  onEnabledChange,
+  onNewCode,
+  onPair,
+  onRevoke,
+  switching,
+}: PhoneAccessProps) {
   return (
     <div className="flex flex-col gap-3 px-4 py-3">
       <div className="flex flex-wrap items-center gap-4">
@@ -82,8 +51,8 @@ export function PhoneAccess() {
           aria-label="Accès depuis le téléphone"
           className="toggle toggle-primary"
           checked={access.enabled}
-          disabled={enable.isPending || disable.isPending}
-          onChange={(event) => (event.target.checked ? enable.mutate() : disable.mutate())}
+          disabled={switching}
+          onChange={(event) => onEnabledChange(event.target.checked)}
         />
         {/* Dans une fenêtre étroite, le bouton passe à la ligne plutôt que d'écraser le texte */}
         <div className="min-w-0 flex-1 basis-60">
@@ -95,7 +64,7 @@ export function PhoneAccess() {
           </p>
         </div>
         {access.enabled && (
-          <Button variant="outline" size="sm" disabled={newCode.isPending} onClick={pair}>
+          <Button variant="outline" size="sm" disabled={issuing} onClick={onPair}>
             Appairer un téléphone
           </Button>
         )}
@@ -114,7 +83,7 @@ export function PhoneAccess() {
                 <Smartphone aria-hidden className="size-4 shrink-0 text-muted" />
                 <span className="min-w-0 flex-1 truncate">{device.name}</span>
                 <span className="text-xs text-muted">appairé {sinceNow(new Date(device.pairedAt), now)}</span>
-                <Button variant="ghost" size="sm" onClick={() => revoke.mutate(device.id)}>
+                <Button variant="ghost" size="sm" onClick={() => onRevoke(device.id)}>
                   Retirer
                 </Button>
               </li>
@@ -130,9 +99,9 @@ export function PhoneAccess() {
         now={now}
         url={access.urls[0] ?? null}
         fingerprint={access.fingerprint}
-        onCopy={copy}
-        onNewCode={() => newCode.mutate()}
-        onCancel={() => setCode(null)}
+        onCopy={onCopy}
+        onNewCode={onNewCode}
+        onCancel={onCancelCode}
       />
     </div>
   );

@@ -5,7 +5,7 @@ import { useOffline } from '../../lib/connection';
 import { SidebarStatus } from './sidebar-status';
 
 /** État des sources de la barre latérale ; il se cache quand Bosco est injoignable : il serait périmé. */
-export function SourcesStatus() {
+export function SourcesStatusSlot() {
   const { data: sources } = useQuery(sourcesQuery);
   const offline = useOffline();
   if (!sources || offline) return null;

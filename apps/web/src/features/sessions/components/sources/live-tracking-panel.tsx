@@ -1,5 +1,5 @@
 'use client';
-import { Check, CircleDashed, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';
@@ -7,6 +7,7 @@ import { Button } from '@/shared/ui/button';
 import { APP_NAME } from '@bosco/domain';
 import type { LiveTrackingDto } from '../../api/live-tracking';
 import { sinceNow } from '../../lib/format';
+import { CheckLine } from './check-line';
 
 export type LiveTrackingStep = 'check' | 'install' | 'intro';
 
@@ -41,28 +42,6 @@ export interface LiveTrackingPanelProps {
 function installLabel(status: LiveTrackingDto | undefined): string {
   if (status?.outdated) return 'Mettre à jour';
   return status?.installed ? 'Réinstaller' : 'Installer';
-}
-
-function CheckLine({ detail, done, label }: { detail: string; done: boolean; label: string }) {
-  return (
-    <li className="flex items-start gap-3">
-      {done ? (
-        <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
-      ) : (
-        <CircleDashed
-          aria-hidden
-          className="mt-0.5 size-4 shrink-0 animate-spin text-muted motion-reduce:animate-none"
-        />
-      )}
-      <span className="min-w-0">
-        <span className="block font-medium">
-          {label}
-          <span className="sr-only">{done ? ' : fait' : ' : en attente'}</span>
-        </span>
-        <span className="block text-xs text-muted">{detail}</span>
-      </span>
-    </li>
-  );
 }
 
 /**

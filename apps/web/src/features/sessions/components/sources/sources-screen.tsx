@@ -30,9 +30,10 @@ import { sandboxActivity } from '../../lib/sources';
 import { AddFolderDialog } from './add-folder-dialog';
 import { ChannelPanel } from './channel-panel';
 import { LiveTrackingPanel, type LiveTrackingStep } from './live-tracking-panel';
+import { ManagedSourceCard } from './managed-source-card';
 import { RemoveSourceDialog } from './remove-source-dialog';
 import { SettingsPanel } from './settings-panel';
-import { ManagedSourceCard, SourceCard } from './source-card';
+import { SourceCard } from './source-card';
 
 /** L'adresse ne change pas pendant la visite : rien à écouter */
 const noSubscription = () => () => undefined;

@@ -1,5 +1,6 @@
 'use client';
 import type { SettingsDto } from '../../api/settings';
+import { SettingsRow } from './settings-row';
 
 /** Pas proposés pour le seuil d'inactivité : de 5 à 60 minutes. */
 const THRESHOLDS = [5, 10, 15, 20, 30, 45, 60];
@@ -10,18 +11,6 @@ export interface SettingsPanelProps {
   /** Sur le téléphone, les réglages se lisent seulement : ils se modifient depuis le poste */
   readOnly?: boolean;
   settings: SettingsDto;
-}
-
-function Row({ children, hint, label }: { children: React.ReactNode; hint: string; label: string }) {
-  return (
-    <div className="flex flex-wrap items-center gap-4 px-4 py-3">
-      <div className="min-w-0 flex-1">
-        <p className="font-medium">{label}</p>
-        <p className="text-xs text-muted">{hint}</p>
-      </div>
-      {children}
-    </div>
-  );
 }
 
 /**
@@ -35,7 +24,7 @@ export function SettingsPanel({ busy, onChange, readOnly = false, settings }: Se
         Réglages
       </h2>
       <div className="divide-y divide-line">
-        <Row label="Seuil d’inactivité" hint="Une session sans événement depuis ce délai passe à « Inactive ».">
+        <SettingsRow label="Seuil d’inactivité" hint="Une session sans événement depuis ce délai passe à « Inactive ».">
           {readOnly ? (
             <span className="text-muted">{settings.inactivityMinutes} min</span>
           ) : (
@@ -53,13 +42,13 @@ export function SettingsPanel({ busy, onChange, readOnly = false, settings }: Se
               ))}
             </select>
           )}
-        </Row>
-        <Row
+        </SettingsRow>
+        <SettingsRow
           label="Historique conservé"
           hint="Bosco garde sa propre copie des sessions, même quand Claude Code efface les siennes après 30 jours."
         >
           <span className="text-muted">Tout</span>
-        </Row>
+        </SettingsRow>
       </div>
     </section>
   );
