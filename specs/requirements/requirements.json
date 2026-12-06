@@ -9,6 +9,6 @@
     "requirements": "https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4"
   },
   "export": {
-    "to": "../../../bosco/docs/requirements"
+    "to": "../../docs/requirements"
   }
 }
