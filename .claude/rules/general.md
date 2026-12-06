@@ -24,6 +24,7 @@ Valables pour tout le dépôt. `AGENTS.md` donne le cadre : langue, specs, ticke
 - pnpm 12 et Turborepo ; versions **exactes** dans les `package.json` (pas de `^`). Prendre la dernière version stable, vérifier ses dépendances pairs et noter un écart dans le compte rendu.
 - Pas de paquet sans second consommateur : le code d'une seule application reste dans cette application.
 - Un paquet dont le script d'installation doit tourner s'ajoute à `allowBuilds` de `pnpm-workspace.yaml`.
+- Les actions GitHub s'épinglent sur un commit, avec leur version en commentaire (`uses: actions/checkout@<sha> # v5.1.0`) : un tag peut être déplacé, pas un commit.
 - Les commandes passent par le Makefile (`make dev`, `make check`, `make e2e`, `make storybook`…) : une nouvelle commande courante y gagne une cible décrite en anglais, que liste `make help`.
 
 ## Configuration et secrets
