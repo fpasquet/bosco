@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useIsPhone } from '@/shared/hooks/use-is-phone';
 import { aboutQuery, dismissNotice } from '../../api/about';
 import { downloadOf } from '../../lib/version';
-import { UpdateBanner, type UpdateBannerNotice } from '../update-banner';
+import { UpdateBanner, type UpdateBannerNotice } from './update-banner';
 
 /** La version disponible se relit toutes les heures : le service ne cherche qu'une fois par jour */
 const REFRESH_MS = 60 * 60 * 1000;
@@ -13,7 +13,7 @@ const REFRESH_MS = 60 * 60 * 1000;
  * Le bandeau de la coquille : « Bosco X installé » une fois après une mise à jour, sinon l'avis d'une version
  * disponible tant qu'il n'a pas été fermé. Rien sur Réglages › À propos, qui montre déjà tout.
  */
-export function UpdateNotice() {
+export function UpdateBannerSlot() {
   const phone = useIsPhone();
   const pathname = usePathname();
   const client = useQueryClient();

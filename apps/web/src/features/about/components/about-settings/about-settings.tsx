@@ -1,5 +1,5 @@
 'use client';
-import { Download, ExternalLink, LoaderCircle, RefreshCw } from 'lucide-react';
+import { LoaderCircle, RefreshCw } from 'lucide-react';
 import { useId } from 'react';
 import type { AboutDto, UpdateChannelDto } from '@bosco/domain';
 import { Markdown } from '@/shared/components/markdown';
@@ -7,7 +7,9 @@ import { SectionCard } from '@/shared/components/section-card';
 import { Button } from '@/shared/ui/button';
 import { Segmented } from '@/shared/ui/segmented';
 import { APP_NAME } from '@bosco/domain';
-import { downloadOf, INSTALL_LABELS, versionLabel } from '../../lib/version';
+import { INSTALL_LABELS, versionLabel } from '../../lib/version';
+import { AvailableRelease } from './available-release';
+import { VersionLine } from './version-line';
 
 export interface AboutSettingsProps {
   about: AboutDto;
@@ -28,48 +30,6 @@ const CHANNELS = [
 
 const DATE = new Intl.DateTimeFormat('fr', { dateStyle: 'long', timeStyle: 'short' });
 
-function Line({ children, label }: { children: React.ReactNode; label: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3">
-      <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-medium">{children}</dd>
-    </div>
-  );
-}
-
-/** La version disponible : ses notes, le fichier à télécharger, la page de la release. */
-function Available({ about, phone }: Pick<AboutSettingsProps, 'about' | 'phone'>) {
-  const available = about.updates.available;
-  if (!available) return null;
-  const download = downloadOf(available, { install: about.install, phone });
-  return (
-    <SectionCard title={`Version ${available.version} disponible`}>
-      <p id="disponible" className="text-sm text-muted">
-        Publiée le {DATE.format(new Date(available.publishedAt))}.
-        {about.install === 'appimage' &&
-          ' Elle se télécharge toute seule : « Relancer pour mettre à jour » apparaît ensuite dans la barre système.'}
-      </p>
-      {available.notes && <Markdown className="text-sm">{available.notes}</Markdown>}
-      <div className="flex flex-wrap gap-2">
-        {download && (
-          <Button asChild size="sm">
-            <a href={download.url}>
-              <Download aria-hidden className="size-4" />
-              {download.label}
-            </a>
-          </Button>
-        )}
-        <Button asChild size="sm" variant="outline">
-          <a href={available.url} target="_blank" rel="noreferrer">
-            <ExternalLink aria-hidden className="size-4" />
-            Voir sur GitHub
-          </a>
-        </Button>
-      </div>
-    </SectionCard>
-  );
-}
-
 /**
  * Réglages › À propos : la version qui tourne, la recherche des mises à jour (canal, dernière recherche), la version
  * disponible et le journal des versions. Sur le téléphone, la recherche se lit sans se régler.
@@ -83,14 +43,14 @@ export function AboutSettings({ about, androidApp, busy, changelog, onCheck, onC
     <div className="flex flex-col gap-4">
       <SectionCard title="Version">
         <dl className="flex flex-col gap-2 text-sm">
-          <Line label={APP_NAME}>
+          <VersionLine label={APP_NAME}>
             <span className="font-mono">{versionLabel(about)}</span>
-          </Line>
-          <Line label="Installation">{INSTALL_LABELS[about.install]}</Line>
+          </VersionLine>
+          <VersionLine label="Installation">{INSTALL_LABELS[about.install]}</VersionLine>
           {androidApp && (
-            <Line label="Application Android">
+            <VersionLine label="Application Android">
               <span className="font-mono">{androidApp}</span>
-            </Line>
+            </VersionLine>
           )}
         </dl>
       </SectionCard>
@@ -148,7 +108,7 @@ export function AboutSettings({ about, androidApp, busy, changelog, onCheck, onC
           </p>
         )}
       </SectionCard>
-      <Available about={about} phone={phone} />
+      <AvailableRelease about={about} phone={phone} />
       <SectionCard title="Nouveautés">
         <div id="nouveautes" className="text-sm">
           {changelog === null && <p className="text-muted">Chargement du journal des versions…</p>}
