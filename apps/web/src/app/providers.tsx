@@ -2,8 +2,8 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 import { UpdateBannerSlot } from '@/features/about/components/update-banner';
-import { NotificationBell } from '@/features/notifications/components/notification-bell';
-import { NotificationsLive } from '@/features/notifications/components/notifications-live';
+import { NotificationBellSlot } from '@/features/notifications/components/bell';
+import { NotificationsLiveSlot } from '@/features/notifications/components/drawer';
 import { ProjectActionsProvider } from '@/features/projects/components/project-actions';
 import { ContainersDock } from '@/features/sandbox/components/containers-dock';
 import { ContainersSummary } from '@/features/sandbox/components/containers-summary';
@@ -15,10 +15,10 @@ export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
-      <NotificationsLive />
+      <NotificationsLiveSlot />
       <ShellSlotsProvider
         banner={<UpdateBannerSlot />}
-        bell={<NotificationBell />}
+        bell={<NotificationBellSlot />}
         containers={<ContainersSummary />}
         dock={<ContainersDock />}
         sidebar={<AppSidebar />}

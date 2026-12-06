@@ -1,4 +1,4 @@
-import { NewDecisionScreen } from '@/features/context/components/decision-screen';
+import { NewDecisionScreen } from '@/features/context/components/decision';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Nouvelle décision d'un projet ; `?replaces=6` : elle en remplace une autre. */

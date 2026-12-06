@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import type { NotificationDto } from '@bosco/domain';
 import { useNotices } from '@/shared/hooks/use-notices';
-import type { NotificationFilter } from '../components/notification-list';
+import type { NotificationFilter } from '../components/center';
 import { answerFromNotification, markRead, notificationsQuery } from '../api/notifications';
 import { hrefOf } from '../lib/notifications';
 

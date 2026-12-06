@@ -5,7 +5,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 import type { DecisionTextDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
-import { changedPart } from '../../lib/decisions';
+import { ChangedPart } from './changed-part';
 
 /** Nouvelle décision, nouvelle version d'une décision acceptée, ou relecture avant d'accepter. */
 export type DecisionFormMode = 'edit' | 'new' | 'review';
@@ -32,24 +32,6 @@ export interface DecisionFormProps {
   /** Projet visé (« site-perso ») */
   targetLabel: string;
   onTargetChange?: (project: string) => void;
-}
-
-/** La partie changée d'un champ, surlignée tant qu'elle n'est pas enregistrée, pour relire ce qui bouge. */
-function ChangedPart({ after, before, id }: { after: string; before: string; id: string }) {
-  const part = changedPart(before, after);
-  if (!part) return null;
-  return (
-    <p id={id} className="text-xs text-muted">
-      <span className="font-medium">Changé : </span>
-      {part.prefix}
-      {part.changed ? (
-        <mark className="rounded-control bg-warning-soft text-ink">{part.changed}</mark>
-      ) : (
-        <span className="italic"> (texte retiré) </span>
-      )}
-      {part.suffix}
-    </p>
-  );
 }
 
 const required = (message: string) => z.string().refine((value) => value.trim().length > 0, message);

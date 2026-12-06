@@ -1,4 +1,4 @@
-import { DecisionScreen } from '@/features/context/components/decision-screen';
+import { DecisionScreen } from '@/features/context/components/decision';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 /** Une décision, sous le contexte de son projet. */

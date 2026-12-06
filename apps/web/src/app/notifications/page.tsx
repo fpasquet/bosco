@@ -1,4 +1,4 @@
-import { NotificationsScreen } from '@/features/notifications/components/notifications-screen';
+import { NotificationsScreen } from '@/features/notifications/components/center';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 export default function NotificationsPage() {
