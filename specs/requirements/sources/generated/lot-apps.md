@@ -11,7 +11,7 @@
 
 #### <a id="e17"></a>E17 · Application desktop
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.)**
+[specs](https://specs.bosco.suitebase.dev/ui/apps/e17.html) · `apps/e17.html` · implémentation : **Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.)**
 
 ##### <a id="e17a"></a>E17a · Application du poste : barre système
 
@@ -76,7 +76,7 @@ Règles de l'écran :
 
 #### <a id="e18"></a>E18 · Application Android
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e18.html` · implémentation : **Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.)**
+[specs](https://specs.bosco.suitebase.dev/ui/apps/e18.html) · `apps/e18.html` · implémentation : **Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.)**
 
 ##### <a id="e18a"></a>E18a · Application Android : appairage par QR code
 

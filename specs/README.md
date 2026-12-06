@@ -4,10 +4,12 @@ Référence fonctionnelle de Bosco : specs UI maquettées et cahier des charges,
 
 | Dossier | Contenu | Lecture |
 |---|---|---|
-| [`ui/`](ui/) | specs UI : sources par écran, `tokens.css`, mémoire `CONTEXTE.md` | [artifact](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) |
-| [`requirements/`](requirements/) | cahier des charges : sources Markdown, extraction des specs, `requirements.md` | [artifact](https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4) |
+| [`ui/`](ui/) | specs UI : sources par écran, `tokens.css`, mémoire `CONTEXTE.md` | [site](https://specs.bosco.suitebase.dev/ui/), [artifact](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) |
+| [`requirements/`](requirements/) | cahier des charges : sources Markdown, extraction des specs, `requirements.md` | [site](https://specs.bosco.suitebase.dev/requirements/), [artifact](https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4) |
 
 Importées le 06/12/2026 depuis le dépôt de specs `fpasquet/specs` (dossier `bosco/`, commit `2c24e9d2`), sans leur historique, qui se lit toujours là-bas.
+
+Le site [specs.bosco.suitebase.dev](https://specs.bosco.suitebase.dev) (public) réunit les deux, avec la vue des écrans à développer et des écarts. Il est construit et déployé sur Cloudflare Pages par le workflow « Specs » à chaque push sur `main` ; une PR de specs a sa preview (`pr-<n>.<projet>.pages.dev`) et sa vue des changements, en commentaire de la PR.
 
 ## Commandes
 

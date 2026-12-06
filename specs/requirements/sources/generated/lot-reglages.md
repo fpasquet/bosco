@@ -16,7 +16,7 @@
 
 #### <a id="e4"></a>E4 · Sources, téléphone et données
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e4.html) · `reglages/e4.html` · implémentation : **Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.)**
 
 ##### <a id="e4a"></a>E4a · Sources : profils surveillés et réglages
 
@@ -190,7 +190,7 @@ Règles de l'écran :
 
 #### <a id="e11"></a>E11 · Bac à sable et abonnement
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e11.html) · `reglages/e11.html` · implémentation : **Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).)**
 
 ##### <a id="e11a"></a>E11a · Isolation du bac à sable
 
@@ -229,7 +229,7 @@ Règles de l'écran :
 
 #### <a id="e19"></a>E19 · Conteneurs en cours
 
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e19.html` · implémentation : **Livré**
+[specs](https://specs.bosco.suitebase.dev/ui/reglages/e19.html) · `reglages/e19.html` · implémentation : **Livré**
 
 ##### <a id="e19a"></a>E19a · Conteneurs en cours : panneau déplié
 
