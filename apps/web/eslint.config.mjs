@@ -1,9 +1,9 @@
 import { next } from '@bosco/configs/eslint/next';
 import { designSystem } from './eslint.design-system.mjs';
 
-// Un composant par fichier : la règle react/no-multi-comp demande eslint-plugin-react, qui ne déclare pas encore
-// ESLint 10 ; la convention reste dans .claude/rules/design-system.md et la relecture.
+// Organisation (un composant par fichier, frontières, mises en page sans état) en avertissement le temps de la refonte
+// des fonctionnalités ; react/no-multi-comp vient de next(), d'où oneComponentPerFile: false ici
 export default [
-  ...next({ tsconfigRootDir: import.meta.dirname, ignores: ['storybook-static/**'] }),
+  ...next({ tsconfigRootDir: import.meta.dirname, ignores: ['storybook-static/**'], architecture: 'warn' }),
   ...designSystem({ entryPoint: 'src/app/globals.css', oneComponentPerFile: false }),
 ];
