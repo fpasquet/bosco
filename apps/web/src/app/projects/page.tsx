@@ -1,4 +1,4 @@
-import { ProjectsScreen } from '@/features/projects/components/projects-screen';
+import { ProjectsScreen } from '@/features/projects/components/all-projects';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 const TITLE = 'Tous les projets';

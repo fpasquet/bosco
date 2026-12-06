@@ -1,4 +1,4 @@
-import { GroupScreen } from '@/features/projects/components/group-screen';
+import { GroupScreen } from '@/features/projects/components/group';
 import { PlaceSessions } from '@/features/sessions/components/place-sessions';
 import { AppShell } from '@/shared/layouts/app-shell';
 

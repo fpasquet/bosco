@@ -1,0 +1,149 @@
+'use client';
+import { FolderSearch, Star } from 'lucide-react';
+import { useId } from 'react';
+import type { GroupDto, SessionDefaultsDto, SessionDefaultsResolvedDto } from '@bosco/domain';
+import { SectionCard as Card } from '@/shared/components/section-card';
+import { SessionDefaultsFields } from '@/shared/components/session-defaults-fields';
+import { Button } from '@/shared/ui/button';
+import { GroupAddProject } from './group-add-project';
+import { GroupIdentity } from './group-identity';
+
+type Member = GroupDto['projects'][number];
+
+export interface GroupSettingsProps {
+  busy: boolean;
+  group: GroupDto;
+  /** Ce dont hérite une nouvelle session du groupe, avec l'origine de chaque valeur */
+  inherited?: SessionDefaultsResolvedDto;
+  onArrange: (projects: Member[]) => void;
+  onBrowse: () => void;
+  onDelete: () => void;
+  onDefaults: (changes: Partial<SessionDefaultsDto>) => void;
+  onRename: (identity: { description: null | string; name: string }) => void;
+  onSidebar: (shown: boolean) => void;
+  /** Profils Claude Code surveillés, que le groupe peut prendre par défaut */
+  profiles: { label: string; path: string }[];
+  /** Projets ajoutés : ceux qui ne sont pas encore dans le groupe se proposent */
+  projects: Member[];
+  /** Refus de l'API pour le nom (« Un groupe porte déjà ce nom. ») */
+  serverError: null | string;
+}
+
+/**
+ * Réglages d'un groupe : son nom, ses projets dans l'ordre (le principal, marqué d'une étoile, en tête), le profil de
+ * ses sessions et sa présence dans la barre latérale. Supprimer le groupe ne retire aucun projet. Le téléphone lit.
+ */
+export function GroupSettings({
+  busy,
+  group,
+  onArrange,
+  onBrowse,
+  inherited,
+  onDelete,
+  onDefaults,
+  onRename,
+  onSidebar,
+  profiles,
+  projects,
+  serverError,
+}: GroupSettingsProps) {
+  const members = group.projects;
+  const candidates = projects.filter(({ id }) => !members.some((member) => member.id === id));
+  const sidebarHelp = useId();
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      <p className="rounded-card border border-line bg-surface-alt px-4 py-3 text-xs text-muted md:hidden">
+        Modifiable depuis le poste. Le groupe se règle depuis le poste seulement.
+      </p>
+      <div className="hidden md:block">
+        <Card title="Identité">
+          <GroupIdentity busy={busy} group={group} serverError={serverError} onRename={onRename} />
+        </Card>
+      </div>
+      <Card title={`Projets · ${members.length}`}>
+        <ol aria-label="Projets du groupe" className="flex flex-col divide-y divide-line">
+          {members.map((member, index) => (
+            <li key={member.id} className="flex flex-wrap items-center gap-2 py-2">
+              <span className="badge badge-ghost font-mono badge-sm">{index + 1}</span>
+              <span className="font-medium">{member.name}</span>
+              {index === 0 && (
+                <span className="badge gap-1 badge-outline badge-sm">
+                  <Star aria-hidden className="size-3" />
+                  principal
+                </span>
+              )}
+              <span className="ml-auto hidden gap-1 md:flex">
+                {index > 0 && (
+                  <Button
+                    size="xs"
+                    variant="ghost"
+                    disabled={busy}
+                    onClick={() => onArrange([member, ...members.filter(({ id }) => id !== member.id)])}
+                  >
+                    Définir comme principal
+                    <span className="sr-only"> : {member.name}</span>
+                  </Button>
+                )}
+                <Button
+                  size="xs"
+                  variant="ghost"
+                  disabled={busy}
+                  onClick={() => onArrange(members.filter(({ id }) => id !== member.id))}
+                >
+                  Retirer
+                  <span className="sr-only"> {member.name} du groupe</span>
+                </Button>
+              </span>
+            </li>
+          ))}
+          {members.length === 0 && <li className="py-2 text-muted">Aucun projet dans ce groupe.</li>}
+        </ol>
+        <div className="hidden flex-wrap items-center gap-2 md:flex">
+          <GroupAddProject busy={busy} candidates={candidates} onAdd={(project) => onArrange([...members, project])} />
+          <Button size="sm" variant="ghost" onClick={onBrowse}>
+            <FolderSearch aria-hidden className="size-4" />
+            Parcourir les dossiers…
+          </Button>
+        </div>
+      </Card>
+      <Card title="Sessions">
+        <SessionDefaultsFields
+          principal
+          busy={busy}
+          defaults={group.defaults}
+          inherited={inherited}
+          profiles={profiles}
+          onChange={onDefaults}
+        />
+      </Card>
+      <Card title="Barre latérale">
+        <div className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            role="switch"
+            aria-label="Afficher dans la barre latérale"
+            aria-describedby={sidebarHelp}
+            className="toggle hidden toggle-primary md:inline-grid"
+            checked={group.sidebar}
+            disabled={busy}
+            onChange={(event) => onSidebar(event.target.checked)}
+          />
+          <span>
+            <span className="block">
+              Afficher dans la barre latérale<span className="md:hidden"> : {group.sidebar ? 'oui' : 'non'}</span>
+            </span>
+            <span id={sidebarHelp} className="block text-xs text-muted">
+              {group.sidebar ? 'Le groupe y apparaît.' : 'Le groupe reste utilisable depuis « Tous les projets ».'}
+            </span>
+          </span>
+        </div>
+      </Card>
+      <div className="hidden items-center gap-3 md:flex">
+        <Button variant="destructive" size="sm" disabled={busy} onClick={onDelete}>
+          Supprimer le groupe
+        </Button>
+        <span className="text-xs text-muted">Aucun projet n’est retiré.</span>
+      </div>
+    </div>
+  );
+}

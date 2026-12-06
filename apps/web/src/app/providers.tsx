@@ -4,7 +4,7 @@ import { type ReactNode, useState } from 'react';
 import { UpdateBannerSlot } from '@/features/about/components/update-banner';
 import { NotificationBellSlot } from '@/features/notifications/components/bell';
 import { NotificationsLiveSlot } from '@/features/notifications/components/drawer';
-import { ProjectActionsProvider } from '@/features/projects/components/project-actions';
+import { ProjectActionsProvider } from '@/features/projects/components/actions';
 import { ContainersDockSlot, ContainersSummarySlot } from '@/features/sandbox/components/containers';
 import { SourcesStatus } from '@/features/sessions/components/sidebar-status';
 import { ShellSlotsProvider } from '@/shared/layouts/app-shell';
