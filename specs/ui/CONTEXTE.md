@@ -6,7 +6,7 @@ Moins de 200 lignes : renvoyer vers les sources plutôt que recopier. Dernière 
 ## État
 
 - **Emplacement** : `specs/` de l'application `fpasquet/bosco` (PR de specs, puis PR de code empilée), importé le 06/12/2026 depuis le dépôt de specs `fpasquet/specs` (dossier `bosco/`, commit `2c24e9d2`).
-- **Publication** : artifact (claude.ai) et site statique public https://specs.bosco.suitebase.dev, déployé sur Cloudflare Pages par le workflow « Specs » (`.github/workflows/specs.yml`) à chaque push sur `main`, avec une preview par PR de specs ; `sources/site.json` → `url`.
+- **Publication** : artifact (claude.ai) et site statique https://specs.bosco.suitebase.dev, réservé aux contributeurs (Cloudflare Access) et non indexé (en-tête `noindex`), déployé sur Cloudflare Pages par le workflow « Specs » (`.github/workflows/specs.yml`) à chaque push sur `main`, avec une preview par PR de specs ; `sources/site.json` → `url`.
 - **Découpage** : par fonctionnalités depuis le 06/12/2026 (`site.json` → `grouping`), mêmes groupes que les lots 1, 3, 4 et 5, sans numéro : Sessions, Projets, groupes et contexte, Applications, Réglages. Les dossiers des sources gardent leur nom (`sessions`, `contexte`, `apps`, `reglages`).
 
 Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1 (aussi dans `sources/site.json`).

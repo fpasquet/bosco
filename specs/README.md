@@ -9,7 +9,7 @@ Référence fonctionnelle de Bosco : specs UI maquettées et cahier des charges,
 
 Importées le 06/12/2026 depuis le dépôt de specs `fpasquet/specs` (dossier `bosco/`, commit `2c24e9d2`), sans leur historique, qui se lit toujours là-bas.
 
-Le site [specs.bosco.suitebase.dev](https://specs.bosco.suitebase.dev) (public) réunit les deux, avec la vue des écrans à développer et des écarts. Il est construit et déployé sur Cloudflare Pages par le workflow « Specs » à chaque push sur `main` ; une PR de specs a sa preview (`pr-<n>.<projet>.pages.dev`) et sa vue des changements, en commentaire de la PR.
+Le site [specs.bosco.suitebase.dev](https://specs.bosco.suitebase.dev) (réservé aux contributeurs par Cloudflare Access, non indexé) réunit les deux, avec la vue des écrans à développer et des écarts. Il est construit et déployé sur Cloudflare Pages par le workflow « Specs » à chaque push sur `main` ; une PR de specs a sa preview (`pr-<n>.<projet>.pages.dev`) et sa vue des changements, en commentaire de la PR.
 
 ## Commandes
 
