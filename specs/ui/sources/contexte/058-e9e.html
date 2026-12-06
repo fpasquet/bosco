@@ -1,0 +1,56 @@
+<section id="e9e" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E9e</span>Modifier une décision acceptée<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Corriger le texte d'une décision déjà acceptée. L'enregistrement crée une nouvelle version, avec une note obligatoire qui dit pourquoi ; les versions précédentes restent lisibles.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e9d" class="font-semibold text-doc-accent hover:underline">E9d</a> avec « Modifier »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e9d" class="font-semibold text-doc-accent hover:underline">E9d</a> après « Enregistrer la version 3 » ou « Annuler »</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e9e-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="repo-api-tarifs">
+      <div class="flex h-full flex-col">
+        <div class="px-8 pt-6"><p class="text-xs text-muted">Projets › api-tarifs › Contexte › DEC-3 › Modifier</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Modifier <span class="font-mono text-xl text-muted">DEC-3</span></h1></div>
+        <div class="mt-4 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_280px] gap-5 px-8">
+          <div class="flex flex-col gap-3 rounded-t-card border border-b-0 border-line bg-surface p-5 shadow-card">
+            <div class="grid grid-cols-[140px_minmax(0,1fr)] gap-3">
+              <div><p class="mb-1 text-xs font-medium text-muted">Porte sur</p><div class="flex h-control items-center justify-between rounded-control border border-line bg-surface-alt px-3 text-muted">api-tarifs<i data-lucide="lock" class="size-4"></i></div></div>
+              <div><p class="mb-1 text-xs font-medium text-muted">Titre</p><div class="input w-full">Arrondir les prix au centime supérieur, sauf exceptions des grilles</div></div>
+            </div>
+            <div><p class="mb-1 text-xs font-medium text-muted">Contexte</p><div class="flex h-[72px] items-start rounded-control border border-line-strong bg-surface px-3 py-2.5">Arrondi au plus proche, un créneau à 17,333 € était affiché 17,33 €, et les totaux d'un club ne tombaient plus juste.</div></div>
+            <div class="relative"><p class="mb-1 text-xs font-medium text-muted">Décision</p><div class="flex h-[88px] items-start rounded-control border border-line-strong bg-surface px-3 py-2.5"><p>Arrondir les prix au centime supérieur : un créneau à 17,333 € est affiché 17,34 €. <span class="rounded-[3px] bg-warning-soft">Les exceptions, comme les abonnements annuels arrondis à l'euro, sont listées dans les grilles de tarifs et relues à chaque changement des grilles.</span></p></div><span class="anno -top-2 right-3">1</span></div>
+            <div><p class="mb-1 text-xs font-medium text-muted">Conséquences <span class="font-normal">(facultatif)</span></p><div class="flex h-[72px] items-start rounded-control border border-line-strong bg-surface px-3 py-2.5">Un nouveau tarif est arrondi au centime supérieur sans autre action ; un tarif qui fait exception demande une entrée dans les grilles.</div></div>
+            <div class="relative"><p class="mb-1 text-xs font-medium text-muted">Note du changement <span class="font-normal text-danger">(obligatoire)</span></p><div class="input w-full">Précision sur les exceptions des grilles, avec les abonnements annuels en exemple</div><span class="anno -top-2 right-3">2</span></div>
+          </div>
+          <aside class="flex flex-col gap-3">
+            <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Effet</p><ul class="mt-2 flex flex-col gap-1.5 text-[13px]"><li class="flex gap-2"><i data-lucide="check" class="mt-0.5 size-4 shrink-0 text-success"></i>Crée la version 3 de DEC-3</li><li class="flex gap-2"><i data-lucide="check" class="mt-0.5 size-4 shrink-0 text-success"></i>Transmise aux agents lancés ensuite</li><li class="flex gap-2"><i data-lucide="minus" class="mt-0.5 size-4 shrink-0 text-muted"></i>Les sessions déjà lancées gardent la version 2</li></ul><span class="anno -top-3 -right-3">3</span></div>
+            <div class="relative rounded-card border border-line bg-surface-alt px-4 py-3 text-xs text-muted"><p class="font-medium text-ink">Versions précédentes</p><p class="mt-1">La version 2 et la version 1 restent lisibles dans l'historique.</p><span class="anno -top-3 -right-3">4</span></div>
+          </aside>
+        </div>
+        <div class="flex items-center gap-3 border-t border-line bg-surface px-8 py-3"><button type="button" class="btn btn-ghost text-muted">Annuler</button><button type="button" class="btn btn-primary next-step ml-auto"><i data-lucide="check" class="size-4"></i>Enregistrer la version 3</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e9e-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-pushed" data-slot-back="DEC-3" data-slot-title="Modifier la décision">
+          <div class="flex h-full flex-col items-center justify-center gap-3 px-8 text-center">
+            <span class="grid size-12 place-items-center rounded-full bg-primary-soft text-primary"><i data-lucide="monitor" class="size-6"></i></span>
+            <span class="relative"><b class="font-display text-base font-semibold">Une décision se modifie depuis le poste</b><span class="anno top-0 -right-7">5</span></span>
+            <p class="text-muted">Sur le téléphone, tu peux lire la décision et son historique.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Les champs reprennent le texte de la version 2 ; la partie changée est surlignée tant qu'elle n'est pas enregistrée, pour relire ce qui bouge. Titre, contexte et décision restent obligatoires ; le projet visé ne se change pas (pour une autre cible, « Remplacer » dans <a href="#e9d" class="text-doc-accent hover:underline">E9d</a>).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>La note est obligatoire. Si elle est vide, « Enregistrer la version 3 » reste actif mais refuse l'enregistrement : le champ passe en erreur avec le message « Écris une note pour dire ce qui change. » et reçoit le focus. Aucune version n'est créée.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Le changement ne touche que les agents lancés ensuite (règle 11) : les sessions déjà lancées gardent la version 2 qu'elles ont reçue.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>La version 3 s'ajoute à l'historique sans remplacer les précédentes : auteur, date et note sont gardés pour chacune (règle 10).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>Écrire une décision demande un clavier : le mobile renvoie vers le poste.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : écran poussé qui renvoie vers le poste, comme pour une nouvelle décision (<a href="#e9c" class="text-doc-accent hover:underline">E9c</a>).</p>
+    </div>
+  </div>
+</section>

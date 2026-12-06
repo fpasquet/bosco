@@ -1,0 +1,106 @@
+<!-- Écran E4a (onglet Sources des Réglages) réutilisé : cadre de la section E4a et fond du calque E4b. Les pastilles, le repère d'action suivante et les menus sont masqués sous un calque (data-backdrop). -->
+<!-- Écran E4c (onglet Téléphone des Réglages) : fond du calque d'appairage, gabarit tpl-backdrop-e4c plus bas. -->
+<template id="tpl-backdrop-e4a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="reglages">
+  <div class="flex h-full flex-col px-8 pt-6">
+    <div class="flex items-end gap-3">
+      <div><p class="text-xs text-muted">Réglages › Sources</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Réglages</h1></div>
+      <span class="ml-auto inline-flex h-control items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="lock" class="size-4"></i>Réservé à toi</span>
+    </div>
+    <div class="mt-5"><div class="flex items-center gap-5 border-b border-line"><span class="-mb-px border-b-2 border-primary pb-2.5 font-medium">Sources</span><span class="pb-2.5 text-muted">Téléphone</span><span class="pb-2.5 text-muted">Notifications</span><span class="pb-2.5 text-muted">Abonnement Claude</span><span class="pb-2.5 text-muted">Bac à sable</span><span class="pb-2.5 text-muted">Données</span><span class="pb-2.5 text-muted">À propos</span></div></div>
+    <div class="mt-5 flex items-center"><p class="text-sm text-muted">Les dossiers de configuration que Bosco lit.</p><button type="button" class="btn btn-outline btn-sm ml-auto"><i data-lucide="folder-plus" class="size-4"></i>Ajouter un dossier</button></div>
+    <div class="relative mt-3 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <p class="relative flex h-9 items-center border-b border-line px-4 text-xs font-medium text-muted">3 sources surveillées<span class="anno top-1/2 left-44 -translate-y-1/2">1</span></p>
+      <div class="divide-y divide-line">
+            <div class="relative flex items-center gap-4 px-4 py-3.5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span>
+              <div class="w-60 min-w-0"><p class="flex items-center gap-2"><b class="font-semibold">pro</b><span class="badge badge-sm badge-soft badge-success gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-success"></span>Actif</span></p><p class="mt-0.5 truncate font-mono text-xs text-muted">~/.claude · 29 dossiers</p></div>
+              <div class="relative min-w-0 flex-1"><span class="flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="radio" class="size-4 shrink-0 text-success"></i>Suivi en direct installé</span><span class="mt-1 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted"><i data-lucide="radio-tower" class="size-3.5 shrink-0 text-success"></i>Canal de Bosco · installé</span><span class="anno top-1/2 right-4 -translate-y-1/2">2</span><span class="anno bottom-0 left-56">8</span></div>
+              <p class="w-44 text-xs whitespace-nowrap text-muted">dernier signal il y a 3 s</p>
+              <span class="toggle toggle-primary toggle-sm shrink-0" role="switch" aria-checked="true"></span><button type="button" class="btn btn-outline btn-sm relative whitespace-nowrap">Gérer<span class="anno -top-3 -right-3">11</span></button><button type="button" class="btn btn-ghost btn-sm btn-square relative text-muted" aria-label="Plus d'actions sur pro"><i data-lucide="ellipsis" class="size-4"></i><span class="anno -top-3 -right-3">12</span></button>
+            </div>
+            <div class="relative flex items-center gap-4 px-4 py-3.5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span>
+              <div class="w-60 min-w-0"><p class="flex items-center gap-2"><b class="font-semibold">perso</b><span class="badge badge-sm badge-soft badge-success gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-success"></span>Actif</span></p><p class="mt-0.5 truncate font-mono text-xs text-muted">~/.claude-perso · 20 dossiers</p></div>
+              <div class="relative min-w-0 flex-1"><span class="block"><span class="flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="radio" class="size-4 shrink-0 text-success"></i>Suivi en direct installé</span><a class="next-step mt-1 inline-flex items-center gap-1 whitespace-nowrap rounded-[3px] text-xs font-semibold text-primary underline underline-offset-2">Vérifier le suivi en direct<i data-lucide="arrow-right" class="size-3.5"></i></a></span><span class="mt-1 flex items-center gap-1.5 whitespace-nowrap text-xs text-muted"><i data-lucide="radio-tower" class="size-3.5 shrink-0"></i>Canal de Bosco · non installé · <a class="font-semibold text-primary underline underline-offset-2">Installer</a></span></div>
+              <p class="w-44 text-xs whitespace-nowrap text-muted">dernier signal il y a 40 s</p>
+              <span class="toggle toggle-primary toggle-sm shrink-0" role="switch" aria-checked="true"></span><button type="button" class="btn btn-outline btn-sm whitespace-nowrap">Gérer</button><button type="button" class="btn btn-ghost btn-sm btn-square text-muted" aria-label="Plus d'actions sur perso"><i data-lucide="ellipsis" class="size-4"></i></button>
+            </div>
+            <div class="relative flex items-center gap-4 px-4 py-3.5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="box" class="size-4"></i></span>
+              <div class="w-60 min-w-0"><p class="flex items-center gap-2"><b class="font-semibold">Bacs à sable</b><span class="badge badge-sm badge-ghost gap-1.5 whitespace-nowrap">Tenue par Bosco</span></p><p class="mt-0.5 truncate font-mono text-xs text-muted">~/.local/share/bosco/sandboxes/profile</p></div>
+              <div class="relative min-w-0 flex-1"><span class="block text-muted"><span class="flex items-center gap-1.5 whitespace-nowrap"><i data-lucide="radio" class="size-4 shrink-0"></i>Piloté par Bosco</span></span><span class="anno top-1/2 right-4 -translate-y-1/2">10</span></div>
+              <p class="w-44 text-xs whitespace-nowrap text-muted">1 bac à sable · dernier tour à 15:12</p>
+              <span class="w-[180px] shrink-0" aria-hidden="true"></span>
+            </div>
+      </div>
+    </div>
+    <div class="relative mt-5 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <p class="flex h-9 items-center border-b border-line px-4 text-xs font-medium text-muted">Réglages</p>
+      <div class="divide-y divide-line">
+        <div class="relative flex items-center gap-6 px-4 py-3.5"><div class="min-w-0 flex-1"><p class="font-medium">Seuil d'inactivité</p><p class="mt-0.5 text-xs text-muted">Une session sans événement depuis ce délai passe à « Inactive ».</p></div><span class="flex h-control w-40 items-center justify-between rounded-control border border-line-strong bg-surface px-3">15 min<i data-lucide="chevron-down" class="size-4 text-muted"></i></span><span class="anno top-1/2 left-[640px] -translate-y-1/2">3</span></div>
+        <div class="relative flex items-center gap-6 px-4 py-3.5"><div class="min-w-0 flex-1"><p class="font-medium">Historique conservé</p><p class="mt-0.5 text-xs text-muted">Durée de conservation de l'historique des sessions.</p></div><span class="flex h-control w-40 items-center justify-between rounded-control border border-line-strong bg-surface px-3">Tout<i data-lucide="chevron-down" class="size-4 text-muted"></i></span><span class="anno top-1/2 left-[640px] -translate-y-1/2">7</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+
+<template id="tpl-backdrop-e4c">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="reglages">
+  <div class="flex h-full flex-col px-8 pt-6">
+    <div class="flex items-end gap-3">
+      <div><p class="text-xs text-muted">Réglages › Téléphone</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Réglages</h1></div>
+      <span class="ml-auto inline-flex h-control items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="lock" class="size-4"></i>Réservé à toi</span>
+    </div>
+    <div class="mt-5"><div class="flex items-center gap-5 border-b border-line"><span class="pb-2.5 text-muted">Sources</span><span class="-mb-px border-b-2 border-primary pb-2.5 font-medium">Téléphone</span><span class="pb-2.5 text-muted">Notifications</span><span class="pb-2.5 text-muted">Abonnement Claude</span><span class="pb-2.5 text-muted">Bac à sable</span><span class="pb-2.5 text-muted">Données</span><span class="pb-2.5 text-muted">À propos</span></div></div>
+    <div class="relative mt-5 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <div class="relative flex items-center gap-6 px-4 py-3.5"><div class="min-w-0 flex-1"><p class="font-medium">Accès depuis le téléphone</p><p class="mt-0.5 text-xs text-muted">Activé : Bosco écoute sur le réseau local, après appairage.</p></div><span class="toggle toggle-primary toggle-sm shrink-0" role="switch" aria-checked="true"></span></div>
+      <div class="relative flex items-center gap-6 border-t border-line px-4 py-3.5"><div class="min-w-0 flex-1"><p class="font-medium">Adresse</p><p class="mt-0.5 text-xs text-muted">À ouvrir sur le téléphone, connecté au même réseau.</p></div><code class="font-mono text-sm">https://192.168.1.24:4310</code></div>
+    </div>
+    <div class="relative mt-5 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <p class="flex h-9 items-center border-b border-line px-4 text-xs font-medium text-muted">Téléphones appairés</p>
+      <div class="flex flex-col items-center gap-2 px-4 py-8 text-center text-muted"><i data-lucide="smartphone" class="size-6"></i><p class="font-medium text-ink">Aucun téléphone appairé</p><p class="text-xs">Appaire un téléphone pour suivre tes sessions et répondre depuis le canapé.</p><button type="button" class="btn btn-primary mt-2"><i data-lucide="link" class="size-4"></i>Appairer un téléphone</button></div>
+    </div>
+  </div>
+</div>
+</template>
+
+<template id="tpl-backdrop-e4i">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="reglages">
+  <div class="flex h-full flex-col px-8 pt-6">
+    <div class="flex items-end gap-3">
+      <div><p class="text-xs text-muted">Réglages › Données</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Réglages</h1></div>
+      <span class="ml-auto inline-flex h-control items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="lock" class="size-4"></i>Réservé à toi</span>
+    </div>
+    <div class="relative mt-5"><div class="flex items-center gap-5 border-b border-line"><span class="pb-2.5 text-muted">Sources</span><span class="pb-2.5 text-muted">Téléphone</span><span class="pb-2.5 text-muted">Notifications</span><span class="pb-2.5 text-muted">Abonnement Claude</span><span class="pb-2.5 text-muted">Bac à sable</span><span class="relative -mb-px border-b-2 border-primary pb-2.5 font-medium">Données<span class="anno -top-3 -right-6">1</span></span><span class="pb-2.5 text-muted">À propos</span></div></div>
+    <p class="mt-5 text-sm text-muted">Ce que Bosco garde de tes sessions, et où.</p>
+    <div class="relative mt-3 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <p class="flex h-9 items-center border-b border-line px-4 text-xs font-medium text-muted">Historique importé</p>
+      <div class="divide-y divide-line">
+        <div class="relative flex items-center gap-6 px-4 py-3.5"><div class="min-w-0 flex-1"><p class="font-medium">Période importée</p><p class="mt-0.5 text-xs text-muted">Les sessions des profils surveillés que Bosco lit dans l'historique.</p></div><span class="flex rounded-control bg-surface-alt p-0.5 text-xs"><span class="rounded-[5px] bg-surface px-3 py-2 font-medium text-ink shadow-card">30 derniers jours</span><span class="rounded-[5px] px-3 py-2 font-medium text-muted">Tout l'historique</span></span><span class="anno top-1/2 left-[600px] -translate-y-1/2">2</span></div>
+        <div class="relative flex items-center gap-6 px-4 py-3.5"><i data-lucide="history" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p><b class="font-semibold">214 sessions importées</b> · la plus ancienne du 8 oct. 2026</p><p class="mt-0.5 text-xs text-muted">312 sessions plus anciennes sont encore dans les profils pro et perso : « Tout l'historique » les ajoute.</p></div><span class="anno top-1/2 left-[600px] -translate-y-1/2">3</span><span class="anno top-1/2 right-4 -translate-y-1/2">4</span></div>
+      </div>
+    </div>
+    <div class="relative mt-5 overflow-hidden rounded-card border border-line bg-surface shadow-card">
+      <p class="flex h-9 items-center border-b border-line px-4 text-xs font-medium text-muted">Base de Bosco</p>
+      <div class="relative flex items-center gap-6 px-4 py-3.5"><i data-lucide="database" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-mono">~/.local/share/bosco</p><p class="mt-0.5 text-xs text-muted">Sessions lues, projets, groupes, contexte, réglages et copies des bacs à sable.</p></div><span class="font-mono text-xs">48,2 Mo</span><span class="anno top-1/2 left-[600px] -translate-y-1/2">5</span></div>
+    </div>
+    <div class="relative mt-5 overflow-hidden rounded-card border border-danger/40 bg-surface shadow-card">
+      <div class="flex items-start gap-6 px-4 py-4">
+        <span class="grid size-9 shrink-0 place-items-center rounded-control bg-danger-soft text-danger"><i data-lucide="rotate-ccw" class="size-4"></i></span>
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold">Réinitialiser Bosco</p>
+          <p class="mt-0.5 text-xs text-muted">Bosco revient à son premier lancement. Les dossiers et les sessions de Claude Code ne sont jamais touchés.</p>
+          <div class="mt-3 grid grid-cols-3 gap-4 text-xs">
+            <div><p class="font-medium text-ink">Effacé</p><p class="mt-1 text-muted">Sources, projets et groupes, historique et usage, sessions pilotées, contexte, téléphones appairés, réglages</p></div>
+            <div><p class="font-medium text-ink">Retiré des profils</p><p class="mt-1 text-muted">Suivi en direct, canal et serveur de Bosco, avec leurs réglages d'avant remis</p></div>
+            <div><p class="font-medium text-ink">Arrêté</p><p class="mt-1 text-muted">Bacs à sable, leurs copies supprimées avec les branches non récupérées</p></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-error btn-sm relative whitespace-nowrap">Réinitialiser Bosco…<span class="anno -top-3 -right-3">6</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+</template>

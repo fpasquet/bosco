@@ -1,0 +1,46 @@
+<section id="e15c" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E15c</span>Notifications : messages brefs<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Les messages en bas de l'écran : la confirmation d'une action, et la notification qui remplace celle du bureau quand Bosco est devant toi. Ils disent leur sujet en une ligne, proposent au plus une action et se ferment seuls.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> une action (« Autoriser ») · une notification quand Bosco est au premier plan (<a href="#e15b" class="font-semibold text-doc-accent hover:underline">E15b</a>)</span><span><b class="font-semibold text-doc-fg">Ensuite</b> l'action du message : <a href="#e2b" class="font-semibold text-doc-accent hover:underline">E2b</a></span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 800</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e15c-desktop" class="relative h-[800px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="ensemble">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <p class="text-xs text-muted">Poste local · jeudi 6 novembre</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Vue d'ensemble</h1>
+        <div class="mt-5 divide-y divide-line rounded-card border border-line bg-surface shadow-card">
+          <div class="flex items-center gap-3 px-4 py-3"><span class="badge badge-sm badge-soft badge-info">En cours</span><span class="font-medium">Ajouter les catégories au budget du foyer</span><span class="ml-auto font-mono text-xs text-muted">2 s</span></div>
+          <div class="flex items-center gap-3 px-4 py-3"><span class="badge badge-sm badge-soft badge-info">En cours</span><span class="font-medium">Migrer le logger vers OpenTelemetry</span><span class="ml-auto font-mono text-xs text-muted">3 s</span></div>
+          <div class="flex items-center gap-3 px-4 py-3"><span class="badge badge-sm badge-soft badge-warning">T'attend</span><span class="font-medium">Récapitulatif quotidien des réservations</span><span class="ml-auto font-mono text-xs text-muted">6 min</span></div>
+        </div>
+      </div>
+      <div class="absolute right-6 bottom-6 flex flex-col items-end gap-2">
+        <div class="relative"><div class="relative flex w-[380px] items-start gap-3 overflow-hidden rounded-card border border-line bg-surface py-2.5 pr-2 pl-4 shadow-overlay"><span class="absolute inset-y-0 left-0 w-1 bg-success"></span><i data-lucide="circle-check" class="mt-0.5 size-4 shrink-0 text-success"></i><div class="min-w-0 flex-1"><p class="truncate font-medium">Autorisé · Ajouter les catégories au budget du foyer</p><p class="truncate text-xs text-muted">Bash · npm run db:migrate</p></div><i data-lucide="x" class="mt-0.5 size-4 shrink-0 text-muted"></i></div><span class="anno -top-3 -left-3">1</span></div>
+        <div class="relative"><div class="relative flex w-[380px] items-start gap-3 overflow-hidden rounded-card border border-line bg-surface py-2.5 pr-2 pl-4 shadow-overlay"><span class="absolute inset-y-0 left-0 w-1 bg-warning"></span><i data-lucide="message-circle-question" class="mt-0.5 size-4 shrink-0 text-warning"></i><div class="min-w-0 flex-1"><p class="truncate font-medium">Question · Récapitulatif quotidien des réservations</p><p class="truncate text-xs text-muted">« Le récapitulatif est généré. Veux-tu que je lance les tests ? »</p></div><span class="btn btn-ghost btn-xs text-primary">Ouvrir</span><i data-lucide="x" class="mt-0.5 size-4 shrink-0 text-muted"></i></div><span class="anno -top-3 -left-3">2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e15c-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="shell-mobile" data-active="ensemble" data-slot-title="Vue d'ensemble">
+          <div class="flex h-full flex-col gap-2 p-3">
+            <div class="flex items-center gap-3 rounded-card border border-line bg-surface px-3 py-3"><span class="badge badge-sm badge-soft badge-info">En cours</span><span class="truncate font-medium">Ajouter les catégories au budget du foyer</span></div>
+            <div class="flex items-center gap-3 rounded-card border border-line bg-surface px-3 py-3"><span class="badge badge-sm badge-soft badge-warning">T'attend</span><span class="truncate font-medium">Récapitulatif quotidien des réservations</span></div>
+            <div class="relative mt-auto mb-2"><div class="relative flex w-full items-start gap-3 overflow-hidden rounded-card border border-line bg-surface py-2.5 pr-2 pl-4 shadow-overlay"><span class="absolute inset-y-0 left-0 w-1 bg-warning"></span><i data-lucide="message-circle-question" class="mt-0.5 size-4 shrink-0 text-warning"></i><div class="min-w-0 flex-1"><p class="truncate font-medium">Question · Récapitulatif quotidien</p><p class="truncate text-xs text-muted">« Veux-tu que je lance les tests ? »</p></div><span class="btn btn-ghost btn-xs text-primary">Ouvrir</span><i data-lucide="x" class="mt-0.5 size-4 shrink-0 text-muted"></i></div><span class="anno -top-3 -right-1">3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Un message bref a une couleur selon son sens (réussi, information, à traiter), une icône, un titre d'une ligne (l'action ou le type, puis la session) et une ligne d'extrait. Il se ferme seul après 5 secondes, ou d'un clic sur la croix ; le survol le garde ouvert.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Un message qui propose une action (« Ouvrir ») la garde 8 secondes, une seule par message. Quand l'onglet Bosco est au premier plan, une notification arrive en message bref au lieu de la notification du bureau (<a href="#e15b" class="text-doc-accent hover:underline">E15b</a>), avec « Ouvrir » ; une question reste affichée jusqu'à ce qu'on l'ouvre ou la ferme. Trois messages au plus, le plus récent en bas ; un message de plus fait partir le plus ancien. Chacun est annoncé aux lecteurs d'écran.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Sur le téléphone, le message prend toute la largeur au-dessus de la barre d'onglets.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : mêmes messages, sur toute la largeur, au-dessus de la barre d'onglets.</p>
+    </div>
+  </div>
+</section>

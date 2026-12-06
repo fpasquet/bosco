@@ -1,0 +1,113 @@
+<section id="e1d" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E1d</span>Vue d'ensemble : regroupée par état, en colonnes<span class="rounded bg-doc-changed/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-changed">Modifié</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Le même regroupement lu par état : une colonne par situation, chaque session en carte. La colonne T'attend remplace le bandeau d'E1b ; les cartes « En cours » montrent les trois dernières actions de l'agent pour voir d'un coup d'œil s'il avance.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e1b" class="font-semibold text-doc-accent hover:underline">E1b</a> avec « Regrouper par : État »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e2b" class="font-semibold text-doc-accent hover:underline">E2b</a> au clic sur une session qui t'attend · <a href="#e2a" class="font-semibold text-doc-accent hover:underline">E2a</a> sur une session en cours</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e1d-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="ensemble">
+      <div class="flex h-full flex-col px-6 pt-6 pb-5">
+        <div class="flex items-end gap-3">
+          <div><h1 class="font-display text-2xl font-semibold tracking-tight">Vue d'ensemble</h1><p class="mt-1 text-xs text-muted">5 sessions ouvertes · 13 aujourd'hui · 5,73 $ estimés</p></div>
+          <div class="relative ml-auto flex items-center gap-2 text-xs text-muted"><span class="whitespace-nowrap">Regrouper par</span>
+            <span class="flex rounded-control bg-surface-alt p-0.5"><span class="px-2.5 py-1.5">Projet</span><span class="px-2.5 py-1.5">Groupe</span><span class="rounded-[5px] bg-surface font-medium text-ink shadow-card px-2.5 py-1.5">État</span></span>
+            <span class="anno -top-4 -right-3">4</span>
+          </div>
+          <div class="flex h-control w-52 items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="search" class="size-4 shrink-0"></i><span class="truncate">Rechercher une session</span><kbd class="kbd kbd-sm ml-auto text-[10px]">/</kbd></div>
+        </div>
+        <div class="mt-4 grid min-h-0 flex-1 grid-cols-3 gap-4" data-clip-ok>
+          <div class="relative flex min-h-0 flex-col gap-3 overflow-hidden rounded-card bg-warning-soft/60 p-3">
+            <span class="anno top-1 right-10">3</span>
+            <p class="flex items-center gap-2 px-1 font-medium text-warning"><i data-lucide="hand" class="size-4"></i>T'attend<span class="ml-auto font-mono text-xs">2</span></p>
+          <article class="relative flex flex-col gap-2.5 rounded-card border border-warning/60 bg-surface p-3.5">
+            <div class="min-w-0"><p class="flex items-center gap-1.5 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">creneaux/packages/notifications</span></p><p class="mt-0.5 flex items-center gap-2 pl-5 text-[11px] text-muted"><span class="truncate font-mono">feat/recap</span><span class="ml-auto shrink-0 tabular-nums">6 min</span></p></div>
+            <p class="font-medium leading-snug">Récapitulatif quotidien des réservations</p>
+            <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Tour terminé</p><p class="mt-0.5 text-xs">« Le récapitulatif est généré. Veux-tu que je lance les tests ? »</p></div>
+            <div class="flex gap-2"><button type="button" class="btn btn-outline btn-sm flex-1"><i data-lucide="eye" class="size-3.5"></i>Voir la session</button></div>
+          </article>
+          <article class="relative flex flex-col gap-2.5 rounded-card border border-warning/60 bg-surface p-3.5">
+            <div class="min-w-0"><p class="flex items-center gap-1.5 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">maison/packages/budget</span></p><p class="mt-0.5 flex items-center gap-2 pl-5 text-[11px] text-muted"><span class="truncate font-mono">feat/categories</span><span class="ml-auto shrink-0 tabular-nums">40 s</span></p></div>
+            <p class="font-medium leading-snug">Ajouter les catégories au budget du foyer</p>
+            <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Autorisation demandée</p><p class="mt-0.5 font-mono text-xs">Bash · npm run db:migrate</p></div>
+            <div class="flex gap-2"><button type="button" class="btn btn-outline btn-sm flex-1"><i data-lucide="x" class="size-3.5"></i>Refuser</button><button type="button" class="btn btn-primary btn-sm flex-1"><i data-lucide="check" class="size-3.5"></i>Autoriser</button></div>
+          </article>
+          </div>
+          <div class="relative flex min-h-0 flex-col gap-3 overflow-hidden rounded-card bg-surface-alt/50 p-3">
+            <span class="anno top-1 right-10">2</span>
+            <p class="flex items-center gap-2 px-1 font-medium text-info"><span class="size-2 animate-pulse rounded-full bg-info"></span>En cours<span class="ml-auto font-mono text-xs">2</span></p>
+          <article class="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-3.5">
+            <div class="min-w-0"><p class="flex items-center gap-1.5 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">sejours/packages/reservations</span></p><p class="mt-0.5 flex items-center gap-2 pl-5 text-[11px] text-muted"><span class="truncate font-mono">feat/logger-otel</span><span class="ml-auto shrink-0 tabular-nums">3 s</span></p></div>
+            <p class="font-medium leading-snug">Migrer le logger vers OpenTelemetry</p>
+            <ul class="relative flex flex-col gap-1 border-l-2 border-info/50 pl-2.5 font-mono text-[11px] text-muted"><li class="truncate text-ink">▸ Modifie src/logger/index.ts</li><li class="truncate">▸ Lit src/logger/transports.ts</li><li class="truncate">▸ npm run typecheck</li></ul>
+            <p class="flex items-center gap-3 text-xs text-muted"><span>depuis 52 min</span><span>486 k</span><span class="ml-auto font-mono">1,12 $</span></p>
+          </article>
+          <article class="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-3.5">
+            <div class="min-w-0"><p class="flex items-center gap-1.5 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">creneaux/packages/paiement</span></p><p class="mt-0.5 flex items-center gap-2 pl-5 text-[11px] text-muted"><span class="truncate font-mono">develop</span><span class="ml-auto shrink-0 tabular-nums">12 s</span></p></div>
+            <p class="font-medium leading-snug">Corriger l'arrondi des remboursements</p>
+            <ul class="flex flex-col gap-1 border-l-2 border-info/50 pl-2.5 font-mono text-[11px] text-muted"><li class="truncate text-ink">▸ yarn test --forceExit</li><li class="truncate">▸ Modifie src/remboursements/arrondi.ts</li><li class="truncate">« L'arrondi se fait ligne par ligne… »</li></ul>
+            <p class="flex items-center gap-3 text-xs text-muted"><span>depuis 38 min</span><span>94 k</span><span class="ml-auto font-mono">0,62 $</span></p>
+          </article>
+          </div>
+          <div class="relative flex min-h-0 flex-col gap-3 overflow-hidden rounded-card bg-surface-alt/50 p-3">
+            <span class="anno top-1 right-10">5</span>
+            <p class="flex items-center gap-2 px-1 font-medium text-muted"><span class="size-2 rounded-full bg-muted"></span>Inactives<span class="ml-auto font-mono text-xs">1</span></p>
+          <article class="flex flex-col gap-2 rounded-card border border-dashed border-line-strong p-3.5 text-muted">
+            <div class="min-w-0"><p class="flex items-center gap-1.5 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">outils-node</span></p><p class="mt-0.5 flex items-center gap-2 pl-5 text-[11px] text-muted"><span class="truncate font-mono">main</span><span class="ml-auto shrink-0 tabular-nums">47 min</span></p></div>
+            <p class="font-medium leading-snug">Mettre à jour les dépendances</p>
+            <p class="flex items-center gap-3 text-xs"><span>sans événement</span><span>18 k</span><span class="ml-auto font-mono">0,09 $</span></p>
+          </article>
+          <div class="mt-1 rounded-card border border-line bg-surface">
+            <p class="flex items-center border-b border-line px-3 py-2 text-xs"><b class="font-semibold">Terminées aujourd'hui</b><span class="ml-auto font-mono text-muted">8</span></p>
+            <div class="divide-y divide-line"><div class="flex items-center gap-2 px-3 py-1.5 text-xs"><span class="size-1.5 shrink-0 rounded-full bg-success"></span><div class="min-w-0 flex-1"><p class="truncate">Migrer la CI vers GitHub Actions</p><p class="font-mono text-[11px] text-muted tabular-nums">13:40 · 0,74 $</p></div></div><div class="flex items-center gap-2 px-3 py-1.5 text-xs"><span class="size-1.5 shrink-0 rounded-full bg-success"></span><div class="min-w-0 flex-1"><p class="truncate">Séparer les PR ouvertes et brouillons</p><p class="font-mono text-[11px] text-muted tabular-nums">12:05 · 0,31 $</p></div></div><div class="flex items-center gap-2 px-3 py-1.5 text-xs"><span class="size-1.5 shrink-0 rounded-full bg-success"></span><div class="min-w-0 flex-1"><p class="truncate">Revue du planning des terrains</p><p class="font-mono text-[11px] text-muted tabular-nums">11:22 · 0,52 $</p></div></div><div class="flex items-center gap-2 px-3 py-1.5 text-xs"><span class="size-1.5 shrink-0 rounded-full bg-success"></span><div class="min-w-0 flex-1"><p class="truncate">Réponses aux commentaires de la PR #27</p><p class="font-mono text-[11px] text-muted tabular-nums">10:48 · 0,12 $</p></div></div></div>
+            <p class="border-t border-line px-3 py-2 text-xs text-muted">+ 4 autres dans l'historique</p>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e1d-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="shell-mobile" data-active="ensemble" data-slot-title="Vue d'ensemble">
+          <div class="flex h-full flex-col">
+            <div class="relative flex gap-2 overflow-hidden px-4 pt-3 text-xs" data-clip-ok>
+              <span class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-control bg-warning-soft px-3 font-medium text-warning">T'attend · 2</span>
+              <span class="inline-flex h-9 shrink-0 items-center rounded-control border border-line px-3 text-muted">En cours · 2</span>
+              <span class="inline-flex h-9 shrink-0 items-center rounded-control border border-line px-3 text-muted">Inactives · 1</span>
+            </div>
+            <div class="relative mx-4 mt-3 flex items-center gap-2 text-xs text-muted"><span class="whitespace-nowrap">Regrouper par</span><span class="flex rounded-control bg-surface-alt p-0.5"><span class="px-3 py-1.5">Projet</span><span class="px-3 py-1.5">Groupe</span><span class="rounded-[5px] bg-surface font-medium text-ink shadow-card px-3 py-1.5">État</span></span><span class="ml-auto font-mono whitespace-nowrap">5,73 $</span><span class="anno -top-4 left-[232px]">4</span></div>
+            <div class="relative flex min-h-0 flex-1 flex-col gap-3 overflow-hidden px-4 pt-3" data-clip-ok>
+              <span class="anno top-1 right-1">3</span>
+              <article class="flex flex-col gap-2.5 rounded-card border border-warning/60 bg-surface p-4">
+                <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">maison/packages/budget · feat/categories</span><span class="ml-auto shrink-0">40 s</span></p>
+                <p class="font-medium">Ajouter les catégories au budget du foyer</p>
+                <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Autorisation demandée</p><p class="mt-0.5 font-mono text-xs">Bash · npm run db:migrate</p></div>
+                <div class="grid grid-cols-2 gap-2"><button type="button" class="btn btn-outline h-11"><i data-lucide="x" class="size-4"></i>Refuser</button><button type="button" class="btn btn-primary h-11"><i data-lucide="check" class="size-4"></i>Autoriser</button></div>
+              </article>
+              <article class="flex flex-col gap-2.5 rounded-card border border-warning/60 bg-surface p-4">
+                <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-3.5 shrink-0"></i><span class="truncate font-mono">creneaux/packages/notifications</span><span class="ml-auto shrink-0">6 min</span></p>
+                <p class="font-medium">Récapitulatif quotidien des réservations</p>
+                <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Tour terminé</p><p class="mt-0.5 text-xs">« Le récapitulatif est généré. Veux-tu que je lance les tests ? »</p></div>
+                <button type="button" class="btn btn-outline h-11"><i data-lucide="eye" class="size-4"></i>Voir la session</button>
+              </article>
+            </div>
+            <p class="relative flex items-center justify-center gap-1.5 pb-2 text-xs text-muted"><i data-lucide="chevrons-left-right" class="size-3.5"></i>Balaie pour changer de colonne<span class="anno top-1/2 right-4 -translate-y-1/2">2</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Les mêmes sessions qu'en <a href="#e1b" class="text-doc-accent hover:underline">E1b</a>, lues par état. Une carte change de colonne d'elle-même quand l'état de la session change (règle 2). Les terminées du jour sont en bas de la dernière colonne et renvoient à l'historique (<a href="#e3a" class="text-doc-accent hover:underline">E3a</a>) pour le reste ; les cartes d'une colonne sont triées par activité la plus récente.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Mini-fil : les trois dernières actions de l'agent, la plus récente en haut, pour voir s'il avance ou s'il tourne en rond. Sur mobile, un balayage horizontal passe d'une colonne à l'autre, en plus des puces d'état en haut.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>La colonne T'attend remplace le bandeau d'E1b : mêmes boutons et mêmes règles. « Autoriser » et « Refuser » n'existent que pour une autorisation demandée (règle 3) ; un tour terminé n'a que « Voir la session » (règle 4). Une carte entière ouvre le détail de la session (<a href="#e2b" class="text-doc-accent hover:underline">E2</a>).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>« Regrouper par » propose trois choix (projet, groupe, état) et garde le dernier d'une visite à l'autre (règle 6). Il n'y a pas de bande d'indicateurs ici : le coût du jour (estimé, règle 5) passe dans le sous-titre pour laisser la hauteur aux colonnes.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>Les terminées du jour restent sous la colonne Inactives, la plus calme.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : les colonnes deviennent des puces d'état défilantes en haut ; une seule colonne est affichée à la fois, en cartes, avec des boutons de 44 px. L'écran montre la colonne T'attend.</p>
+    </div>
+  </div>
+</section>

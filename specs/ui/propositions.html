@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="specs-ui-template" content="3.0.0">
+<!-- artifact : https://claude.ai/artifact/7DKDDdveJhUTwMntJNUxw9 -->
+<title>Propositions d’interface Bosco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Toutes les familles utilisées par les trois thèmes -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style type="text/tailwindcss">
+  /*
+   * Une proposition = une DISPOSITION (balisage propre : navigation, organisation, parcours)
+   *                 + un THÈME (jeu de tokens --t-* posé par [data-product-theme]).
+   * Les dispositions n'utilisent que les tokens : n'importe quel thème s'applique à n'importe quelle disposition.
+   * Une fois le thème choisi, recopier ses valeurs --t-* dans tokens.css (bloc @theme classique).
+   */
+  @theme inline {
+    --font-sans: var(--t-font-sans);
+    --font-display: var(--t-font-display);
+    --font-mono: var(--t-font-mono);
+    --color-canvas: var(--t-canvas);
+    --color-surface: var(--t-surface);
+    --color-surface-alt: var(--t-surface-alt);
+    --color-line: var(--t-line);
+    --color-line-strong: var(--t-line-strong);
+    --color-ink: var(--t-ink);
+    --color-muted: var(--t-muted);
+    --color-nav: var(--t-nav);
+    --color-nav-ink: var(--t-nav-ink);
+    --color-nav-muted: var(--t-nav-muted);
+    --color-nav-active: var(--t-nav-active);
+    --color-primary: var(--t-primary);
+    --color-primary-hover: var(--t-primary-hover);
+    --color-primary-soft: var(--t-primary-soft);
+    --color-on-primary: var(--t-on-primary);
+    --color-success: var(--t-success);
+    --color-success-soft: var(--t-success-soft);
+    --color-warning: var(--t-warning);
+    --color-warning-soft: var(--t-warning-soft);
+    --color-danger: var(--t-danger);
+    --color-danger-soft: var(--t-danger-soft);
+    --color-on-danger: var(--t-on-danger);
+    --color-info: var(--t-info);
+    --color-info-soft: var(--t-info-soft);
+    --radius-control: var(--t-radius-control);
+    --radius-card: var(--t-radius-card);
+    --spacing-control: var(--t-control);
+    --spacing-row: var(--t-row);
+    --shadow-card: var(--t-shadow-card);
+    --shadow-overlay: var(--t-shadow-overlay);
+  }
+
+  /* ----- Thème A : Atelier clair ----- */
+  :root, [data-product-theme="a"] {
+    --t-font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --t-font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --t-font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --t-canvas: #f3f6f5; --t-surface: #ffffff; --t-surface-alt: #ebf0ef; --t-line: #d9e1df; --t-line-strong: #7f8c88;
+    --t-ink: #142321; --t-muted: #52615d;
+    --t-nav: #ffffff; --t-nav-ink: #142321; --t-nav-muted: #52615d; --t-nav-active: #dfeeeb;
+    --t-primary: #0d6e66; --t-primary-hover: #0a5751; --t-primary-soft: #dfeeeb; --t-on-primary: #ffffff;
+    --t-success: #1f7a45; --t-success-soft: #e2f2e8; --t-warning: #8a5300; --t-warning-soft: #fcefd4;
+    --t-danger: #b42318; --t-danger-soft: #fce8e6; --t-on-danger: #ffffff; --t-info: #1d5ba3; --t-info-soft: #e4effb;
+    --t-radius-control: 0.375rem; --t-radius-card: 0.625rem; --t-control: 2.25rem; --t-row: 3rem;
+    --t-shadow-card: 0 1px 2px rgb(20 35 33 / 0.06); --t-shadow-overlay: 0 12px 32px rgb(20 35 33 / 0.18);
+  }
+  /* ----- Thème B : Veille de nuit ----- */
+  [data-product-theme="b"] {
+    --t-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --t-font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --t-font-mono: "Geist Mono", ui-monospace, monospace;
+    --t-canvas: #0f1216; --t-surface: #171b21; --t-surface-alt: #1f242c; --t-line: #2a303a; --t-line-strong: #646d7c;
+    --t-ink: #e6e9ee; --t-muted: #9da6b4;
+    --t-nav: #0f1216; --t-nav-ink: #e6e9ee; --t-nav-muted: #929bab; --t-nav-active: #222a35;
+    --t-primary: #7db8ff; --t-primary-hover: #a0cbff; --t-primary-soft: #172a40; --t-on-primary: #0b1a2c;
+    --t-success: #5fd08a; --t-success-soft: #13301f; --t-warning: #f4b860; --t-warning-soft: #352711;
+    --t-danger: #f58b84; --t-danger-soft: #3a1b1a; --t-on-danger: #2a0b0b; --t-info: #8ab4f8; --t-info-soft: #162740;
+    --t-radius-control: 0.5rem; --t-radius-card: 0.875rem; --t-control: 2.5rem; --t-row: 3.25rem;
+    --t-shadow-card: 0 0 #0000; --t-shadow-overlay: 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+  /* ----- Thème C : Plan technique ----- */
+  [data-product-theme="c"] {
+    --t-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --t-font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    --t-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --t-canvas: #f1f3f6; --t-surface: #ffffff; --t-surface-alt: #e8ebf0; --t-line: #d5dae2; --t-line-strong: #7c8595;
+    --t-ink: #11151c; --t-muted: #515a68;
+    --t-nav: #121826; --t-nav-ink: #f2f4f8; --t-nav-muted: #9ca5b7; --t-nav-active: #263149;
+    --t-primary: #2f56d6; --t-primary-hover: #2445b0; --t-primary-soft: #e6ecfc; --t-on-primary: #ffffff;
+    --t-success: #17794a; --t-success-soft: #e0f2e8; --t-warning: #8f5500; --t-warning-soft: #fbeed3;
+    --t-danger: #b3261e; --t-danger-soft: #fbe4e2; --t-on-danger: #ffffff; --t-info: #1f5fa8; --t-info-soft: #e3edfa;
+    --t-radius-control: 0.125rem; --t-radius-card: 0.25rem; --t-control: 2rem; --t-row: 2.25rem;
+    --t-shadow-card: 0 0 #0000; --t-shadow-overlay: 0 12px 32px rgb(17 21 28 / 0.25);
+  }
+
+  /* ===== Habillage du document : ne fait pas partie du produit, suit le thème clair/sombre ===== */
+  @theme inline {
+    --color-doc-bg: var(--doc-bg);
+    --color-doc-fg: var(--doc-fg);
+    --color-doc-muted: var(--doc-muted);
+    --color-doc-line: var(--doc-line);
+    --color-doc-card: var(--doc-card);
+    --color-doc-accent: var(--doc-accent);
+    --color-doc-new: var(--doc-new);
+    --color-doc-changed: var(--doc-changed);
+    --color-doc-gap: var(--doc-gap);
+    --font-doc: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  :root { --doc-bg: #f4f4f1; --doc-fg: #1c1c1a; --doc-muted: #62625b; --doc-line: #dcdcd5; --doc-card: #ffffff; --doc-accent: #4f46e5; --doc-new: #047857; --doc-changed: #a14c00; --doc-gap: #b42318; color-scheme: light; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --doc-bg: #151514; --doc-fg: #ececea; --doc-muted: #a3a39c; --doc-line: #33332f; --doc-card: #1e1e1c; --doc-accent: #a5b4fc; --doc-new: #6ee7b7; --doc-changed: #fbbf77; --doc-gap: #fda29b; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --doc-bg: #151514; --doc-fg: #ececea; --doc-muted: #a3a39c; --doc-line: #33332f; --doc-card: #1e1e1c; --doc-accent: #a5b4fc; --doc-new: #6ee7b7; --doc-changed: #fbbf77; --doc-gap: #fda29b; color-scheme: dark; }
+  @layer components {
+    [data-backdrop] .anno, [data-backdrop] [data-menu] { display: none; }
+    [data-backdrop] .next-step { --tw-ring-shadow: 0 0 #0000; --tw-ring-offset-shadow: 0 0 #0000; }
+  }
+  html body { margin: 0; background: var(--doc-bg); color: var(--doc-fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div id="page" class="mx-auto max-w-[1400px] px-4 pt-8 pb-24 sm:px-6">
+
+<header>
+  <p class="font-mono text-xs font-medium tracking-wider text-doc-accent uppercase">Bosco · Propositions d'interface · itération 1 · 6 nov. 2026</p>
+  <h1 class="mt-1 text-3xl font-semibold tracking-tight text-balance">Trois façons de surveiller tes sessions d'agents</h1>
+  <p class="mt-4 max-w-[75ch] text-doc-muted">Chaque proposition associe une <b class="text-doc-fg">disposition</b> (navigation, organisation de l'écran, manière de travailler) et un <b class="text-doc-fg">thème</b> (couleurs, typographie, formes). L'écran représentatif est la <b class="text-doc-fg">vue d'ensemble</b>, avec les mêmes six sessions partout. Les boutons « Thème » appliquent n'importe quel thème à n'importe quelle disposition.</p>
+  <div class="mt-6 grid items-start gap-4 md:grid-cols-2">
+    <section class="rounded-xl border border-doc-line bg-doc-card px-5 py-4">
+      <h2 class="text-base font-semibold">Ce qui a guidé les propositions</h2>
+      <ul class="mt-2 list-disc space-y-1 pl-5 text-[15px] text-doc-muted">
+        <li>Un seul utilisateur, sur son poste. L'outil reste ouvert dans un onglet à côté des terminaux, toute la journée.</li>
+        <li>Plusieurs sessions en parallèle, dans plusieurs dépôts : Claude Code (deux dossiers de configuration), plus des sessions sans terminal lancées par un worker.</li>
+        <li>Première question à laquelle répondre : <b class="text-doc-fg">quelle session attend ma réponse ?</b> Ensuite : où en sont les autres, et combien elles coûtent.</li>
+        <li>Pas de charte. Nom provisoire : « Bosco ».</li>
+      </ul>
+    </section>
+    <section class="rounded-xl border border-doc-line border-l-4 border-l-doc-accent bg-doc-card px-5 py-4">
+      <h2 class="text-base font-semibold">Pour choisir</h2>
+      <p class="mt-2 text-[15px] text-doc-muted">Réponds « A », « B » ou « C », ou combine : « disposition C avec le thème B ». Tu peux aussi garder une disposition et demander des retouches (« A, mais avec le fil d'activité de C »). La disposition choisie devient la coquille de toutes les maquettes ; le thème devient l'identité du produit. Les questions et l'inventaire des écrans sont dans <a href="#a-valider" class="text-doc-accent underline">À valider</a>.</p>
+    </section>
+  </div>
+</header>
+
+<section id="decision" class="mt-6 rounded-xl border border-doc-new/40 border-l-4 border-l-doc-new bg-doc-card px-5 py-4">
+  <h2 class="text-base font-semibold">Décision · 6 nov. 2026</h2>
+  <ul class="mt-2 list-disc space-y-1 pl-5 text-[15px] text-doc-muted">
+    <li><b class="text-doc-fg">Proposition A retenue</b> : disposition « Tour de contrôle » et thème « Atelier clair », figés dans l'identité et la coquille des specs.</li>
+    <li><b class="text-doc-fg">Repris de B</b> : les colonnes par état de session et le mini-fil des trois dernières actions, comme second regroupement de la vue d'ensemble (« Regrouper par : Dépôt | État »).</li>
+    <li><b class="text-doc-fg">Claude Code seulement</b> dans un premier temps : le filtre porte sur le profil (pro, perso, worker), et toutes les sessions ont un coût estimé.</li>
+    <li><b class="text-doc-fg">Bosco autonome</b> (7 nov.) : les décisions sont gérées dans Bosco ; intégrations : GitHub, Jira et Confluence.</li>
+    <li><b class="text-doc-fg">Question 2</b> : Bosco propose « Autoriser / Refuser » pour une autorisation demandée. <b class="text-doc-fg">Question 3</b> : mobile maquetté pour tous les écrans. <b class="text-doc-fg">Question 4</b> : sans réponse, « Bosco » reste le nom de travail.</li>
+  </ul>
+</section>
+
+<nav aria-label="Propositions" class="sticky top-[env(safe-area-inset-top,0px)] z-40 -mx-4 mt-6 flex flex-wrap gap-2 bg-doc-bg/95 px-4 py-2.5 backdrop-blur sm:-mx-6 sm:px-6">
+  <a href="#a" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 text-sm hover:border-doc-accent">A · Tour de contrôle</a>
+  <a href="#b" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 text-sm hover:border-doc-accent">B · Colonnes d'état</a>
+  <a href="#c" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 text-sm hover:border-doc-accent">C · Chronologie</a>
+  <a href="#comparatif" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 text-sm hover:border-doc-accent">Comparatif</a>
+  <a href="#a-valider" class="rounded-full border border-doc-accent bg-doc-card px-3 py-1 text-sm font-semibold text-doc-accent">À valider · <span data-count="#a-valider ol > li"></span></a>
+</nav>
+
+<!-- ================= PROPOSITION A ================= -->
+<section id="a" data-product-theme="a" class="mt-10 scroll-mt-16">
+  <h2 class="flex items-baseline gap-2.5 text-2xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">A</span>Tour de contrôle : barre latérale, bandeau d'attente, tableau par dépôt</h2>
+  <div class="mt-2 grid max-w-[110ch] gap-x-8 gap-y-1 text-[15px] text-doc-muted md:grid-cols-2">
+    <p><b class="text-doc-fg">Disposition</b> : barre latérale avec dépôts et profils comme filtres permanents. En tête, un bandeau réunit les sessions qui t'attendent, avec leur question. Dessous, toutes les sessions ouvertes dans un tableau groupé par dépôt.</p>
+    <p><b class="text-doc-fg">Thème</b> : clair, neutres légèrement verts, vert d'eau réservé aux actions, Instrument Sans et JetBrains Mono, densité standard. <b class="text-doc-fg">À choisir si</b> tu veux tout voir d'un coup et comparer les sessions ligne à ligne.</p>
+  </div>
+  <div class="mt-4" data-use="theme-picker"></div>
+  <div class="mt-4 grid gap-4 lg:grid-cols-2" data-use="identity"></div>
+  <p class="mt-6 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card"><div class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="desktop-a" data-frame="a-desktop"></div></div>
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0"><p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p><div class="overflow-x-auto p-2"><div class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-a" data-frame="a-mobile"></div></div></div>
+    <div class="grid content-start gap-5 text-[15px] text-doc-muted sm:grid-cols-2">
+      <div><h3 class="font-semibold text-doc-fg">Points forts</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>La question de chaque session en attente se lit sans l'ouvrir.</li><li>Le tableau compare branche, dernière action et coût sur une ligne.</li><li>Les filtres par dépôt et par profil restent visibles en permanence.</li></ul></div>
+      <div><h3 class="font-semibold text-doc-fg">Points de vigilance</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>Disposition la plus classique des trois : peu d'information sur le rythme des sessions.</li><li>Suivre une session en direct demande d'ouvrir son détail.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROPOSITION B ================= -->
+<section id="b" data-product-theme="b" class="mt-16 scroll-mt-16">
+  <h2 class="flex items-baseline gap-2.5 text-2xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">B</span>Colonnes d'état : navigation haute, une colonne par état de session</h2>
+  <div class="mt-2 grid max-w-[110ch] gap-x-8 gap-y-1 text-[15px] text-doc-muted md:grid-cols-2">
+    <p><b class="text-doc-fg">Disposition</b> : les sessions sont rangées dans quatre colonnes, « T'attend », « En cours », « À relire », « Inactives ». Une session change de colonne d'elle-même quand son état change. Chaque carte montre les trois dernières actions de l'agent.</p>
+    <p><b class="text-doc-fg">Thème</b> : sombre, bleu ciel pour les actions et ambre pour l'attente, Geist et Geist Mono, cartes arrondies et aérées, sans ombre. <b class="text-doc-fg">À choisir si</b> l'onglet reste ouvert sur un second écran et que tu veux voir de loin ce qui bouge.</p>
+  </div>
+  <div class="mt-4" data-use="theme-picker"></div>
+  <div class="mt-4 grid gap-4 lg:grid-cols-2" data-use="identity"></div>
+  <p class="mt-6 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card"><div class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="desktop-b" data-frame="b-desktop"></div></div>
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0"><p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p><div class="overflow-x-auto p-2"><div class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-b" data-frame="b-mobile"></div></div></div>
+    <div class="grid content-start gap-5 text-[15px] text-doc-muted sm:grid-cols-2">
+      <div><h3 class="font-semibold text-doc-fg">Points forts</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>L'état se lit à la position de la carte, même de loin.</li><li>Le mini-fil d'actions montre si un agent avance ou tourne en rond.</li><li>Le même modèle de carte sert sur desktop et sur mobile.</li></ul></div>
+      <div><h3 class="font-semibold text-doc-fg">Points de vigilance</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>Au-delà d'une dizaine de sessions ouvertes, les colonnes défilent.</li><li>Le dépôt n'est plus un regroupement, seulement une mention sur la carte.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROPOSITION C ================= -->
+<section id="c" data-product-theme="c" class="mt-16 scroll-mt-16">
+  <h2 class="flex items-baseline gap-2.5 text-2xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">C</span>Chronologie : rail, une piste d'activité par session, détail à droite</h2>
+  <div class="mt-2 grid max-w-[110ch] gap-x-8 gap-y-1 text-[15px] text-doc-muted md:grid-cols-2">
+    <p><b class="text-doc-fg">Disposition</b> : chaque session est une piste sur les 60 dernières minutes. Chaque action de l'agent y laisse un trait, chaque message de ta part un point, et les attentes sont des plages ambrées. La session sélectionnée s'ouvre à droite avec son fil en direct.</p>
+    <p><b class="text-doc-fg">Thème</b> : clair avec rail sombre, bleu franc, IBM Plex Sans et Plex Mono, angles presque droits, densité compacte. <b class="text-doc-fg">À choisir si</b> tu veux sentir le rythme de chaque agent et passer d'une session à l'autre sans changer d'écran.</p>
+  </div>
+  <div class="mt-4" data-use="theme-picker"></div>
+  <div class="mt-4 grid gap-4 lg:grid-cols-2" data-use="identity"></div>
+  <p class="mt-6 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card"><div class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="desktop-c" data-frame="c-desktop"></div></div>
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0"><p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p><div class="overflow-x-auto p-2"><div class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-c" data-frame="c-mobile"></div></div></div>
+    <div class="grid content-start gap-5 text-[15px] text-doc-muted sm:grid-cols-2">
+      <div><h3 class="font-semibold text-doc-fg">Points forts</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>Une session bloquée ou silencieuse se voit à sa piste vide.</li><li>Le détail reste ouvert : on enchaîne les sessions au clavier.</li><li>Proposition née du domaine : aucun outil générique ne montre les sessions ainsi.</li></ul></div>
+      <div><h3 class="font-semibold text-doc-fg">Points de vigilance</h3><ul class="mt-1 list-disc space-y-1 pl-5"><li>La lecture des pistes s'apprend, et la légende doit rester visible.</li><li>Le coût et la branche sont relégués au panneau de détail.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARATIF ================= -->
+<section id="comparatif" class="mt-16 scroll-mt-16">
+  <h2 class="text-xl font-semibold">Comparatif</h2>
+  <div class="mt-3 overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <table class="w-full min-w-[760px] text-left text-[15px]">
+      <thead class="border-b border-doc-line text-sm text-doc-muted"><tr><th class="px-4 py-2 font-medium"></th><th class="px-4 py-2 font-medium">A · Tour de contrôle</th><th class="px-4 py-2 font-medium">B · Colonnes d'état</th><th class="px-4 py-2 font-medium">C · Chronologie</th></tr></thead>
+      <tbody class="divide-y divide-doc-line">
+        <tr><th colspan="4" class="bg-doc-bg/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-doc-muted uppercase">Disposition</th></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Navigation</th><td class="px-4 py-2.5">Barre latérale + filtres dépôts et profils</td><td class="px-4 py-2.5">Barre haute + filtre de profil</td><td class="px-4 py-2.5">Rail d'icônes</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Organisation</th><td class="px-4 py-2.5">Bandeau d'attente + tableau groupé par dépôt</td><td class="px-4 py-2.5">Quatre colonnes d'état</td><td class="px-4 py-2.5">Pistes d'activité + détail côte à côte</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Point focal</th><td class="px-4 py-2.5">Bandeau « 2 sessions attendent ta réponse »</td><td class="px-4 py-2.5">Colonne « T'attend »</td><td class="px-4 py-2.5">Plages ambrées + question dans le détail</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Usage favorisé</th><td class="px-4 py-2.5">Tout voir, comparer</td><td class="px-4 py-2.5">Surveiller de loin</td><td class="px-4 py-2.5">Suivre le rythme, enchaîner</td></tr>
+        <tr><th colspan="4" class="bg-doc-bg/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-doc-muted uppercase">Thème</th></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Palette</th><td class="px-4 py-2.5">Clair, vert d'eau</td><td class="px-4 py-2.5">Sombre, bleu ciel et ambre</td><td class="px-4 py-2.5">Clair, rail sombre, bleu franc</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Typographie</th><td class="px-4 py-2.5">Instrument Sans + JetBrains Mono</td><td class="px-4 py-2.5">Geist + Geist Mono</td><td class="px-4 py-2.5">IBM Plex Sans + Plex Mono</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Formes, densité</th><td class="px-4 py-2.5">Rayons 6 / 10 px, lignes 48 px</td><td class="px-4 py-2.5">Rayons 8 / 14 px, lignes 52 px</td><td class="px-4 py-2.5">Rayons 2 / 4 px, lignes 36 px</td></tr>
+        <tr><th class="px-4 py-2.5 font-medium">Relief</th><td class="px-4 py-2.5">Bordures + ombre légère</td><td class="px-4 py-2.5">Aplats, bordures discrètes</td><td class="px-4 py-2.5">Bordures seules</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= À VALIDER ================= -->
+<section id="a-valider" class="mt-16 scroll-mt-16">
+  <h2 class="flex items-baseline gap-2.5 text-xl font-semibold">À valider · tranché le 6 nov. 2026 (voir la décision en tête)<span class="rounded-full bg-doc-accent px-2 py-0.5 text-xs font-semibold text-doc-card"><span data-count="#a-valider ol > li"></span> décisions</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Une seule réponse suffit pour tout : la proposition retenue, l'inventaire des écrans et les questions ci-dessous.</p>
+  <div class="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div class="overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+      <table class="w-full min-w-[560px] text-left text-[15px]">
+        <thead class="border-b border-doc-line text-sm text-doc-muted"><tr><th class="px-4 py-2 font-medium">ID</th><th class="px-4 py-2 font-medium">Écran</th><th class="px-4 py-2 font-medium">Objectif</th><th class="px-4 py-2 font-medium">États distincts</th></tr></thead>
+        <tbody class="divide-y divide-doc-line">
+          <tr><th colspan="4" class="bg-doc-bg/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-doc-muted uppercase">Lot 1 · Sessions (V0 et V1 du compte rendu)</th></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E1</td><td class="px-4 py-2.5">Vue d'ensemble</td><td class="px-4 py-2.5 text-doc-muted">Voir qui t'attend et où en sont les autres</td><td class="px-4 py-2.5 text-doc-muted">premier lancement sans source (E1a), standard (E1b), filtrée par dépôt (E1c)</td></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E2</td><td class="px-4 py-2.5">Détail d'une session</td><td class="px-4 py-2.5 text-doc-muted">Suivre en direct, comprendre, reprendre</td><td class="px-4 py-2.5 text-doc-muted">en cours (E2a), t'attend (E2b), terminée avec usage et diff (E2c)</td></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E3</td><td class="px-4 py-2.5">Historique</td><td class="px-4 py-2.5 text-doc-muted">Retrouver une session passée, mesurer les coûts</td><td class="px-4 py-2.5 text-doc-muted">recherche et liste (E3a), coûts par jour et par dépôt (E3b)</td></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E4</td><td class="px-4 py-2.5">Sources</td><td class="px-4 py-2.5 text-doc-muted">Choisir ce qui est surveillé, vérifier que ça remonte</td><td class="px-4 py-2.5 text-doc-muted">dossiers et agents (E4a), installation du suivi en direct (E4b)</td></tr>
+          <tr><th colspan="4" class="bg-doc-bg/60 px-4 py-1.5 text-xs font-semibold tracking-wide text-doc-muted uppercase">Lot 2 · Tâches (V2)</th></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E5</td><td class="px-4 py-2.5">File de tâches</td><td class="px-4 py-2.5 text-doc-muted">Préparer du travail pour un agent, voir ce qui attend</td><td class="px-4 py-2.5 text-doc-muted">vide (E5a), avec dépendances (E5b)</td></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E6</td><td class="px-4 py-2.5">Nouvelle tâche</td><td class="px-4 py-2.5 text-doc-muted">Décrire, choisir l'agent et le mode, fixer un budget</td><td class="px-4 py-2.5 text-doc-muted">formulaire (E6a), erreurs (E6b)</td></tr>
+          <tr><td class="px-4 py-2.5 font-mono text-sm">E7</td><td class="px-4 py-2.5">Revue d'une tâche</td><td class="px-4 py-2.5 text-doc-muted">Lire le compte rendu et le diff, valider ou rejeter</td><td class="px-4 py-2.5 text-doc-muted">à relire (E7a), rejet avec motif (E7b)</td></tr>
+        </tbody>
+      </table>
+      <p class="border-t border-doc-line px-4 py-2.5 text-sm text-doc-muted"><b class="text-doc-fg">Parcours</b> : répondre à une session E1 → E2b → terminal · relire une session E1 → E2c · premier lancement E1a → E4a → E4b → E1b · confier une tâche E5 → E6 → E5 → E7</p>
+    </div>
+    <ol class="flex flex-col gap-3 text-[15px]">
+      <li class="rounded-xl border border-doc-line bg-doc-card px-4 py-3"><b class="font-semibold">1. Quelle proposition ?</b><p class="mt-1 text-doc-muted">A, B, C, ou une combinaison (« disposition C, thème B »).</p></li>
+      <li class="rounded-xl border border-doc-line bg-doc-card px-4 py-3"><b class="font-semibold">2. Répondre depuis Bosco ?</b><p class="mt-1 text-doc-muted">Quand une session demande une autorisation, Bosco peut seulement la montrer et copier la commande pour y revenir, ou proposer « Autoriser / Refuser ». Hypothèse retenue : seulement la montrer en V1, la réponse se donne dans le terminal.</p></li>
+      <li class="rounded-xl border border-doc-line bg-doc-card px-4 py-3"><b class="font-semibold">3. Portée mobile</b><p class="mt-1 text-doc-muted">Bosco tourne sur ton poste. Hypothèse retenue : mobile maquetté pour E1 et E2 seulement (consulter, savoir qui attend), les autres écrans en desktop.</p></li>
+      <li class="rounded-xl border border-doc-line bg-doc-card px-4 py-3"><b class="font-semibold">4. Nom et lot 2</b><p class="mt-1 text-doc-muted">On garde « Bosco » comme nom de travail ? Hypothèse retenue : oui, et le lot 2 (tâches) se spécifie après validation du lot 1.</p></li>
+    </ol>
+  </div>
+</section>
+
+</div>
+
+<!-- ================= BLOCS DU DOCUMENT ================= -->
+<template id="tpl-theme-picker">
+  <div class="flex flex-wrap items-center gap-2 text-sm">
+    <span class="text-doc-muted">Essayer cette disposition avec le thème :</span>
+    <button type="button" data-choice="a" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 aria-pressed:border-doc-accent aria-pressed:font-semibold aria-pressed:text-doc-accent">A · Atelier clair</button>
+    <button type="button" data-choice="b" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 aria-pressed:border-doc-accent aria-pressed:font-semibold aria-pressed:text-doc-accent">B · Veille de nuit</button>
+    <button type="button" data-choice="c" class="rounded-full border border-doc-line bg-doc-card px-3 py-1 aria-pressed:border-doc-accent aria-pressed:font-semibold aria-pressed:text-doc-accent">C · Plan technique</button>
+  </div>
+</template>
+
+<template id="tpl-identity">
+  <div class="rounded-xl border border-doc-line bg-doc-card p-5">
+    <p class="text-sm font-medium text-doc-muted">Palette</p>
+    <div class="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-8">
+      <div><div class="h-12 rounded-lg border border-doc-line bg-primary"></div><p class="mt-1 text-xs font-medium">primary</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-primary"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-primary-soft"></div><p class="mt-1 text-xs font-medium">soft</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-primary-soft"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-ink"></div><p class="mt-1 text-xs font-medium">ink</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-ink"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-muted"></div><p class="mt-1 text-xs font-medium">muted</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-muted"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-canvas"></div><p class="mt-1 text-xs font-medium">canvas</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-canvas"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-surface"></div><p class="mt-1 text-xs font-medium">surface</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-surface"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-nav"></div><p class="mt-1 text-xs font-medium">nav</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-nav"></p></div>
+      <div><div class="h-12 rounded-lg border border-doc-line bg-line-strong"></div><p class="mt-1 text-xs font-medium">line</p><p class="font-mono text-[11px] text-doc-muted" data-value="--t-line-strong"></p></div>
+    </div>
+    <div class="mt-3 grid grid-cols-4 gap-3">
+      <div class="flex items-center gap-2"><span class="size-5 rounded-full border border-doc-line bg-success"></span><span class="font-mono text-[11px] text-doc-muted" data-value="--t-success"></span></div>
+      <div class="flex items-center gap-2"><span class="size-5 rounded-full border border-doc-line bg-warning"></span><span class="font-mono text-[11px] text-doc-muted" data-value="--t-warning"></span></div>
+      <div class="flex items-center gap-2"><span class="size-5 rounded-full border border-doc-line bg-danger"></span><span class="font-mono text-[11px] text-doc-muted" data-value="--t-danger"></span></div>
+      <div class="flex items-center gap-2"><span class="size-5 rounded-full border border-doc-line bg-info"></span><span class="font-mono text-[11px] text-doc-muted" data-value="--t-info"></span></div>
+    </div>
+    <p class="mt-5 text-xs text-doc-muted">Titres et texte · <span class="font-mono" data-value="--t-font-sans"></span> — Références · <span class="font-mono" data-value="--t-font-mono"></span></p>
+    <p class="mt-1 font-display text-2xl font-semibold">Autorisation demandée</p>
+    <p class="mt-1 font-sans text-sm">La session « Budget du foyer » attend ta réponse depuis 40 secondes.</p>
+    <p class="mt-1 font-mono text-sm tabular-nums text-doc-muted">creneaux · bosco · 212 k tokens · 1,84 $</p>
+  </div>
+  <div class="flex flex-col gap-4 rounded-xl border border-doc-line bg-canvas p-5 font-sans text-sm text-ink">
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" class="inline-flex h-control items-center gap-2 rounded-control bg-primary px-4 font-medium text-on-primary"><i data-lucide="square-terminal" class="size-4"></i>Ouvrir</button>
+      <button type="button" class="inline-flex h-control items-center gap-2 rounded-control border border-line-strong bg-surface px-4 font-medium"><i data-lucide="copy" class="size-4"></i>Copier la reprise</button>
+      <button type="button" class="inline-flex h-control items-center gap-2 rounded-control px-3 font-medium text-muted">Masquer</button>
+      <button type="button" class="inline-flex h-control items-center gap-2 rounded-control bg-danger px-4 font-medium text-on-danger">Arrêter</button>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <div><p class="mb-1 text-xs font-medium text-muted">Rechercher</p><div class="flex h-control items-center gap-2 rounded-control border border-line-strong bg-surface px-3"><i data-lucide="search" class="size-4 text-muted"></i>arrondi remboursements</div></div>
+      <div><p class="mb-1 text-xs font-medium text-muted">Agent</p><div class="flex h-control items-center justify-between rounded-control border border-line-strong bg-surface px-3">Tous les profils<i data-lucide="chevron-down" class="size-4 text-muted"></i></div></div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"><span class="size-1.5 rounded-full bg-warning"></span>T'attend</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-2 py-0.5 text-xs font-medium text-info"><span class="size-1.5 animate-pulse rounded-full bg-info"></span>En cours</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-surface-alt px-2 py-0.5 text-xs font-medium text-muted"><span class="size-1.5 rounded-full bg-muted"></span>Inactive</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2 py-0.5 text-xs font-medium text-success"><span class="size-1.5 rounded-full bg-success"></span>Terminée</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-danger-soft px-2 py-0.5 text-xs font-medium text-danger"><span class="size-1.5 rounded-full bg-danger"></span>En échec</span>
+    </div>
+  </div>
+</template>
+
+<!-- ================= DISPOSITION A : barre latérale, bandeau d'attente, tableau par dépôt ================= -->
+<template id="tpl-desktop-a">
+  <div class="absolute inset-0 flex">
+    <aside class="flex w-60 shrink-0 flex-col border-r border-line bg-nav px-3 py-4 text-nav-muted">
+      <div class="flex items-center gap-2 px-2 pb-5"><span class="grid size-7 place-items-center rounded-control bg-primary text-on-primary" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="font-display text-[15px] font-semibold text-nav-ink">Bosco</span><span class="ml-auto rounded border border-line px-1.5 font-mono text-[10px]">local</span></div>
+      <nav class="flex flex-col gap-0.5">
+        <a class="flex h-9 items-center gap-3 rounded-control bg-nav-active px-2.5 font-medium text-nav-ink"><i data-lucide="layout-dashboard" class="size-4"></i>Vue d'ensemble<span class="ml-auto font-mono text-xs">6</span></a>
+        <a class="flex h-9 items-center gap-3 rounded-control px-2.5"><i data-lucide="history" class="size-4"></i>Historique</a>
+        <a class="flex h-9 items-center gap-3 rounded-control px-2.5"><i data-lucide="list-todo" class="size-4"></i>Tâches</a>
+        <a class="flex h-9 items-center gap-3 rounded-control px-2.5"><i data-lucide="radar" class="size-4"></i>Sources</a>
+      </nav>
+      <p class="mt-6 px-2.5 text-[11px] font-semibold tracking-wider uppercase">Dépôts</p>
+      <nav class="mt-1.5 flex flex-col gap-0.5">
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="folder-git-2" class="size-4"></i>creneaux<span class="ml-auto flex items-center gap-1.5 font-mono text-xs"><span class="size-1.5 rounded-full bg-warning"></span>2</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="folder-git-2" class="size-4"></i>sejours<span class="ml-auto font-mono text-xs">1</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="folder-git-2" class="size-4"></i>maison<span class="ml-auto flex items-center gap-1.5 font-mono text-xs"><span class="size-1.5 rounded-full bg-warning"></span>1</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="folder-git-2" class="size-4"></i>outils-node<span class="ml-auto font-mono text-xs">1</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="folder-git-2" class="size-4"></i>api-tarifs<span class="ml-auto font-mono text-xs">1</span></a>
+      </nav>
+      <p class="mt-6 px-2.5 text-[11px] font-semibold tracking-wider uppercase">Profils Claude Code</p>
+      <nav class="mt-1.5 flex flex-col gap-0.5">
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="square-terminal" class="size-4"></i>pro<span class="ml-auto font-mono text-xs">4</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="square-terminal" class="size-4"></i>perso<span class="ml-auto font-mono text-xs">1</span></a>
+        <a class="flex h-8 items-center gap-3 rounded-control px-2.5"><i data-lucide="bot" class="size-4"></i>worker<span class="ml-auto font-mono text-xs">1</span></a>
+      </nav>
+      <div class="mt-auto border-t border-line px-2 pt-3 text-xs leading-relaxed"><p class="flex items-center gap-2 font-medium text-nav-ink"><span class="size-2 rounded-full bg-success"></span>3 sources surveillées</p><p>Suivi en direct actif · dernier signal il y a 3 s</p></div>
+    </aside>
+    <main class="flex min-w-0 flex-1 flex-col px-8 pt-6">
+      <div class="flex items-end gap-3">
+        <div><p class="text-xs text-muted">Poste local · jeudi 6 novembre</p><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Vue d'ensemble</h1></div>
+        <div class="ml-auto flex h-control w-64 items-center gap-2 rounded-control border border-line bg-surface px-3 whitespace-nowrap text-muted"><i data-lucide="search" class="size-4 shrink-0"></i><span class="truncate">Rechercher une session</span><kbd class="ml-auto rounded border border-line px-1.5 font-mono text-[10px]">/</kbd></div>
+        <span class="inline-flex h-control items-center gap-1.5 rounded-control border border-line bg-surface px-3 text-muted"><i data-lucide="eye-off" class="size-4"></i>Masquer les inactives</span>
+      </div>
+      <div class="mt-5 overflow-hidden rounded-card border border-warning/50 bg-surface shadow-card">
+        <div class="flex items-center gap-2 bg-warning-soft px-4 py-2.5 text-warning"><i data-lucide="hand" class="size-4"></i><b class="font-semibold">2 sessions attendent ta réponse</b><span class="ml-auto text-xs">la plus ancienne depuis 6 min</span></div>
+        <div class="divide-y divide-line">
+          <div class="flex items-center gap-4 px-4 py-3">
+            <span class="grid size-7 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span>
+            <div class="w-72 min-w-0"><p class="truncate font-medium">Ajouter les catégories au budget du foyer</p><p class="truncate font-mono text-xs text-muted">maison/packages/budget · feat/categories</p></div>
+            <div class="min-w-0 flex-1"><p class="text-xs text-muted">Autorisation demandée</p><p class="truncate"><span class="font-medium">Bash</span> <code class="rounded bg-surface-alt px-1.5 py-0.5 font-mono text-xs">npm run db:migrate</code></p></div>
+            <span class="w-14 text-right text-xs text-muted tabular-nums">40 s</span>
+            <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-xs font-medium"><i data-lucide="copy" class="size-3.5"></i>Copier la reprise</button>
+            <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-control bg-primary px-3 text-xs font-medium text-on-primary"><i data-lucide="square-terminal" class="size-3.5"></i>Ouvrir</button>
+          </div>
+          <div class="flex items-center gap-4 px-4 py-3">
+            <span class="grid size-7 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span>
+            <div class="w-72 min-w-0"><p class="truncate font-medium">Récapitulatif quotidien des réservations</p><p class="truncate font-mono text-xs text-muted">creneaux/packages/notifications · feat/recap</p></div>
+            <div class="min-w-0 flex-1"><p class="text-xs text-muted">Tour terminé, question posée</p><p class="truncate">« Le récapitulatif est généré. Veux-tu que je lance les tests ? »</p></div>
+            <span class="w-14 text-right text-xs text-muted tabular-nums">6 min</span>
+            <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-xs font-medium"><i data-lucide="copy" class="size-3.5"></i>Copier la reprise</button>
+            <button type="button" class="inline-flex h-8 items-center gap-1.5 rounded-control bg-primary px-3 text-xs font-medium text-on-primary"><i data-lucide="square-terminal" class="size-3.5"></i>Ouvrir</button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 grid grid-cols-5 divide-x divide-line rounded-card border border-line bg-surface shadow-card">
+        <div class="px-4 py-2.5"><p class="text-xs text-muted">En cours</p><p class="mt-0.5 flex items-baseline gap-2"><span class="font-display text-xl font-semibold tabular-nums">2</span><span class="size-1.5 animate-pulse rounded-full bg-info"></span></p></div>
+        <div class="px-4 py-2.5"><p class="text-xs text-muted">À relire</p><p class="mt-0.5 font-display text-xl font-semibold tabular-nums">1</p></div>
+        <div class="px-4 py-2.5"><p class="text-xs text-muted">Inactives</p><p class="mt-0.5 flex items-baseline gap-2"><span class="font-display text-xl font-semibold tabular-nums">1</span><span class="text-xs text-muted">depuis 47 min</span></p></div>
+        <div class="px-4 py-2.5"><p class="text-xs text-muted">Sessions aujourd'hui</p><p class="mt-0.5 flex items-baseline gap-2"><span class="font-display text-xl font-semibold tabular-nums">14</span><span class="text-xs text-muted">8 terminées</span></p></div>
+        <div class="px-4 py-2.5"><p class="text-xs text-muted">Coût du jour</p><p class="mt-0.5 flex items-baseline gap-2"><span class="font-display text-xl font-semibold tabular-nums">6,14 $</span><span class="text-xs text-muted">estimé</span></p></div>
+      </div>
+      <div class="mt-4 min-h-0 flex-1 overflow-hidden rounded-t-card border border-b-0 border-line bg-surface shadow-card" data-clip-ok>
+        <table class="w-full table-fixed border-collapse text-left whitespace-nowrap">
+          <thead class="text-xs text-muted"><tr class="h-9 border-b border-line"><th class="w-28 pl-4 font-medium">État</th><th class="font-medium">Session</th><th class="w-32 font-medium">Branche</th><th class="w-52 font-medium">Dernière action</th><th class="w-32 font-medium">Coût · tokens</th><th class="w-16 pr-4 text-right font-medium">Activité</th></tr></thead>
+          <tbody>
+            <tr class="h-8 border-b border-line bg-surface-alt/60 text-xs text-muted"><td colspan="6" class="pl-4"><span class="flex items-center gap-2"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">creneaux</b>2 sessions</span></td></tr>
+            <tr class="h-row border-b border-line"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-2 py-0.5 text-xs font-medium text-info"><span class="size-1.5 animate-pulse rounded-full bg-info"></span>En cours</span></td><td><span class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Corriger l'arrondi des remboursements</span></span></td><td class="font-mono text-xs text-muted">develop</td><td class="truncate pr-3 text-muted">Bash · yarn test --forceExit</td><td class="font-mono text-xs tabular-nums">0,62 $ · 94 k</td><td class="pr-4 text-right text-xs text-muted tabular-nums">12 s</td></tr>
+            <tr class="h-row border-b border-line"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"><span class="size-1.5 rounded-full bg-warning"></span>T'attend</span></td><td><span class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Récapitulatif quotidien des réservations</span></span></td><td class="font-mono text-xs text-muted">feat/recap</td><td class="truncate pr-3 text-muted">Question : lancer les tests ?</td><td class="font-mono text-xs tabular-nums">0,38 $ · 151 k</td><td class="pr-4 text-right text-xs text-muted tabular-nums">6 min</td></tr>
+            <tr class="h-8 border-b border-line bg-surface-alt/60 text-xs text-muted"><td colspan="6" class="pl-4"><span class="flex items-center gap-2"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">sejours</b>1 session</span></td></tr>
+            <tr class="h-row border-b border-line"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-info-soft px-2 py-0.5 text-xs font-medium text-info"><span class="size-1.5 animate-pulse rounded-full bg-info"></span>En cours</span></td><td><span class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Migrer le logger vers OpenTelemetry</span></span></td><td class="font-mono text-xs text-muted">feat/logger-otel</td><td class="truncate pr-3 text-muted">Modifie src/logger/index.ts</td><td class="font-mono text-xs tabular-nums">1,12 $ · 486 k</td><td class="pr-4 text-right text-xs text-muted tabular-nums">3 s</td></tr>
+            <tr class="h-8 border-b border-line bg-surface-alt/60 text-xs text-muted"><td colspan="6" class="pl-4"><span class="flex items-center gap-2"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">maison</b>1 session</span></td></tr>
+            <tr class="h-row border-b border-line bg-primary-soft/40"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning"><span class="size-1.5 rounded-full bg-warning"></span>T'attend</span></td><td><span class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Ajouter les catégories au budget du foyer</span><span class="shrink-0 rounded border border-line px-1 font-mono text-[10px] text-muted">perso</span></span></td><td class="truncate font-mono text-xs text-muted">feat/categories</td><td class="truncate pr-3 text-muted">Bash · npm run db:migrate</td><td class="font-mono text-xs tabular-nums">1,84 $ · 212 k</td><td class="pr-4 text-right text-xs text-muted tabular-nums">40 s</td></tr>
+            <tr class="h-8 border-b border-line bg-surface-alt/60 text-xs text-muted"><td colspan="6" class="pl-4"><span class="flex items-center gap-2"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">outils-node</b>1 session</span></td></tr>
+            <tr class="h-row border-b border-line text-muted"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-surface-alt px-2 py-0.5 text-xs font-medium text-muted"><span class="size-1.5 rounded-full bg-muted"></span>Inactive</span></td><td><span class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate">Mettre à jour les dépendances</span></span></td><td class="font-mono text-xs">main</td><td class="truncate pr-3">Aucun événement depuis 47 min</td><td class="font-mono text-xs tabular-nums">0,09 $ · 18 k</td><td class="pr-4 text-right text-xs tabular-nums">47 min</td></tr>
+            <tr class="h-8 border-b border-line bg-surface-alt/60 text-xs text-muted"><td colspan="6" class="pl-4"><span class="flex items-center gap-2"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">api-tarifs</b>1 session</span></td></tr>
+            <tr class="h-row border-b border-line"><td class="pl-4"><span class="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2 py-0.5 text-xs font-medium text-primary"><span class="size-1.5 rounded-full bg-primary"></span>À relire</span></td><td><span class="flex items-center gap-2"><i data-lucide="bot" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Ajouter les créneaux de nuit à la grille de tarifs</span></span></td><td class="truncate font-mono text-xs text-muted">bosco/t-12-nuit</td><td class="truncate pr-3 text-muted">2 fichiers · <span class="text-success">+38</span> <span class="text-danger">−4</span> · tests verts</td><td class="font-mono text-xs tabular-nums">0,41 $ · 61 k</td><td class="pr-4 text-right text-xs text-muted tabular-nums">18 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</template>
+
+<template id="tpl-mobile-a">
+  <div class="absolute inset-0 flex flex-col">
+    <header class="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-nav px-4 text-nav-ink"><span class="grid size-7 place-items-center rounded-control bg-primary text-on-primary" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="font-display text-base font-semibold">Vue d'ensemble</span><i data-lucide="search" class="ml-auto size-5 text-nav-muted"></i><i data-lucide="sliders-horizontal" class="size-5 text-nav-muted"></i></header>
+    <div class="min-h-0 flex-1 overflow-hidden" data-clip-ok>
+      <div class="m-3 overflow-hidden rounded-card border border-warning/50 bg-surface">
+        <p class="flex items-center gap-2 bg-warning-soft px-3 py-2 font-semibold text-warning"><i data-lucide="hand" class="size-4"></i>2 sessions t'attendent</p>
+        <div class="divide-y divide-line">
+          <div class="px-3 py-2.5"><p class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Budget du foyer</span><span class="ml-auto text-xs text-muted">40 s</span></p><p class="mt-1 truncate text-xs text-muted">Autorisation · Bash npm run db:migrate</p></div>
+          <div class="px-3 py-2.5"><p class="flex items-center gap-2"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-medium">Récapitulatif des réservations</span><span class="ml-auto text-xs text-muted">6 min</span></p><p class="mt-1 truncate text-xs text-muted">« Veux-tu que je lance les tests ? »</p></div>
+        </div>
+      </div>
+      <div class="mx-3 grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-surface text-center">
+        <div class="py-2"><p class="font-display text-lg font-semibold tabular-nums">2</p><p class="text-[11px] text-muted">En cours</p></div>
+        <div class="py-2"><p class="font-display text-lg font-semibold tabular-nums">1</p><p class="text-[11px] text-muted">À relire</p></div>
+        <div class="py-2"><p class="font-display text-lg font-semibold tabular-nums">6,14 $</p><p class="text-[11px] text-muted">Coût du jour</p></div>
+      </div>
+      <p class="mx-4 mt-4 flex items-center gap-2 text-xs text-muted"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">creneaux</b></p>
+      <div class="mx-3 mt-1.5 divide-y divide-line rounded-card border border-line bg-surface">
+        <div class="flex items-center gap-3 px-3 py-2.5"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><div class="min-w-0 flex-1"><p class="truncate font-medium">Corriger l'arrondi des remboursements</p><p class="truncate font-mono text-[11px] text-muted">develop · yarn test --forceExit</p></div><span class="text-xs text-muted">12 s</span></div>
+      </div>
+      <p class="mx-4 mt-4 flex items-center gap-2 text-xs text-muted"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">sejours</b></p>
+      <div class="mx-3 mt-1.5 divide-y divide-line rounded-card border border-line bg-surface">
+        <div class="flex items-center gap-3 px-3 py-2.5"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><div class="min-w-0 flex-1"><p class="truncate font-medium">Migrer le logger vers OpenTelemetry</p><p class="truncate font-mono text-[11px] text-muted">feat/logger-otel · src/logger/index.ts</p></div><span class="text-xs text-muted">3 s</span></div>
+      </div>
+      <p class="mx-4 mt-4 flex items-center gap-2 text-xs text-muted"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">outils-node</b></p>
+      <div class="mx-3 mt-1.5 divide-y divide-line rounded-card border border-line bg-surface">
+        <div class="flex items-center gap-3 px-3 py-2.5 text-muted"><span class="size-2 shrink-0 rounded-full bg-muted"></span><div class="min-w-0 flex-1"><p class="truncate">Mettre à jour les dépendances</p><p class="truncate font-mono text-[11px]">main · inactive</p></div><span class="text-xs">47 min</span></div>
+      </div>
+      <p class="mx-4 mt-4 flex items-center gap-2 text-xs text-muted"><i data-lucide="folder-git-2" class="size-3.5"></i><b class="font-semibold text-ink">api-tarifs</b></p>
+      <div class="mx-3 mt-1.5 divide-y divide-line rounded-card border border-line bg-surface">
+        <div class="flex items-center gap-3 px-3 py-2.5"><span class="size-2 shrink-0 rounded-full bg-primary"></span><div class="min-w-0 flex-1"><p class="truncate font-medium">Créneaux de nuit</p><p class="truncate font-mono text-[11px] text-muted">à relire · +38 −4</p></div><span class="text-xs text-muted">18 min</span></div>
+      </div>
+    </div>
+    <nav class="grid h-16 shrink-0 grid-cols-4 border-t border-line bg-nav text-[11px] text-nav-muted">
+      <a class="flex flex-col items-center justify-center gap-1 font-medium text-primary"><i data-lucide="layout-dashboard" class="size-5"></i>Ensemble</a>
+      <a class="flex flex-col items-center justify-center gap-1"><i data-lucide="history" class="size-5"></i>Historique</a>
+      <a class="flex flex-col items-center justify-center gap-1"><i data-lucide="list-todo" class="size-5"></i>Tâches</a>
+      <a class="flex flex-col items-center justify-center gap-1"><i data-lucide="radar" class="size-5"></i>Sources</a>
+    </nav>
+  </div>
+</template>
+
+<!-- ================= DISPOSITION B : navigation haute, colonnes d'état ================= -->
+<template id="tpl-desktop-b">
+  <div class="absolute inset-0 flex flex-col">
+    <header class="flex h-14 shrink-0 items-center gap-6 border-b border-line bg-nav px-6 text-nav-muted">
+      <span class="flex items-center gap-2"><span class="grid size-7 place-items-center rounded-control bg-primary text-on-primary" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="font-display text-[15px] font-semibold text-nav-ink">Bosco</span></span>
+      <nav class="flex items-center gap-1">
+        <a class="rounded-control bg-nav-active px-3 py-1.5 font-medium text-nav-ink">Vue d'ensemble</a>
+        <a class="rounded-control px-3 py-1.5">Historique</a>
+        <a class="rounded-control px-3 py-1.5">Tâches</a>
+        <a class="rounded-control px-3 py-1.5">Sources</a>
+      </nav>
+      <div class="ml-auto flex items-center rounded-control border border-line p-0.5 text-xs">
+        <span class="rounded-[6px] bg-surface-alt px-2.5 py-1 font-medium text-ink">Tous · 6</span>
+        <span class="px-2.5 py-1">pro · 4</span>
+        <span class="px-2.5 py-1">perso · 1</span>
+        <span class="px-2.5 py-1">worker · 1</span>
+      </div>
+      <span class="flex h-8 items-center gap-2 rounded-control border border-line px-3 text-xs"><i data-lucide="search" class="size-3.5"></i>Rechercher<kbd class="ml-3 font-mono text-[10px]">⌘K</kbd></span>
+      <span class="flex items-center gap-1.5 text-xs"><span class="size-2 rounded-full bg-success"></span>en direct</span>
+    </header>
+    <main class="flex min-h-0 flex-1 flex-col px-6 pt-5 pb-5">
+      <div class="flex items-end gap-4">
+        <div><h1 class="font-display text-[28px] leading-tight font-semibold tracking-tight">6 sessions ouvertes</h1><p class="mt-1 text-muted"><b class="font-medium text-warning">2 t'attendent</b> · 14 sessions aujourd'hui · 6,14 $ dépensés (estimés)</p></div>
+        <span class="ml-auto inline-flex h-8 items-center gap-1.5 rounded-control border border-line px-3 text-xs text-muted">Dépôt : tous<i data-lucide="chevron-down" class="size-3.5"></i></span>
+      </div>
+      <div class="mt-5 grid min-h-0 flex-1 grid-cols-4 gap-4" data-clip-ok>
+        <!-- T'attend -->
+        <div class="flex min-h-0 flex-col gap-3 rounded-card bg-warning-soft/60 p-3">
+          <p class="flex items-center gap-2 px-1 font-medium text-warning"><i data-lucide="hand" class="size-4"></i>T'attend<span class="ml-auto font-mono text-xs">2</span></p>
+          <article class="flex flex-col gap-3 rounded-card border border-warning/60 bg-surface p-3.5">
+            <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">maison/packages/budget</span><span class="ml-auto tabular-nums">40 s</span></p>
+            <p class="font-medium leading-snug">Ajouter les catégories au budget du foyer</p>
+            <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Autorisation demandée</p><p class="mt-0.5 font-mono text-xs">Bash · npm run db:migrate</p></div>
+            <div class="flex gap-2"><button type="button" class="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-control bg-primary text-xs font-medium text-on-primary"><i data-lucide="square-terminal" class="size-3.5"></i>Ouvrir</button><button type="button" class="grid size-8 place-items-center rounded-control border border-line-strong" aria-label="Copier la reprise"><i data-lucide="copy" class="size-3.5"></i></button></div>
+          </article>
+          <article class="flex flex-col gap-3 rounded-card border border-warning/60 bg-surface p-3.5">
+            <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">creneaux/packages/notifications</span><span class="ml-auto tabular-nums">6 min</span></p>
+            <p class="font-medium leading-snug">Récapitulatif quotidien des réservations</p>
+            <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Tour terminé, question posée</p><p class="mt-0.5 text-xs">« Le récapitulatif est généré. Veux-tu que je lance les tests ? »</p></div>
+            <div class="flex gap-2"><button type="button" class="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-control bg-primary text-xs font-medium text-on-primary"><i data-lucide="square-terminal" class="size-3.5"></i>Ouvrir</button><button type="button" class="grid size-8 place-items-center rounded-control border border-line-strong" aria-label="Copier la reprise"><i data-lucide="copy" class="size-3.5"></i></button></div>
+          </article>
+        </div>
+        <!-- En cours -->
+        <div class="flex min-h-0 flex-col gap-3 rounded-card bg-surface-alt/50 p-3">
+          <p class="flex items-center gap-2 px-1 font-medium text-info"><span class="size-2 animate-pulse rounded-full bg-info"></span>En cours<span class="ml-auto font-mono text-xs">2</span></p>
+          <article class="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-3.5">
+            <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">sejours/packages/reservations · feat/logger-otel</span></p>
+            <p class="font-medium leading-snug">Migrer le logger vers OpenTelemetry</p>
+            <ul class="flex flex-col gap-1 border-l-2 border-info/50 pl-2.5 font-mono text-[11px] text-muted">
+              <li class="truncate text-ink">▸ Modifie src/logger/index.ts</li>
+              <li class="truncate">▸ Lit src/logger/transports.ts</li>
+              <li class="truncate">▸ npm run typecheck</li>
+            </ul>
+            <p class="flex items-center gap-3 text-xs text-muted"><span>depuis 52 min</span><span>486 k tokens</span><span class="ml-auto tabular-nums">il y a 3 s</span></p>
+          </article>
+          <article class="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-3.5">
+            <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">creneaux/packages/paiement · develop</span></p>
+            <p class="font-medium leading-snug">Corriger l'arrondi des remboursements</p>
+            <ul class="flex flex-col gap-1 border-l-2 border-info/50 pl-2.5 font-mono text-[11px] text-muted">
+              <li class="truncate text-ink">▸ yarn test --forceExit</li>
+              <li class="truncate">▸ Modifie src/remboursements/arrondi.ts</li>
+              <li class="truncate">« L'arrondi se fait ligne par ligne… »</li>
+            </ul>
+            <p class="flex items-center gap-3 text-xs text-muted"><span>depuis 38 min</span><span>0,62 $</span><span class="ml-auto tabular-nums">il y a 12 s</span></p>
+          </article>
+        </div>
+        <!-- À relire -->
+        <div class="flex min-h-0 flex-col gap-3 rounded-card bg-surface-alt/50 p-3">
+          <p class="flex items-center gap-2 px-1 font-medium text-primary"><i data-lucide="file-diff" class="size-4"></i>À relire<span class="ml-auto font-mono text-xs">1</span></p>
+          <article class="flex flex-col gap-2.5 rounded-card border border-line bg-surface p-3.5">
+            <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="bot" class="size-4"></i><span class="truncate font-mono">api-tarifs · bosco/t-12-nuit</span></p>
+            <p class="font-medium leading-snug">Ajouter les créneaux de nuit à la grille de tarifs</p>
+            <p class="text-xs leading-relaxed text-muted">« Tarif de nuit ajouté à la grille et test écrit. À vérifier : le créneau de 23:30. »</p>
+            <p class="flex items-center gap-2 font-mono text-xs"><span>2 fichiers</span><span class="text-success">+38</span><span class="text-danger">−4</span><span class="text-success">tests verts</span></p>
+            <button type="button" class="inline-flex h-8 items-center justify-center gap-1.5 rounded-control border border-line-strong text-xs font-medium"><i data-lucide="file-diff" class="size-3.5"></i>Voir le diff</button>
+          </article>
+          <p class="px-1 text-xs leading-relaxed text-muted">Une session arrive ici quand un agent sans terminal a fini, ou quand tu la marques « à relire ».</p>
+        </div>
+        <!-- Inactives + terminées -->
+        <div class="flex min-h-0 flex-col gap-3 rounded-card bg-surface-alt/50 p-3">
+          <p class="flex items-center gap-2 px-1 font-medium text-muted"><i data-lucide="moon" class="size-4"></i>Inactives<span class="ml-auto font-mono text-xs">1</span></p>
+          <article class="flex flex-col gap-2 rounded-card border border-dashed border-line-strong bg-surface p-3.5 text-muted">
+            <p class="flex items-center gap-2 text-xs"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">outils-node · main</span></p>
+            <p class="font-medium text-ink">Mettre à jour les dépendances</p>
+            <p class="text-xs">Aucun événement depuis 47 min · 0,09 $</p>
+          </article>
+          <p class="mt-2 flex items-center gap-2 px-1 text-xs font-medium text-muted"><i data-lucide="circle-check" class="size-3.5 text-success"></i>Terminées aujourd'hui<span class="ml-auto font-mono">8</span></p>
+          <ul class="flex flex-col divide-y divide-line rounded-card border border-line bg-surface text-xs">
+            <li class="flex items-center gap-2 px-3 py-2"><span class="truncate">Migrer la CI vers GitHub Actions</span><span class="ml-auto shrink-0 font-mono text-muted">0,74 $</span></li>
+            <li class="flex items-center gap-2 px-3 py-2"><span class="truncate">Séparer les PR ouvertes et brouillons</span><span class="ml-auto shrink-0 font-mono text-muted">0,31 $</span></li>
+            <li class="flex items-center gap-2 px-3 py-2"><span class="truncate">Revue du planning des terrains</span><span class="ml-auto shrink-0 font-mono text-muted">0,52 $</span></li>
+            <li class="flex items-center gap-2 px-3 py-2"><span class="truncate">Réponses aux commentaires de la PR #27</span><span class="ml-auto shrink-0 font-mono text-muted">0,12 $</span></li>
+            <li class="px-3 py-2 text-muted">+ 4 autres dans l'historique</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</template>
+
+<template id="tpl-mobile-b">
+  <div class="absolute inset-0 flex flex-col">
+    <div class="flex items-center gap-3 px-5 pt-5"><span class="grid size-8 place-items-center rounded-control bg-primary text-on-primary" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="flex items-center gap-1.5 text-xs text-muted"><span class="size-2 rounded-full bg-success"></span>en direct</span><i data-lucide="search" class="ml-auto size-5 text-muted"></i></div>
+    <div class="px-5 pt-4"><h1 class="font-display text-[26px] leading-tight font-semibold tracking-tight">6 sessions ouvertes</h1><p class="mt-1 text-sm text-muted"><b class="font-medium text-warning">2 t'attendent</b> · 6,14 $ aujourd'hui</p></div>
+    <div class="flex gap-2 overflow-hidden px-5 pt-4 text-xs">
+      <span class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-control bg-warning-soft px-3 font-medium text-warning">T'attend · 2</span>
+      <span class="inline-flex h-9 shrink-0 items-center rounded-control border border-line px-3 text-muted">En cours · 2</span>
+      <span class="inline-flex h-9 shrink-0 items-center rounded-control border border-line px-3 text-muted">À relire · 1</span>
+      <span class="inline-flex h-9 shrink-0 items-center rounded-control border border-line px-3 text-muted">Inactives · 1</span>
+    </div>
+    <div class="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden px-5 pt-4" data-clip-ok>
+      <article class="flex flex-col gap-3 rounded-card border border-warning/60 bg-surface p-4">
+        <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">maison/packages/budget</span><span class="ml-auto">40 s</span></p>
+        <p class="font-medium">Ajouter les catégories au budget du foyer</p>
+        <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Autorisation demandée</p><p class="mt-0.5 font-mono text-xs">Bash · npm run db:migrate</p></div>
+        <button type="button" class="inline-flex h-11 items-center justify-center gap-1.5 rounded-control bg-primary font-medium text-on-primary"><i data-lucide="copy" class="size-4"></i>Copier la reprise</button>
+      </article>
+      <article class="flex flex-col gap-3 rounded-card border border-warning/60 bg-surface p-4">
+        <p class="flex items-center gap-2 text-xs text-muted"><i data-lucide="square-terminal" class="size-4 shrink-0 text-muted"></i><span class="truncate font-mono">creneaux/packages/notifications</span><span class="ml-auto">6 min</span></p>
+        <p class="font-medium">Récapitulatif quotidien des réservations</p>
+        <div class="rounded-control bg-warning-soft px-3 py-2"><p class="text-xs text-warning">Question posée</p><p class="mt-0.5 text-xs">« Veux-tu que je lance les tests ? »</p></div>
+      </article>
+    </div>
+    <nav class="m-4 mt-2 grid h-14 shrink-0 grid-cols-4 rounded-card border border-line bg-surface text-[11px] text-muted">
+      <a class="grid place-items-center text-primary"><i data-lucide="layout-dashboard" class="size-5"></i></a>
+      <a class="grid place-items-center"><i data-lucide="history" class="size-5"></i></a>
+      <a class="grid place-items-center"><i data-lucide="list-todo" class="size-5"></i></a>
+      <a class="grid place-items-center"><i data-lucide="radar" class="size-5"></i></a>
+    </nav>
+  </div>
+</template>
+
+<!-- ================= DISPOSITION C : rail, pistes d'activité, détail ================= -->
+<template id="tpl-desktop-c">
+  <div class="absolute inset-0 flex">
+    <nav class="flex w-14 shrink-0 flex-col items-center gap-1 bg-nav py-3 text-nav-muted">
+      <span class="mb-3 grid size-8 place-items-center rounded-control bg-primary text-on-primary" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+      <span class="grid size-9 place-items-center rounded-control bg-nav-active text-nav-ink"><i data-lucide="activity" class="size-[18px]"></i></span>
+      <span class="grid size-9 place-items-center rounded-control"><i data-lucide="history" class="size-[18px]"></i></span>
+      <span class="grid size-9 place-items-center rounded-control"><i data-lucide="list-todo" class="size-[18px]"></i></span>
+      <span class="grid size-9 place-items-center rounded-control"><i data-lucide="radar" class="size-[18px]"></i></span>
+      <span class="mt-auto grid size-9 place-items-center rounded-control"><span class="size-2 rounded-full bg-success"></span></span>
+    </nav>
+    <section class="flex min-w-0 flex-1 flex-col border-r border-line bg-surface">
+      <div class="flex h-12 shrink-0 items-center gap-3 border-b border-line px-4">
+        <b class="font-semibold">Activité</b><span class="text-xs text-muted">60 dernières minutes · 6 sessions</span>
+        <span class="inline-flex h-7 items-center gap-1.5 rounded-control border border-line px-2 text-xs text-muted">Tous les profils<i data-lucide="chevron-down" class="size-3.5"></i></span>
+        <span class="ml-auto flex items-center gap-3 text-[11px] text-muted"><span class="flex items-center gap-1"><span class="h-3 w-0.5 bg-ink/60"></span>action</span><span class="flex items-center gap-1"><span class="size-2 rounded-full bg-primary"></span>ton message</span><span class="flex items-center gap-1"><span class="h-3 w-3 border border-warning bg-warning-soft"></span>attente</span></span>
+      </div>
+      <div class="flex h-8 shrink-0 items-center border-b border-line text-[11px] text-muted">
+        <span class="w-60 shrink-0 px-4">Session</span>
+        <div class="relative h-full flex-1 font-mono">
+          <span class="absolute top-2 left-[1%]">14:15</span><span class="absolute top-2 left-[25%]">14:30</span><span class="absolute top-2 left-[50%]">14:45</span><span class="absolute top-2 left-[75%]">15:00</span><span class="absolute top-2 right-2 font-semibold text-primary">15:14</span>
+        </div>
+      </div>
+      <div class="min-h-0 flex-1 overflow-hidden text-[13px]" data-clip-ok>
+        <!-- S1 : t'attend, sélectionnée -->
+        <div class="flex h-16 border-b border-line bg-primary-soft shadow-[inset_2px_0_0_var(--color-primary)]">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-warning"></span><span class="truncate font-medium">Budget du foyer</span></p><p class="truncate pl-4 font-mono text-[11px] text-muted">perso · maison/packages/budget</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[42%] left-[3%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[6%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[8%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[13%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[15%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[22%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[42%] left-[30%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[33%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[36%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[41%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[47%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[52%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[42%] left-[61%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[64%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[70%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[74%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[79%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[85%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[91%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[95%] h-4 w-0.5 bg-ink/60"></span>
+            <span class="absolute top-[32%] right-1 h-6 w-3 border border-warning bg-warning-soft"></span>
+          </div>
+        </div>
+        <!-- S2 : en cours, dense -->
+        <div class="flex h-16 border-b border-line">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><span class="truncate font-medium">Logger vers OpenTelemetry</span></p><p class="truncate pl-4 font-mono text-[11px] text-muted">pro · sejours/packages/reservations</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[42%] left-[14%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[16%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[18%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[20%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[23%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[26%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[28%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[31%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[35%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[38%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[40%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[44%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[47%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[50%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[53%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[57%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[60%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[63%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[66%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[70%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[73%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[77%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[80%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[84%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[87%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[90%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[93%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[96%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[98%] h-4 w-0.5 bg-info"></span>
+          </div>
+        </div>
+        <!-- S3 : en cours -->
+        <div class="flex h-16 border-b border-line">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><span class="truncate font-medium">Corriger l'arrondi des remboursements</span></p><p class="truncate pl-4 font-mono text-[11px] text-muted">pro · creneaux/packages/paiement</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[42%] left-[37%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[40%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[43%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[48%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[51%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[56%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[62%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[42%] left-[67%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[70%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[76%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[82%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[88%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[94%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[98%] h-4 w-0.5 bg-info"></span>
+          </div>
+        </div>
+        <!-- S5 : t'attend depuis 6 min -->
+        <div class="flex h-16 border-b border-line">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-warning"></span><span class="truncate font-medium">Récapitulatif des réservations</span></p><p class="truncate pl-4 font-mono text-[11px] text-muted">pro · creneaux/packages/notifications</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[42%] left-[52%] size-2 rounded-full bg-primary"></span><span class="absolute top-[38%] left-[55%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[58%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[63%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[67%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[72%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[76%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[81%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[86%] h-4 w-0.5 bg-ink/60"></span>
+            <span class="absolute top-[32%] right-1 left-[90%] h-6 border border-warning bg-warning-soft"></span>
+          </div>
+        </div>
+        <!-- S4 : à relire, terminée il y a 18 min -->
+        <div class="flex h-16 border-b border-line">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-primary"></span><span class="truncate font-medium">Créneaux de nuit</span></p><p class="truncate pl-4 font-mono text-[11px] text-muted">worker · api-tarifs</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[38%] left-[34%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[38%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[41%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[46%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[50%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[55%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[59%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[63%] h-4 w-0.5 bg-ink/60"></span><span class="absolute top-[38%] left-[66%] h-4 w-0.5 bg-ink/60"></span>
+            <span class="absolute top-[30%] left-[69%] grid size-5 place-items-center rounded-full bg-primary-soft text-primary"><i data-lucide="check" class="size-3"></i></span>
+          </div>
+        </div>
+        <!-- S6 : inactive -->
+        <div class="flex h-16 border-b border-line text-muted">
+          <div class="flex w-60 shrink-0 flex-col justify-center gap-0.5 px-4"><p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-muted"></span><span class="truncate">Mettre à jour les dépendances</span></p><p class="truncate pl-4 font-mono text-[11px]">pro · sejours/packages/reservations</p></div>
+          <div class="relative flex-1"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span>
+            <span class="absolute top-[42%] left-[2%] size-2 rounded-full bg-primary/60"></span><span class="absolute top-[38%] left-[5%] h-4 w-0.5 bg-ink/30"></span><span class="absolute top-[38%] left-[9%] h-4 w-0.5 bg-ink/30"></span><span class="absolute top-[38%] left-[14%] h-4 w-0.5 bg-ink/30"></span><span class="absolute top-[38%] left-[19%] h-4 w-0.5 bg-ink/30"></span>
+            <span class="absolute top-[24%] left-[24%] text-[11px]">silence depuis 47 min</span>
+          </div>
+        </div>
+        <div class="flex h-9 items-center gap-2 bg-surface-alt px-4 text-xs text-muted"><i data-lucide="circle-check" class="size-3.5 text-success"></i>Terminées aujourd'hui · 8<span class="ml-auto">Historique →</span></div>
+        <div class="divide-y divide-line text-xs text-muted">
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Migrer la CI vers GitHub Actions</span><span class="font-mono">pro · creneaux</span><span class="ml-auto font-mono">13:40 · 0,74 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Séparer les PR ouvertes et brouillons</span><span class="font-mono">pro · creneaux</span><span class="ml-auto font-mono">12:05 · 0,31 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Revue du planning des terrains</span><span class="font-mono">pro · creneaux</span><span class="ml-auto font-mono">11:22 · 0,52 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Réponses aux commentaires de la PR #27</span><span class="font-mono">pro · creneaux</span><span class="ml-auto font-mono">10:48 · 0,12 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Script de sauvegarde des transcripts</span><span class="font-mono">perso · dotfiles</span><span class="ml-auto font-mono">10:02 · 0,27 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Exemples de prompts pour l'atelier</span><span class="font-mono">pro · atelier-demo</span><span class="ml-auto font-mono">09:35 · 0,18 $</span></div>
+          <div class="flex h-row items-center gap-3 px-4"><span class="w-52 truncate text-ink">Corriger le lint du design system</span><span class="font-mono">pro · creneaux</span><span class="ml-auto font-mono">09:12 · 0,06 $</span></div>
+          <div class="flex h-row items-center px-4 text-muted">+ 1 autre dans l'historique</div>
+        </div>
+      </div>
+    </section>
+    <aside class="flex w-[400px] shrink-0 flex-col bg-canvas">
+      <div class="flex h-12 shrink-0 items-center gap-2 border-b border-line px-5 text-xs text-muted"><span class="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning"><span class="size-1.5 rounded-full bg-warning"></span>T'attend</span><span class="font-mono">c41e9a07</span><span class="ml-auto flex items-center gap-1"><kbd class="rounded-[2px] border border-line-strong px-1 font-mono text-[10px]">J</kbd><kbd class="rounded-[2px] border border-line-strong px-1 font-mono text-[10px]">K</kbd>session suivante</span></div>
+      <div class="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden px-5 py-4" data-clip-ok>
+        <div><h2 class="font-display text-lg leading-snug font-semibold">Ajouter les catégories au budget du foyer</h2><p class="mt-1 font-mono text-xs text-muted">maison/packages/budget · feat/categories · Claude Code (perso)</p></div>
+        <div class="border border-warning bg-warning-soft px-4 py-3">
+          <p class="flex items-center gap-1.5 text-xs font-medium text-warning"><i data-lucide="hand" class="size-3.5"></i>Autorisation demandée · il y a 40 s</p>
+          <p class="mt-1.5 font-mono text-[13px]">Bash · npm run db:migrate</p>
+          <p class="mt-1.5 text-xs text-muted">La réponse se donne dans le terminal de la session.</p>
+          <div class="mt-3 flex gap-2"><button type="button" class="inline-flex h-control items-center gap-1.5 rounded-control bg-primary px-3 text-xs font-medium text-on-primary"><i data-lucide="square-terminal" class="size-3.5"></i>Ouvrir le terminal</button><button type="button" class="inline-flex h-control items-center gap-1.5 rounded-control border border-line-strong bg-surface px-3 text-xs font-medium"><i data-lucide="copy" class="size-3.5"></i>Copier la reprise</button></div>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-wider text-muted uppercase">Fil en direct</p>
+          <ul class="mt-2 flex flex-col gap-1.5 font-mono text-xs">
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">15:14</span><span class="text-warning">attend · Bash npm run db:migrate</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">15:13</span><span class="truncate">Modifie packages/budget/migrations/20261106_categories.sql</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">15:11</span><span class="truncate">Lit packages/budget/src/budget.test.ts</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">15:09</span><span class="truncate font-sans text-[13px]">« Je modélise les catégories, puis j'écris la migration… »</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-primary">14:52</span><span class="truncate font-sans text-[13px] text-primary">Toi : « Ajoute les catégories au budget du foyer, avec leur migration. »</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">14:47</span><span class="truncate">Lance les tests du budget</span></li>
+            <li class="flex gap-3"><span class="w-10 shrink-0 text-muted">14:31</span><span class="truncate">Lit packages/budget/src/budget.ts</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-wider text-muted uppercase">Branche feat/categories · 3 fichiers modifiés</p>
+          <ul class="mt-2 flex flex-col divide-y divide-line border border-line bg-surface font-mono text-xs">
+            <li class="flex items-center gap-2 px-3 py-1.5"><span class="text-success">A</span><span class="truncate">packages/budget/migrations/20261106_categories.sql</span><span class="ml-auto text-success">+38</span></li>
+            <li class="flex items-center gap-2 px-3 py-1.5"><span class="text-success">A</span><span class="truncate">packages/budget/src/categories.ts</span><span class="ml-auto text-success">+96</span></li>
+            <li class="flex items-center gap-2 px-3 py-1.5"><span class="text-info">M</span><span class="truncate">packages/budget/src/budget.ts</span><span class="ml-auto"><span class="text-success">+4</span> <span class="text-danger">−1</span></span></li>
+          </ul>
+        </div>
+        <div class="mt-auto grid grid-cols-2 border border-line bg-surface text-xs">
+          <div class="border-r border-b border-line px-3 py-2"><p class="text-muted">Modèle</p><p class="mt-0.5 font-medium">Opus 5.5</p></div>
+          <div class="border-b border-line px-3 py-2"><p class="text-muted">Durée</p><p class="mt-0.5 font-medium tabular-nums">1 h 12</p></div>
+          <div class="border-r border-line px-3 py-2"><p class="text-muted">Tokens · cache</p><p class="mt-0.5 font-medium tabular-nums">212 k · 71 %</p></div>
+          <div class="px-3 py-2"><p class="text-muted">Coût</p><p class="mt-0.5 font-medium tabular-nums">1,84 $</p></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</template>
+
+<template id="tpl-mobile-c">
+  <div class="absolute inset-0 flex flex-col">
+    <header class="flex h-12 shrink-0 items-center gap-2 bg-nav px-4 text-nav-ink"><b class="font-semibold">Activité</b><span class="text-xs text-nav-muted">60 min · 6 sessions</span><i data-lucide="list-filter" class="ml-auto size-5 text-nav-muted"></i></header>
+    <div class="min-h-0 flex-1 overflow-hidden bg-surface text-[13px]" data-clip-ok>
+      <div class="border-b border-line bg-primary-soft px-4 py-3 shadow-[inset_2px_0_0_var(--color-primary)]">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-warning"></span><span class="truncate font-medium">Budget du foyer</span><span class="ml-auto font-mono text-[11px] text-warning">40 s</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px] text-muted">attend · Bash npm run db:migrate</p>
+        <div class="relative mt-2 ml-4 h-3"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span><span class="absolute top-0 left-[6%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[15%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[33%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[47%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[64%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[79%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[91%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 right-0 h-3 w-2 border border-warning bg-warning-soft"></span></div>
+      </div>
+      <div class="border-b border-line px-4 py-3">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-warning"></span><span class="truncate font-medium">Récapitulatif des réservations</span><span class="ml-auto font-mono text-[11px] text-warning">6 min</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px] text-muted">question · lancer les tests ?</p>
+        <div class="relative mt-2 ml-4 h-3"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span><span class="absolute top-0 left-[55%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[63%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[72%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[81%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 right-0 left-[90%] h-3 border border-warning bg-warning-soft"></span></div>
+      </div>
+      <div class="border-b border-line px-4 py-3">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><span class="truncate font-medium">Migrer le logger vers OpenTelemetry</span><span class="ml-auto font-mono text-[11px] text-muted">3 s</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px] text-muted">pro · sejours/packages/reservations</p>
+        <div class="relative mt-2 ml-4 h-3"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span><span class="absolute top-0 left-[16%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[23%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[31%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[40%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[50%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[60%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[70%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[80%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[90%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[98%] h-3 w-0.5 bg-info"></span></div>
+      </div>
+      <div class="border-b border-line px-4 py-3">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 animate-pulse rounded-full bg-info"></span><span class="truncate font-medium">Corriger l'arrondi des remboursements</span><span class="ml-auto font-mono text-[11px] text-muted">12 s</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px] text-muted">pro · creneaux/packages/paiement</p>
+        <div class="relative mt-2 ml-4 h-3"><span class="absolute inset-x-0 top-1/2 h-px bg-line"></span><span class="absolute top-0 left-[40%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[51%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[62%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[76%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[88%] h-3 w-0.5 bg-ink/60"></span><span class="absolute top-0 left-[98%] h-3 w-0.5 bg-info"></span></div>
+      </div>
+      <div class="border-b border-line px-4 py-3">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-primary"></span><span class="truncate font-medium">Créneaux de nuit</span><span class="ml-auto font-mono text-[11px] text-muted">18 min</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px] text-muted">à relire · worker · api-tarifs</p>
+      </div>
+      <div class="border-b border-line px-4 py-3 text-muted">
+        <p class="flex items-center gap-2"><span class="size-2 shrink-0 rounded-full bg-muted"></span><span class="truncate">Mettre à jour les dépendances</span><span class="ml-auto font-mono text-[11px]">47 min</span></p>
+        <p class="mt-1 pl-4 font-mono text-[11px]">inactive · outils-node</p>
+      </div>
+    </div>
+    <div class="flex h-14 shrink-0 items-center justify-around bg-nav text-nav-muted"><i data-lucide="activity" class="size-5 text-nav-ink"></i><i data-lucide="history" class="size-5"></i><i data-lucide="list-todo" class="size-5"></i><i data-lucide="radar" class="size-5"></i></div>
+  </div>
+</template>
+
+<script>
+/*
+ * Assemble les blocs réutilisables, dessine les icônes, puis lance les contrôles lus par capture.mjs.
+ * <div data-use="x"> reçoit le contenu de <template id="tpl-x"> ; ses enfants vont dans [data-slot="content"].
+ * data-slot-<nom>="texte" remplit [data-slot="<nom>"] ; data-active="<id>" marque [data-nav="<id>"] comme page courante.
+ * data-omit="views profile" retire ces zones ([data-zone]) de la coquille ; data-anno-<zone>="2" y pose la pastille 2.
+ * Une zone marquée data-optional n'apparaît que si l'hôte la demande : data-include="admin".
+ * data-active accepte plusieurs identifiants séparés par des espaces (onglet et projet actifs).
+ */
+function assemble() {
+  let hosts;
+  while ((hosts = document.querySelectorAll('[data-use]')).length) {
+    hosts.forEach((host) => {
+      const name = host.dataset.use;
+      host.removeAttribute('data-use');
+      const tpl = document.getElementById('tpl-' + name);
+      if (!tpl) return console.warn('Template not found: tpl-' + name);
+      const fragment = tpl.content.cloneNode(true);
+      const slot = fragment.querySelector('[data-slot="content"]');
+      if (slot) slot.append(...host.childNodes);
+      for (const { name: attr, value } of [...host.attributes]) {
+        if (attr.startsWith('data-slot-')) fragment.querySelectorAll(`[data-slot="${attr.slice(10)}"]`).forEach((el) => (el.textContent = value));
+        if (attr.startsWith('data-anno-')) {
+          fragment.querySelectorAll(`[data-zone="${attr.slice(10)}"]`).forEach((el) => {
+            el.classList.add('relative');
+            el.insertAdjacentHTML('beforeend', `<span class="anno -top-2 -right-2">${value}</span>`);
+          });
+        }
+      }
+      (host.dataset.active || '').split(/\s+/).filter(Boolean).forEach((id) => fragment.querySelectorAll(`[data-nav="${id}"]`).forEach((el) => el.setAttribute('aria-current', 'page')));
+      (host.dataset.omit || '').split(/\s+/).filter(Boolean).forEach((zone) => fragment.querySelectorAll(`[data-zone="${zone}"]`).forEach((el) => el.remove()));
+      const included = (host.dataset.include || '').split(/\s+/);
+      fragment.querySelectorAll('[data-optional]').forEach((el) => { if (!included.includes(el.dataset.zone)) el.remove(); });
+      host.append(fragment);
+    });
+  }
+}
+function renderValues(attempt = 0) {
+  const ready = getComputedStyle(document.documentElement).getPropertyValue('--doc-bg').trim();
+  if (!ready && attempt < 100) return setTimeout(() => renderValues(attempt + 1), 50);
+  document.querySelectorAll('[data-value]').forEach((el) => {
+    const value = getComputedStyle(el).getPropertyValue(el.dataset.value).trim();
+    el.textContent = el.dataset.value.includes('font') ? value.split(',')[0].replace(/"/g, '') : value;
+  });
+  document.querySelectorAll('[data-count]').forEach((el) => (el.textContent = document.querySelectorAll(el.dataset.count).length));
+  document.fonts.ready.then(checkFrames);
+  if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+}
+function checkFrames() {
+  document.querySelectorAll('[data-frame]').forEach((frame) => {
+    const clipped = [frame, ...frame.querySelectorAll('*')].filter((el) => !el.closest('[data-clip-ok]') && el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 4 && getComputedStyle(el).overflowY === 'hidden');
+    if (clipped.length) frame.dataset.clipped = String(clipped.length); else delete frame.dataset.clipped;
+    const texts = [];
+    const walker = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent.trim() && !n.parentElement.closest('.anno, [data-backdrop]') ? 1 : 2) });
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const rect of range.getClientRects()) texts.push({ rect, text: n.textContent.trim().slice(0, 40) });
+    }
+    let issues = 0;
+    frame.querySelectorAll('.anno').forEach((anno) => {
+      if (!anno.getClientRects().length || anno.closest('[data-backdrop]')) return;
+      const box = anno.getBoundingClientRect();
+      const hit = texts.find(({ rect: r }) => r.left < box.right - 2 && r.right > box.left + 2 && r.top < box.bottom - 2 && r.bottom > box.top + 2);
+      if (hit) { issues++; anno.dataset.overlap = hit.text; }
+      for (let el = anno.parentElement; el && el !== frame.parentElement; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (style.overflow === 'visible' && style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+        const r = el.getBoundingClientRect();
+        if (box.left < r.left - 1 || box.right > r.right + 1 || box.top < r.top - 1 || box.bottom > r.bottom + 1) { issues++; anno.dataset.annoCut = `${el.tagName.toLowerCase()}.${[...el.classList].slice(0, 4).join('.')}`; break; }
+      }
+    });
+    if (issues) frame.dataset.annoIssues = String(issues); else delete frame.dataset.annoIssues;
+  });
+}
+function bindThemePicker() {
+  document.querySelectorAll('section[data-product-theme]').forEach((section) => {
+    const updateButtons = () => section.querySelectorAll('[data-choice]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choice === section.dataset.productTheme)));
+    section.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+      section.dataset.productTheme = b.dataset.choice;
+      updateButtons();
+      renderValues();
+    }));
+    updateButtons();
+  });
+}
+const params = new URLSearchParams(location.search);
+params.get('themes')?.split(',').forEach((theme, i) => { const section = document.querySelectorAll('section[data-product-theme]')[i]; if (section && theme) section.dataset.productTheme = theme; });
+const only = params.get('only');
+if (only) document.querySelectorAll('#page > header, #page > nav, #page > section').forEach((el) => { if (el.id !== only) el.hidden = true; });
+assemble();
+lucide.createIcons();
+const frameName = params.get('frame');
+if (frameName) {
+  const el = document.querySelector(`[data-frame="${frameName}"]`);
+  if (el) {
+    const wrapper = document.createElement('div');
+    const theme = el.closest('[data-product-theme]')?.dataset.productTheme;
+    if (theme) wrapper.dataset.productTheme = theme;
+    wrapper.append(el);
+    document.body.replaceChildren(wrapper);
+    document.body.dataset.frameIsolated = frameName;
+  }
+}
+bindThemePicker();
+renderValues();
+</script>
+</body>
+</html>
