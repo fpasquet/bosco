@@ -1,0 +1,23 @@
+<section id="e17d" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E17d</span>Application du poste : données d'un Bosco plus récent<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">L'application et le service lancé depuis le dépôt partagent les données du poste. Quand un Bosco plus récent les a mises à jour, une version plus ancienne refuse de démarrer dessus plutôt que de risquer de les abîmer, et le dit.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> le lancement de l'application, quand son service s'arrête au démarrage</span><span><b class="font-semibold text-doc-fg">Ensuite</b> l'application se ferme après « Ok »</span></p>
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e17d-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink">
+      <div class="flex h-9 items-center gap-2 border-b border-line bg-surface-alt px-3 text-xs"><span class="grid size-4 place-items-center rounded bg-primary text-on-primary"><svg viewBox="0 0 24 24" class="size-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2Q8.4 7.6 13.3 9"/><circle cx="17.2" cy="10.4" r="4"/><path d="M4.6 11.4Q9.6 15.2 14.4 13.8"/><path d="M9.4 14.2V16"/><circle cx="9.4" cy="18" r="1.7"/><circle cx="17.2" cy="8.4" r="1.15" fill="currentColor" stroke="none"/></svg></span><b class="font-medium">Bosco</b><span class="ml-auto flex items-center gap-3 text-muted"><i data-lucide="minus" class="size-3.5"></i><i data-lucide="square" class="size-3"></i><i data-lucide="x" class="size-3.5"></i></span></div>
+      <div class="absolute inset-0 z-10 grid place-items-center bg-overlay"><div class="relative w-[540px] rounded-card bg-surface p-6 shadow-overlay">
+  <div class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-control bg-danger-soft text-danger" aria-hidden="true"><i data-lucide="circle-x" class="size-5"></i></span><h2 class="font-display text-lg font-semibold">Tes données viennent d'un Bosco plus récent</h2></div>
+  <p class="relative mt-3 text-muted">Un Bosco plus récent a mis à jour les données du poste. Cette version ne les touche pas : mets à jour l'application, ou relance le Bosco plus récent.<span class="anno -top-3 -right-3">1</span></p>
+  <div class="relative mt-5 flex justify-end gap-2"><button type="button" class="btn btn-primary">Ok</button><span class="anno -top-3 -right-3">2</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+      <ol class="flex max-w-[110ch] flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Le service vérifie, avant de toucher aux données, qu'aucune mise à jour plus récente que lui n'y est passée. Sinon il ne démarre pas et ne modifie rien : sessions et réglages restent tels que le Bosco plus récent les a laissés. La même règle vaut pour le service lancé depuis le dépôt, qui l'écrit dans son terminal.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>« Ok » ferme l'application. Tout autre arrêt du service au démarrage (port déjà pris, par exemple) s'affiche de la même façon, avec ses derniers messages, au lieu de fermer l'application sans un mot.</span></li>
+      </ol>
+      <p class="mt-5 max-w-[110ch] text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : sans objet sur le téléphone. L'application du téléphone se met à jour par un nouveau paquet Android, sans écran propre.</p>
+  </div>
+</section>

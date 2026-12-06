@@ -1,0 +1,72 @@
+{
+  "label": "Lot 1 · Sessions",
+  "title": "Bosco · Lot 1 · Sessions",
+  "fonts": "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+  "screens": {
+    "e1": "Vue d'ensemble",
+    "e2": "Détail d'une session",
+    "e3": "Historique",
+    "e15": "Notifications",
+    "e16": "Nouvelle session",
+    "e23": "Usage"
+  },
+  "status": {
+    "e1": {
+      "status": "done",
+      "note": "E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources."
+    },
+    "e1a": "done",
+    "e1b": "done",
+    "e1d": "done",
+    "e1c": "done",
+    "e1g": "done",
+    "e2": {
+      "status": "done",
+      "note": "Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau."
+    },
+    "e2a": {
+      "status": "done",
+      "note": "Développé (fix/sandbox-session, fpasquet/bosco#67) : ta demande s'affiche en Markdown comme les réponses, chaque retour à la ligne gardé (CA-SESS-194)."
+    },
+    "e2b": "done",
+    "e2e": {
+      "status": "done",
+      "note": "Développé (fix/sandbox-session, fpasquet/bosco#67) : un mode choisi pendant un tour vaut pour ce tour, la demande en attente passe si le mode la couvre (CA-SESS-191, DT-48)."
+    },
+    "e2f": "done",
+    "e2g": "done",
+    "e2h": "done",
+    "e2i": "done",
+    "e2j": {
+      "status": "done",
+      "note": "Développé (fix/sandbox-session, fpasquet/bosco#67) : services de données du fichier Compose démarrés avec le bac à sable, carte « Services de données », contexte de l'agent, image bosco-agent:2 (DT-48)."
+    },
+    "e2k": "done",
+    "e3": {
+      "status": "done",
+      "note": "Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d)."
+    },
+    "e3a": "done",
+    "e3b": "done",
+    "e15": {
+      "status": "done",
+      "note": "Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot."
+    },
+    "e15b": "done",
+    "e16": {
+      "status": "done",
+      "note": "Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74)."
+    },
+    "e16a": "done",
+    "e16b": "done",
+    "e16c": "done",
+    "e16d": "done",
+    "e16e": "done",
+    "e23": {
+      "status": "done",
+      "note": "Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis)."
+    },
+    "e23a": "done",
+    "e23b": "done"
+  }
+}

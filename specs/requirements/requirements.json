@@ -1,0 +1,14 @@
+{
+  "title": "Bosco · Cahier des charges",
+  "output": "requirements.md",
+  "specs": "../ui",
+  "prototype": null,
+  "artifacts": {
+    "specs": "https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1",
+    "prototype": "",
+    "requirements": "https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4"
+  },
+  "export": {
+    "to": "../../docs/requirements"
+  }
+}

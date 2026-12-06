@@ -1,0 +1,9 @@
+<!-- Composants partagés entre lots -->
+
+<!-- En-tête mobile d'un écran poussé (détail) : retour + titre + action. data-slot : back, title -->
+<template id="tpl-mobile-pushed">
+  <div class="absolute inset-0 flex flex-col">
+    <header class="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-nav px-2 text-nav-ink"><span class="grid size-10 place-items-center text-nav-muted"><i data-lucide="chevron-left" class="size-5"></i></span><span class="min-w-0 flex-1"><span data-slot="back" class="block text-[11px] text-nav-muted"></span><span data-slot="title" class="block truncate font-display text-[15px] font-semibold"></span></span><span class="grid size-10 place-items-center text-nav-muted"><i data-lucide="ellipsis-vertical" class="size-5"></i></span></header>
+    <main data-slot="content" class="relative min-h-0 flex-1 overflow-hidden"></main>
+  </div>
+</template>

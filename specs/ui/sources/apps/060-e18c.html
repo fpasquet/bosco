@@ -1,0 +1,28 @@
+<section id="e18c" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E18c</span>Application Android : poste injoignable<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Quand le téléphone ne trouve plus le poste, l'application affiche un écran plein qui dit pourquoi et réessaie seul. Écran pour téléphone seulement : pas de version desktop.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e18b" class="font-semibold text-doc-accent hover:underline">E18B</a> quand le poste ne répond plus</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e18b" class="font-semibold text-doc-accent hover:underline">E18B</a> dès que le poste répond de nouveau · <a href="#e18a" class="font-semibold text-doc-accent hover:underline">E18A</a> avec « Changer de poste »</span></p>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="flex gap-6 overflow-x-auto p-2"><div><div data-frame="e18c-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900"><div class="flex h-full flex-col"><div class="flex h-7 shrink-0 items-center justify-between px-5 text-xs font-medium bg-canvas"><span class="tabular-nums">15:14</span><span class="flex items-center gap-1.5"><i data-lucide="wifi" class="size-3.5"></i><i data-lucide="signal" class="size-3.5"></i><i data-lucide="battery-full" class="size-3.5"></i></span></div><div class="flex min-h-0 flex-1 flex-col items-center justify-center px-8 text-center" data-clip-ok>
+  <span class="relative grid size-16 place-items-center rounded-full bg-surface-alt text-muted"><i data-lucide="wifi-off" class="size-8"></i><span class="anno -top-2 -right-4">1</span></span>
+  <h1 class="mt-5 font-display text-xl font-semibold tracking-tight">Bosco n'est pas joignable</h1>
+  <p class="relative mt-2 text-muted">Le téléphone doit être sur le même réseau que le poste (<span class="font-mono text-xs text-ink">https://192.168.1.24:4310</span>). Dernière mise à jour à 15:14.<span class="anno -bottom-3 -right-2">3</span></p>
+  <button type="button" class="btn btn-primary mt-6 h-11 w-full next-step">Réessayer</button>
+  <p class="mt-4 text-sm text-muted underline underline-offset-2">Changer de poste</p>
+  <p class="relative mt-8 text-xs text-muted">Nouvelle tentative dans <span class="font-mono tabular-nums">5 s</span><span class="anno -top-3 -right-8">2</span></p>
+  
+</div></div></div></div></div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Le téléphone ne joint Bosco que sur le réseau local du poste, sans service intermédiaire (règle 3) : hors de ce réseau, l'écran le dit et rappelle l'adresse du poste.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>L'application réessaie toute seule toutes les 5 s ; « Réessayer » force une tentative tout de suite, « Changer de poste » ouvre l'appairage d'un autre poste (<a href="#e18a" class="text-doc-accent hover:underline">E18a</a>).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Rien n'est perdu : l'écran garde l'heure de la dernière mise à jour, et les réponses se donnent au retour sur le réseau du poste.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Desktop</b> : sans objet : sur le poste, Bosco injoignable est décrit en <a href="sessions.html#e1f" class="text-doc-accent hover:underline">E1f</a>.</p>
+    </div>
+  </div>
+</section>

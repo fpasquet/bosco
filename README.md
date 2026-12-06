@@ -3,7 +3,7 @@
 Poste de pilotage local des sessions Claude Code : Bosco découvre les sessions du poste, dit laquelle attend une réponse, permet d'autoriser une commande sans changer de fenêtre, et fait tourner une session dans un bac à sable, isolée du poste, sur sa propre branche. Le bosco est le maître d'équipage d'un navire : ici, l'équipage, ce sont les sessions.
 
 - Documentation et téléchargement des applications : [bosco.suitebase.dev](https://bosco.suitebase.dev) ([Télécharger](https://bosco.suitebase.dev/docs/download)).
-- Specs UI et cahier des charges : dépôt de specs `fpasquet/specs`, dossier `bosco/` (artifacts : [specs UI](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1), [cahier des charges](https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4)).
+- Specs UI et cahier des charges : [`specs/`](specs/README.md) (artifacts : [specs UI](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1), [cahier des charges](https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4)).
 - Exigences de développement exportées : [`docs/requirements/`](docs/requirements/README.md).
 - Instructions des agents : [`AGENTS.md`](AGENTS.md).
 
@@ -109,11 +109,12 @@ make docs-build       # export statique du site dans apps/docs/out
 make docs-preview     # l'export servi comme sur Cloudflare Pages, http://127.0.0.1:4891
 make docs-screenshots # captures du site, prises sur Bosco avec les données du fil rouge
 make format
-make tokens           # recopie les tokens des specs (../specs/bosco/ui)
+make specs            # construit les specs et le cahier des charges (specs/)
+make tokens           # recopie les tokens des specs (specs/ui)
 make requirements     # régénère docs/requirements depuis le cahier des charges
 make claude-compat    # vérifie le hook d'autorisation sur le Claude Code installé (NF-09)
 ```
 
 À chaque nouvelle version de Claude Code, `make claude-compat` lance deux sessions courtes sur Haiku, sur l'abonnement : « Autoriser » doit laisser la commande s'exécuter, « Refuser » doit transmettre son motif à l'agent, et la fin de session doit arriver. Le comportement du hook n'est pas documenté par Claude Code (RQ-01).
 
-Les specs se clonent à côté (`~/www/specs` et `~/www/bosco`) : la copie des tokens (`tokens.mjs` du skill `design-system`) et l'export du cahier des charges (`export.mjs` du skill `requirements-doc`) se régénèrent depuis ce clone.
+Les specs vivent dans `specs/` (voir [`specs/README.md`](specs/README.md)) : la copie des tokens (`tokens.mjs` du skill `design-system`) et l'export du cahier des charges (`export.mjs` du skill `requirements-doc`) se régénèrent depuis ce dossier.

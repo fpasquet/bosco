@@ -1,0 +1,118 @@
+<!-- Contexte d'api-tarifs (E9a, onglet Contexte de la page du projet), version simplifiée sans annotations : fond du panneau E9f. -->
+<template id="tpl-backdrop-e9a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="repo-api-tarifs" data-clip-ok>
+  <div class="flex h-full flex-col px-8 pt-6">
+    <div class="flex items-end gap-3"><div><p class="flex items-center gap-1.5 text-xs text-muted"><span>Projets</span><i data-lucide="chevron-right" class="size-3"></i><span class="text-ink">api-tarifs</span></p>
+          <div class="relative mt-1 flex items-center gap-3"><h1 class="font-display text-2xl font-semibold tracking-tight">api-tarifs</h1><span class="relative"><span class="badge badge-ghost badge-sm">git</span></span></div>
+          <p class="mt-0.5 font-mono text-xs text-muted">~/www/api-tarifs · develop</p></div>
+          <div class="ml-auto flex items-center gap-2"><button type="button" class="btn btn-primary whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Nouvelle session</button><button type="button" class="btn btn-ghost btn-square text-muted" aria-label="Actions de api-tarifs"><i data-lucide="ellipsis" class="size-4"></i></button></div></div>
+        <div class="mt-4"><div class="flex items-center gap-5 border-b border-line"><span class="flex items-center gap-2 pb-2.5 text-muted">Sessions</span><span class="-mb-px flex items-center gap-2 border-b-2 border-primary pb-2.5 font-medium">Contexte<span class="badge badge-sm badge-soft badge-warning">1</span></span><span class="flex items-center gap-2 pb-2.5 text-muted">Réglages</span></div></div>
+        <div class="mt-3"><div class="flex items-center justify-end gap-2"><button type="button" class="btn btn-outline whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Nouvelle décision</button><button type="button" class="btn btn-outline whitespace-nowrap"><i data-lucide="eye" class="size-4"></i>Aperçu du texte transmis</button></div></div>
+    <div class="mt-4 flex items-center gap-3 rounded-control border border-warning/30 bg-warning-soft px-4 py-3">
+      <i data-lucide="circle-alert" class="size-5 shrink-0 text-warning"></i>
+      <div class="min-w-0 flex-1"><p class="font-medium">1 décision proposée par un agent attend ta validation</p><p class="mt-0.5 text-[13px] text-muted"><span class="font-mono text-xs">DEC-6</span> · Normaliser les fuseaux horaires avant le calcul du tarif</p></div>
+      <button type="button" class="btn btn-outline whitespace-nowrap">Examiner</button>
+    </div>
+    <div class="mt-4 rounded-card border border-line bg-surface shadow-card">
+      <div class="flex items-center gap-2 rounded-t-card border-b border-line bg-surface-alt px-4 py-2.5"><i data-lucide="scroll-text" class="size-4 text-muted"></i><b class="font-medium">Décisions d'api-tarifs</b><span class="text-xs text-muted">4 acceptées</span></div>
+      <ul class="divide-y divide-line">
+        <li class="flex items-center gap-3 px-4 py-2.5"><span class="w-12 shrink-0 font-mono text-xs text-muted">DEC-1</span><span class="min-w-0 flex-1">Tarifs calculés par l'API, jamais par les sites</span><span class="badge badge-sm badge-soft badge-success whitespace-nowrap">Acceptée</span></li>
+        <li class="flex items-center gap-3 px-4 py-2.5"><span class="w-12 shrink-0 font-mono text-xs text-muted">DEC-2</span><span class="min-w-0 flex-1">Grilles de tarifs versionnées dans le dépôt</span><span class="badge badge-sm badge-soft badge-success whitespace-nowrap">Acceptée</span></li>
+        <li class="flex items-center gap-3 px-4 py-2.5"><span class="w-12 shrink-0 font-mono text-xs text-muted">DEC-3</span><span class="min-w-0 flex-1">Arrondir les prix au centime supérieur, sauf exceptions des grilles</span><span class="badge badge-sm badge-soft badge-success whitespace-nowrap">Acceptée</span></li>
+        <li class="flex items-center gap-3 px-4 py-2.5"><span class="w-12 shrink-0 font-mono text-xs text-muted">DEC-5</span><span class="min-w-0 flex-1">Garder Jest pour les tests</span><span class="badge badge-sm badge-soft badge-success whitespace-nowrap">Acceptée</span></li>
+      </ul>
+    </div>
+    <div class="mt-4 rounded-card border border-line bg-surface shadow-card">
+      <div class="flex items-center gap-2 rounded-t-card border-b border-line bg-surface-alt px-4 py-2.5"><i data-lucide="folders" class="size-4 text-muted"></i><b class="font-medium">Instructions des groupes</b><span class="text-xs text-muted">3 groupes</span></div>
+      <ul class="divide-y divide-line">
+        <li class="flex items-center gap-3 px-4 py-2.5"><b class="font-medium">Tous les projets</b><span class="ml-auto text-xs text-muted">2 lignes</span></li>
+        <li class="flex items-center gap-3 px-4 py-2.5"><b class="font-medium">Club des Trois Lacs</b><span class="ml-auto text-xs text-muted">2 lignes</span></li>
+        <li class="flex items-center gap-3 px-4 py-2.5"><b class="font-medium">Node.js</b><span class="ml-auto text-xs text-muted">2 lignes</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</template>
+<template id="tpl-backdrop-e20a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="tous-projets">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <div class="flex items-end gap-3"><div><p class="text-xs text-muted">Projets</p><div class="relative"><h1 class="mt-1 font-display text-2xl font-semibold tracking-tight">Tous les projets</h1></div><p class="mt-0.5 text-xs text-muted">15 projets · 5 groupes</p></div><div class="ml-auto flex items-center gap-2"><button type="button" class="btn btn-outline relative whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Nouveau groupe</button><button type="button" class="btn btn-primary relative whitespace-nowrap"><i data-lucide="folder-plus" class="size-4"></i>Ajouter des projets</button></div></div>
+        <div class="mt-4 grid min-h-0 grid-cols-[minmax(0,1fr)_380px] gap-4">
+          <div class="flex flex-col gap-4">
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <div class="flex items-center gap-2 px-4 py-2.5"><p class="font-medium">Projets</p><span class="badge badge-ghost badge-sm relative font-mono">15</span></div>
+              <table class="table w-full table-fixed border-collapse text-left whitespace-nowrap">
+                <thead class="text-xs text-muted"><tr class="h-9 border-y border-line"><th class="pl-4 font-medium">Projet</th><th class="w-44 font-medium">Groupes</th><th class="w-28 font-medium">Dernière session</th><th class="w-10"></th></tr></thead>
+                <tbody><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">creneaux</span> <span class="badge badge-ghost badge-sm whitespace-nowrap">monodépôt</span></span><span class="block truncate font-mono text-xs text-muted">~/www/creneaux</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Club des Trois Lacs</span></td><td class="text-muted">il y a 12 s</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">sejours</span> <span class="badge badge-ghost badge-sm whitespace-nowrap">monodépôt</span></span><span class="block truncate font-mono text-xs text-muted">~/www/sejours</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Gîtes du Haut-Vallon</span></td><td class="text-muted">il y a 3 s</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">maison</span> <span class="badge badge-ghost badge-sm whitespace-nowrap">monodépôt</span></span><span class="block truncate font-mono text-xs text-muted">~/www/maison</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Perso</span></td><td class="text-muted">il y a 40 s</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">api-tarifs</span></span><span class="block truncate font-mono text-xs text-muted">~/www/api-tarifs</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Club des Trois Lacs</span> <span class="badge badge-ghost badge-sm">+1</span></td><td class="text-muted">il y a 5 s</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">site-clubs</span></span><span class="block truncate font-mono text-xs text-muted">~/www/site-clubs</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Club des Trois Lacs</span></td><td class="text-muted">il y a 2 j</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr><tr class="h-row border-b border-line"><td class="pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder" class="size-4 shrink-0 text-muted"></i><span class="min-w-0"><span class="flex items-center gap-1.5"><span class="truncate font-medium">notes-clubs</span></span><span class="block truncate font-mono text-xs text-muted">~/Documents/notes-clubs</span></span></span></td><td><span class="badge badge-ghost badge-sm whitespace-nowrap">Aucun groupe</span></td><td class="text-muted">il y a 5 j</td><td class="pr-3 text-right"><i data-lucide="chevron-right" class="inline size-4 text-muted"></i></td></tr>
+                  <tr class="h-9 border-b border-line text-muted"><td colspan="4" class="pl-4">+ 9 autres projets</td></tr>
+                  <tr class="h-row text-muted"><td colspan="4" class="relative pl-4"><span class="flex items-center gap-2.5"><i data-lucide="folder-open" class="size-4 shrink-0"></i><span class="min-w-0 flex-1">Hors projet</span><span class="pr-4 font-mono text-xs">4 sessions</span></span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <div class="flex items-center gap-2 px-4 py-2.5"><p class="font-medium">Suggestions</p><span class="badge badge-ghost badge-sm font-mono">1</span><span class="ml-1 text-xs text-muted">Dossiers où une session a tourné, hors de tes projets</span></div>
+              <div class="flex items-center gap-3 border-t border-line px-4 py-2.5"><i data-lucide="folder-git-2" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">essais-css</p><p class="truncate font-mono text-xs text-muted">~/www/essais-css · 2 sessions · il y a 9 j</p></div><span class="btn btn-outline btn-sm">Ajouter</span><span class="btn btn-ghost btn-sm text-muted">Ignorer</span></div>
+              
+            </div>
+          </div>
+          <div class="relative self-start rounded-card border border-line bg-surface shadow-card">
+            <div class="flex items-center gap-2 px-4 py-2.5"><p class="font-medium">Groupes</p></div>
+            <ul class="divide-y divide-line border-t border-line">
+              <li class="flex items-center gap-3 px-4 py-2.5"><i data-lucide="layers" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">Club des Trois Lacs</p><p class="text-xs text-muted">3 projets · client</p></div><i data-lucide="chevron-right" class="size-4 text-muted"></i></li>
+              <li class="flex items-center gap-3 px-4 py-2.5"><i data-lucide="layers" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">Gîtes du Haut-Vallon</p><p class="text-xs text-muted">2 projets · client</p></div><i data-lucide="chevron-right" class="size-4 text-muted"></i></li>
+              <li class="flex items-center gap-3 px-4 py-2.5"><i data-lucide="layers" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">Perso</p><p class="text-xs text-muted">2 projets</p></div><i data-lucide="chevron-right" class="size-4 text-muted"></i></li>
+              <li class="flex items-center gap-3 px-4 py-2.5"><i data-lucide="layers" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">Node.js</p><p class="text-xs text-muted">12 projets</p></div><i data-lucide="chevron-right" class="size-4 text-muted"></i></li>
+              <li class="flex items-center gap-3 px-4 py-2.5"><i data-lucide="layers" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">NestJS</p><p class="text-xs text-muted">2 projets</p></div><span class="flex items-center gap-1 text-xs text-muted" title="Hors barre latérale"><i data-lucide="eye-off" class="size-4"></i>hors barre latérale</span></li>
+              <li class="flex items-center gap-3 bg-surface-alt px-4 py-2.5"><i data-lucide="library" class="size-4 shrink-0 text-muted"></i><div class="min-w-0 flex-1"><p class="font-medium">Tous les projets</p><p class="text-xs text-muted">15 projets · instructions seulement</p></div><i data-lucide="chevron-right" class="size-4 text-muted"></i></li>
+            </ul>
+            
+          </div>
+        </div>
+      </div>
+</div>
+</template>
+
+<!-- Onglet Réglages de la page d'api-tarifs (E21a), version simplifiée sans annotations : fond de E21b. -->
+<template id="tpl-backdrop-e21a">
+<div class="absolute inset-0" data-use="shell-desktop" data-active="repo-api-tarifs" data-clip-ok>
+      <div class="flex h-full flex-col px-8 pt-6">
+        <div class="flex items-end gap-3"><div><p class="flex items-center gap-1.5 text-xs text-muted"><span>Projets</span><i data-lucide="chevron-right" class="size-3"></i><span class="text-ink">api-tarifs</span></p>
+          <div class="relative mt-1 flex items-center gap-3"><h1 class="font-display text-2xl font-semibold tracking-tight">api-tarifs</h1><span class="relative"><span class="badge badge-ghost badge-sm">git</span></span></div>
+          <p class="mt-0.5 font-mono text-xs text-muted">~/www/api-tarifs · develop</p></div>
+          <div class="ml-auto flex items-center gap-2"><button type="button" class="btn btn-primary whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Nouvelle session</button><button type="button" class="btn btn-ghost btn-square text-muted" aria-label="Actions de api-tarifs"><i data-lucide="ellipsis" class="size-4"></i></button></div></div>
+        <div class="mt-4"><div class="flex items-center gap-5 border-b border-line"><span class="flex items-center gap-2 pb-2.5 text-muted">Sessions</span><span class="flex items-center gap-2 pb-2.5 text-muted">Contexte<span class="badge badge-warning badge-sm font-mono">1</span></span><span class="-mb-px flex items-center gap-2 border-b-2 border-primary pb-2.5 font-medium">Réglages</span></div></div>
+        <div class="mt-4 grid min-h-0 grid-cols-[minmax(0,1fr)_380px] gap-4">
+          <div class="flex flex-col gap-4">
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <p class="px-4 py-2.5 text-xs font-semibold text-muted">Identité</p>
+              <div class="divide-y divide-line border-t border-line"><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Nom affiché</span><div class="min-w-0 flex-1"><div class="input input-sm w-64">api-tarifs</div></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Chemin</span><div class="min-w-0 flex-1"><span class="font-mono text-xs">~/www/api-tarifs</span></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Branche principale</span><div class="min-w-0 flex-1"><span class="font-mono text-xs">develop</span></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Worktrees rattachés</span><div class="min-w-0 flex-1"><span>2</span></div></div></div>
+              
+            </div>
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <p class="px-4 py-2.5 text-xs font-semibold text-muted">Groupes</p>
+              <div class="divide-y divide-line border-t border-line"><div class="flex flex-wrap items-center gap-2 px-4 py-3"><span class="badge badge-ghost gap-1.5">Club des Trois Lacs<i data-lucide="x" class="size-3 text-muted"></i></span><span class="badge badge-ghost gap-1.5">Node.js<i data-lucide="x" class="size-3 text-muted"></i></span><span class="btn btn-outline btn-sm ml-2 whitespace-nowrap"><i data-lucide="plus" class="size-4"></i>Ajouter à un groupe<i data-lucide="chevron-down" class="size-4 text-muted"></i></span></div></div>
+              
+            </div>
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <p class="px-4 py-2.5 text-xs font-semibold text-muted">Sessions</p>
+              <div class="divide-y divide-line border-t border-line"><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Profil</span><div class="min-w-0 flex-1"><div class="input input-sm w-80 justify-between"><span class="flex items-center gap-1.5">Hériter</span><i data-lucide="chevron-down" class="size-4 text-muted"></i></div><p class="mt-1 text-xs text-muted">Hérité · profil par défaut (pro)</p></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Autorisations</span><div class="min-w-0 flex-1"><div class="input input-sm w-80 justify-between"><span class="flex items-center gap-1.5">Hériter</span><i data-lucide="chevron-down" class="size-4 text-muted"></i></div><p class="mt-1 text-xs text-muted">Hérité · défaut du profil pro (Demander)</p></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Modèle</span><div class="min-w-0 flex-1"><div class="input input-sm w-80 justify-between"><span class="flex items-center gap-1.5">Sonnet 5.5</span><i data-lucide="chevron-down" class="size-4 text-muted"></i></div><p class="mt-1 text-xs text-muted">Réglé ici</p></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Effort</span><div class="min-w-0 flex-1"><div class="input input-sm w-80 justify-between"><span class="flex items-center gap-1.5">élevé</span><i data-lucide="chevron-down" class="size-4 text-muted"></i></div><p class="mt-1 text-xs text-muted">Réglé ici</p></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Où elle tourne par défaut</span><div class="min-w-0 flex-1"><div class="flex w-64 gap-1 rounded-control border border-line-strong bg-surface p-0.5" role="radiogroup" aria-label="Où elle tourne par défaut"><span role="radio" aria-checked="false" class="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-control text-muted"><i data-lucide="monitor" class="size-4"></i>Sur le poste</span><span role="radio" aria-checked="true" class="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-control bg-primary-soft font-medium text-primary"><i data-lucide="box" class="size-4"></i>Bac à sable</span></div><p class="mt-1 text-xs text-muted">Dernier choix d'une nouvelle session</p></div></div><div class="flex items-center gap-4 px-4 py-2.5"><span class="w-44 shrink-0 text-muted">Branche de départ du bac à sable</span><div class="min-w-0 flex-1"><div class="input input-sm w-64 font-mono">develop</div></div></div></div>
+              
+            </div>
+            <div class="relative rounded-card border border-line bg-surface shadow-card">
+              <p class="px-4 py-2.5 text-xs font-semibold text-muted">Domaines du projet</p>
+              <div class="divide-y divide-line border-t border-line"><div class="px-4 py-2.5"><p class="text-xs text-muted">S'ajoutent à la liste générale des domaines autorisés du bac à sable.</p></div><div class="flex items-center gap-3 px-4 py-2"><i data-lucide="globe" class="size-4 shrink-0 text-muted"></i><span class="min-w-0 flex-1 truncate font-mono text-xs">paiement.exemple.dev</span><span class="btn btn-ghost btn-sm btn-square text-muted"><i data-lucide="x" class="size-4"></i></span></div><div class="flex items-center gap-3 px-4 py-2"><i data-lucide="globe" class="size-4 shrink-0 text-muted"></i><span class="min-w-0 flex-1 truncate font-mono text-xs">grilles.exemple.dev</span><span class="btn btn-ghost btn-sm btn-square text-muted"><i data-lucide="x" class="size-4"></i></span></div><div class="flex gap-2 px-4 py-2.5"><span class="input input-sm flex-1 font-mono text-muted">Ajouter un domaine</span><span class="btn btn-outline btn-sm">Ajouter</span></div></div>
+              
+            </div>
+            <div class="relative flex items-center gap-3 px-1"><span class="btn btn-ghost text-error whitespace-nowrap"><i data-lucide="folder-minus" class="size-4"></i>Retirer le projet</span><span class="text-xs text-muted">Ne touche à rien sur le poste.</span></div>
+          </div>
+          <div class="relative self-start rounded-card border border-line bg-surface shadow-card">
+            <p class="px-4 py-2.5 text-xs font-semibold text-muted">Activité</p>
+            <div class="divide-y divide-line border-t border-line">
+              <div class="flex items-baseline justify-between px-4 py-2.5"><span class="text-muted">30 derniers jours</span><span class="font-mono text-xs">38 sessions · 51,05 $</span></div>
+              <div class="flex items-baseline justify-between px-4 py-2.5"><span class="text-muted">Dernière session</span><span>il y a 5 s</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+</div>
+</template>

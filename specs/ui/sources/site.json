@@ -1,0 +1,19 @@
+{
+  "title": "Bosco",
+  "heading": "Bosco · tableau de bord local des sessions d'agents",
+  "intro": [
+    "Bosco surveille sur ton poste les sessions Claude Code, interactives ou lancées sans terminal par un worker. Il dit d'abord quelle session attend ta réponse, puis où en sont les autres et combien elles coûtent.",
+    "Le nom vient du bosco, le maître d'équipage d'un navire : il fait travailler l'équipage et rend compte au capitaine. Ici, l'équipage, ce sont tes sessions et le worker ; le capitaine, c'est toi (voir <a href=\"sessions/index.html#identite\" class=\"text-doc-accent underline\">le nom et le logo</a>).",
+    "Interface retenue : proposition A « Tour de contrôle », thème « Atelier clair » (voir <a href=\"propositions.html#a\" class=\"text-doc-accent underline\">les propositions</a>)."
+  ],
+  "artifact": "https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1",
+  "assets": "../../apps/web/public",
+  "lots": [
+    "sessions",
+    "contexte",
+    "apps",
+    "reglages"
+  ],
+  "daisyui": "5.7.50",
+  "implementation": true
+}

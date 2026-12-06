@@ -1,0 +1,81 @@
+<section id="e4b" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E4b</span>Sources : installation du suivi en direct<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Un panneau latéral, au-dessus de la liste des sources, guide l'installation du suivi en direct d'un profil en trois étapes : ce que cela permet, l'installation, la vérification. Ici, la dernière étape est terminée.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e4a" class="text-doc-accent hover:underline">E4a</a> (« Vérifier le suivi en direct » ou « Installer ») · <a href="sessions.html#e1a" class="text-doc-accent hover:underline">E1a</a> via « Ensuite : suivi en direct »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="sessions.html#e1b" class="text-doc-accent hover:underline">E1b</a> au clic sur « Terminer » · <a href="#e4a" class="text-doc-accent hover:underline">E4a</a> en fermant le panneau</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e4b-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink">
+      <div data-use="backdrop-e4a" data-backdrop></div>
+      <div class="absolute inset-0 bg-overlay"></div>
+      <div class="absolute inset-y-0 right-0 flex w-[460px] flex-col bg-surface shadow-overlay">
+        <div class="flex items-start gap-3 border-b border-line px-6 py-5"><div class="min-w-0 flex-1"><h2 class="font-display text-lg font-semibold">Suivi en direct · perso</h2><p class="mt-0.5 font-mono text-xs text-muted">~/.claude-perso</p></div><span class="grid size-8 place-items-center rounded-control text-muted"><i data-lucide="x" class="size-4"></i></span></div>
+        <div class="flex flex-col gap-6 px-6 py-6">
+          <ol class="flex items-center gap-2 text-sm">
+            <li class="flex items-center gap-2 text-muted"><span class="grid size-6 place-items-center rounded-full bg-success-soft text-success"><i data-lucide="check" class="size-3.5"></i></span>Présentation</li>
+            <li class="h-px w-5 bg-line"></li>
+            <li class="flex items-center gap-2 text-muted"><span class="grid size-6 place-items-center rounded-full bg-success-soft text-success"><i data-lucide="check" class="size-3.5"></i></span>Installation</li>
+            <li class="h-px w-5 bg-line"></li>
+            <li class="flex items-center gap-2 font-medium"><span class="grid size-6 place-items-center rounded-full bg-success text-xs text-on-primary"><i data-lucide="check" class="size-3.5"></i></span>Vérification</li>
+          </ol>
+          <div class="relative"><div class="flex items-center gap-2 rounded-control bg-success-soft px-3 py-2.5 text-success"><i data-lucide="circle-check" class="size-4 shrink-0"></i><b class="font-semibold">Le suivi en direct fonctionne pour perso</b></div><span class="anno -top-3 -right-3">1</span></div>
+          <div class="relative">
+            <p class="mb-2 text-xs font-medium text-muted">Vérification</p>
+            <ul class="divide-y divide-line rounded-card border border-line bg-surface">
+              <li class="flex items-center gap-2 px-3 py-2.5"><i data-lucide="check" class="size-4 shrink-0 text-success"></i>Réglages écrits<span class="ml-auto font-mono text-xs text-muted">~/.claude-perso</span></li>
+              <li class="flex items-center gap-2 px-3 py-2.5"><i data-lucide="check" class="size-4 shrink-0 text-success"></i>Bosco joignable<span class="ml-auto font-mono text-xs text-muted">port local</span></li>
+              <li class="flex items-center gap-2 px-3 py-2.5"><i data-lucide="check" class="size-4 shrink-0 text-success"></i>Signal reçu d'une session ouverte<span class="ml-auto font-mono text-xs text-muted">il y a 2 s</span></li>
+              <li class="flex items-center gap-2 px-3 py-2.5"><i data-lucide="check" class="size-4 shrink-0 text-success"></i>Réponse aux autorisations<span class="ml-auto font-mono text-xs text-muted">vérifiée</span></li>
+            </ul>
+            <span class="anno -top-3 -right-3">3</span>
+          </div>
+          <div class="relative rounded-card border border-line bg-surface-alt/60 p-3.5">
+            <p class="text-xs font-medium text-muted">Ce qui a été installé</p>
+            <p class="mt-1.5">Bosco a ajouté ses réglages au profil perso. Tes réglages d'avant sont conservés.</p>
+            <p class="mt-2 text-xs text-muted">6 événements suivis : démarrage et fin de session, ton message, action de l'agent, demande d'autorisation, fin de tour.</p>
+            <p class="mt-2 flex items-center gap-2 text-xs"><span class="checkbox checkbox-xs checkbox-primary" role="checkbox" aria-checked="true"></span>Serveur Bosco ajouté au profil (décisions)</p>
+            <p class="mt-2 flex items-center gap-2 text-xs"><span class="checkbox checkbox-xs checkbox-primary" role="checkbox" aria-checked="true"></span>Une copie des réglages d'avant a été gardée</p>
+            <span class="anno -top-3 -right-3">2</span>
+          </div>
+          <div class="relative flex items-start gap-2 text-xs text-muted"><i data-lucide="box" class="mt-0.5 size-4 shrink-0"></i><p class="pr-6">La source « Bacs à sable » n'a pas de suivi en direct à installer : c'est Bosco qui lance ces sessions.</p><span class="anno top-1/2 right-0 -translate-y-1/2">4</span></div>
+        </div>
+        <div class="relative mt-auto flex items-center gap-3 border-t border-line px-6 py-4"><button type="button" class="btn btn-ghost text-muted"><i data-lucide="trash-2" class="size-4"></i>Désinstaller</button>
+          <button type="button" class="btn btn-outline ml-auto">Précédent</button><button type="button" class="btn btn-primary next-step">Terminer</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e4b-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="shell-mobile" data-active="reglages" data-slot-title="Réglages">
+          <div class="h-full overflow-hidden" data-clip-ok>
+            <div class="relative m-3 rounded-card border border-line bg-surface p-4 text-center">
+              <span class="mx-auto grid size-12 place-items-center rounded-full bg-primary-soft text-primary"><i data-lucide="monitor" class="size-6"></i></span>
+              <b class="mt-3 block font-display text-base font-semibold">Le suivi en direct s'installe depuis le poste</b>
+              <p class="mt-1.5 text-muted">Ouvre Bosco sur l'ordinateur, dans Réglages › Sources, pour installer ou retirer le suivi d'un profil. Ici, tu peux seulement vérifier son état.</p>
+              <span class="anno -top-2 -right-2">5</span>
+            </div>
+            <p class="relative mx-4 mt-4 text-xs font-medium text-muted">État du suivi en direct<span class="anno top-1/2 left-36 -translate-y-1/2">3</span></p>
+            <div class="relative mx-3 mt-1.5 divide-y divide-line rounded-card border border-line bg-surface">
+              <div class="flex items-center gap-3 px-3 py-3"><span class="grid size-8 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="font-medium">pro</p><p class="text-xs text-success">Installé</p></div><span class="text-xs text-muted">il y a 3 s</span></div>
+              <div class="flex items-center gap-3 px-3 py-3"><span class="grid size-8 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="square-terminal" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="font-medium">perso</p><p class="text-xs text-success">Installé</p></div><span class="text-xs text-muted">il y a 40 s</span></div>
+              <div class="flex items-center gap-3 px-3 py-3"><span class="grid size-8 shrink-0 place-items-center rounded-control bg-surface-alt text-muted"><i data-lucide="box" class="size-4"></i></span><div class="min-w-0 flex-1"><p class="font-medium">Bacs à sable</p><p class="text-xs text-muted">Piloté par Bosco, rien à installer</p></div><span class="text-xs text-muted"></span></div>
+              <span class="anno -bottom-2 -right-2">4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>L'installation se fait profil par profil et se défait en un clic : « Désinstaller » remet les réglages d'avant. Le panneau garde l'écran des sources visible derrière lui. Si Bosco est arrêté, Claude Code continue normalement.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>Rien n'est installé sans clic. À l'étape d'installation, une copie des réglages actuels du profil est gardée par défaut (case cochée), et les réglages existants sont conservés : Bosco ajoute les siens sans rien remplacer. Un seul Bosco suit un profil : si un autre Bosco du poste y avait installé le suivi (celui des développements, ou l'application du poste), ses réglages sont remplacés par ceux de ce Bosco, pour que Claude Code ne signale pas d'erreur quand l'autre est arrêté. L'étape montre d'abord les 6 événements qui seront suivis et le serveur Bosco ajouté au profil (décisions).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>La vérification repose sur un vrai signal d'une session ouverte, pas sur la seule écriture des réglages. Si aucune session n'est ouverte, l'étape l'indique : « Ouvre une session Claude Code dans ce profil pour terminer la vérification ».</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>La source « Bacs à sable » n'a pas de suivi en direct à installer : c'est Bosco qui lance ces sessions (<a href="#e4a" class="text-doc-accent hover:underline">E4a</a>, pastille 10). « Terminer » ramène à <a href="sessions.html#e1b" class="text-doc-accent hover:underline">E1b</a>, où le bandeau « T'attend » propose désormais « Autoriser » et « Refuser ».</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : l'installation se fait sur le poste, pas sur le téléphone. L'écran mobile renvoie à l'ordinateur et montre seulement l'état du suivi des trois sources (pas de bouton d'installation ni de désinstallation).</p>
+    </div>
+  </div>
+</section>

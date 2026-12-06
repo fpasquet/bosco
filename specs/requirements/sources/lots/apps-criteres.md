@@ -1,0 +1,24 @@
+<!-- Critères d'acceptation du lot Lot 4 · Applications. -->
+
+#### Critères d'acceptation
+
+##### E17 · Application du poste
+
+- **CA-APPS-01** · [E17a](#e17a) · Étant donné l'application du poste lancée sans service Bosco, quand elle s'ouvre, alors elle démarre le service et montre l'interface de Bosco dans sa fenêtre ; fermer la fenêtre garde Bosco dans la barre système, « Quitter Bosco » arrête le service ; « Lancer au démarrage » démarre Bosco à l'ouverture de session, fenêtre fermée.
+- **CA-APPS-02** · [E17a](#e17a) · Étant donné des sessions qui t'attendent, quand la personne regarde la barre système, alors l'icône porte leur nombre, et son menu les liste ; un clic ouvre la session dans la fenêtre ; « Nouvelle session » ouvre E16a ; « Suspendre les notifications 1 h » les coupe une heure.
+- **CA-APPS-03** · [E17a](#e17a) · Étant donné l'application du poste, quand une notification part (règles d'E15), alors elle s'affiche en notification native du bureau, avec « Ouvrir » qui ouvre la session dans la fenêtre ; le service ne l'envoie pas une seconde fois.
+- **CA-APPS-04** · [E17b](#e17b) · Étant donné un service Bosco qui répond déjà sur le poste, quand l'application s'ouvre la première fois, alors elle propose de s'y relier (choix par défaut) ou de le remplacer ; reliée, elle n'est qu'une fenêtre sur le service, et Bosco reste utilisable dans le navigateur, comme avant.
+- **CA-APPS-09** · [E17a](#e17a) · Étant donné le paquet de l'application du poste installé sur Debian ou Ubuntu, sans Node sur le poste, quand elle s'ouvre, alors elle démarre Bosco avec le Node qu'elle embarque et son bac à sable activé ; installer un paquet plus récent garde les sessions et les réglages.
+- **CA-APPS-10** · [E17c](#e17c), [E17d](#e17d) · Étant donné un paquet plus récent de l'application installé pendant que Bosco tourne, quand l'application le remarque, alors elle le signale une fois par une notification et en tête du menu de la barre système, et « Relancer Bosco » arrête son service puis rouvre l'application et le service sur la nouvelle version ; étant donné des données mises à jour par un Bosco plus récent, quand une version plus ancienne démarre, alors son service refuse de démarrer sans rien modifier, et l'application le dit.
+
+- **CA-APPS-11** · [E17a](#e17a) · Étant donné l'AppImage de l'application du poste, quand une version plus récente est publiée sur le canal choisi, alors elle la télécharge en arrière-plan (une recherche par jour au plus), le dit par une notification et propose en tête du menu de la barre système « Relancer pour mettre à jour · version X », qui l'installe et relance Bosco.
+- **CA-APPS-13** · [E17a](#e17a) · Étant donné le workflow Release lancé sur un canal, quand il calcule la version, alors une stable prend celle des Conventional Commits (ou celle demandée), une beta la beta suivante (X.Y.Z-beta.N), toujours plus récente que toute version étiquetée ; le versionCode Android croît toujours, une stable après ses betas.
+- **CA-APPS-14** · [E17a](#e17a) · Étant donné le workflow Release hors essai à blanc, quand tout est construit, alors il pousse le commit « chore(release): vX.Y.Z » et l'étiquette sur main, puis crée la release (pre-release pour une beta) avec les notes de la version, le paquet .deb, l'AppImage, latest-linux.yml (ou beta-linux.yml), l'APK signé avec la clé de release et SHA256SUMS ; sans la clé de release, il s'arrête ; un essai à blanc ne publie rien.
+
+##### E18 · Application Android
+
+- **CA-APPS-05** · [E18a](#e18a) · Étant donné le QR code d'appairage du poste (E4c), quand l'application Android le scanne et que le code est saisi, alors elle s'appaire, ne fait confiance qu'au certificat dont le QR code donne l'empreinte (sans avertissement), et garde son accès dans le trousseau du téléphone.
+- **CA-APPS-06** · [E18b](#e18b) · Étant donné l'application appairée sur le réseau du poste, quand elle s'ouvre, alors elle montre l'interface téléphone de Bosco telle qu'elle est dans le navigateur ; un lien de notification ouvre la session.
+- **CA-APPS-07** · [E18c](#e18c) · Étant donné le poste injoignable, quand l'application s'ouvre ou perd la connexion, alors elle le dit, avec l'adresse et la dernière mise à jour, réessaie toute seule et propose « Réessayer » et « Changer de poste ».
+- **CA-APPS-08** · [E18d](#e18d) · Étant donné « Rester connecté en arrière-plan » activé (désactivé par défaut), quand l'application est fermée sur le réseau du poste, alors une notification permanente « Bosco suit tes sessions » le signale et les notifications de Bosco arrivent ; « Autoriser » depuis une notification demande la confirmation du téléphone ; « Oublier ce poste » révoque l'accès, sur le poste aussi.
+- **CA-APPS-12** · [E18b](#e18b) · Étant donné l'application Android, quand elle ouvre l'interface, alors elle donne sa version à la page (« BoscoAndroid/0.3.0 »), que l'onglet À propos affiche, et ses réglages la montrent.

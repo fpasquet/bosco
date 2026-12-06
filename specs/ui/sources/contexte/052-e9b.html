@@ -1,0 +1,83 @@
+<section id="e9b" class="mt-16 scroll-mt-16">
+  <h2 class="flex flex-wrap items-baseline gap-2.5 text-xl font-semibold"><span class="font-mono text-sm font-medium text-doc-accent">E9b</span>Décision proposée par un agent, à valider<span class="rounded bg-doc-new/15 px-1.5 py-0.5 font-doc text-xs font-semibold text-doc-new">Nouveau</span></h2>
+  <p class="mt-1 max-w-[80ch] text-[15px] text-doc-muted">Une décision écrite par l'agent de la session « Monter TypeScript en version 6 » (en bac à sable) pendant son travail. Elle n'est transmise à personne tant que tu ne l'as pas acceptée, modifiée ou refusée.</p>
+  <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-doc-muted"><span><b class="font-semibold text-doc-fg">Depuis</b> <a href="#e9a" class="font-semibold text-doc-accent hover:underline">E9a</a> avec « Examiner »</span><span><b class="font-semibold text-doc-fg">Ensuite</b> <a href="#e9a" class="font-semibold text-doc-accent hover:underline">E9a</a> une fois acceptée ou refusée · <a href="sessions.html#e2a" class="font-semibold text-doc-accent hover:underline">Lot 1 · E2a</a> avec le lien vers la session</span></p>
+
+  <p class="mt-4 mb-1.5 font-mono text-xs text-doc-muted">Desktop · 1280 × 820 (page entière)</p>
+  <div class="w-fit max-w-full overflow-x-auto rounded-xl border border-doc-line bg-doc-card">
+    <div data-frame="e9b-desktop" class="relative h-[820px] w-[1280px] overflow-hidden bg-canvas font-sans text-sm text-ink" data-use="shell-desktop" data-active="repo-api-tarifs">
+      <div class="flex h-full flex-col px-8 pt-6">
+        <p class="text-xs text-muted">Projets › api-tarifs › Contexte › DEC-6</p>
+        <div class="mt-2 flex items-center gap-2.5"><span class="badge badge-sm badge-soft badge-warning gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-warning"></span>Proposée</span><h1 class="font-display text-xl font-semibold tracking-tight"><span class="font-mono text-base text-muted">DEC-6</span> · Normaliser les fuseaux horaires avant le calcul du tarif</h1></div>
+        <p class="mt-1.5 flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-muted"><i data-lucide="bot" class="size-3.5"></i>Proposée par l'agent de la session « Monter TypeScript en version 6 » · 14:54 · api-tarifs</p>
+
+        <div class="mt-5 flex min-h-0 flex-1 gap-6">
+          <div class="relative flex min-w-0 flex-1 flex-col gap-5 self-start rounded-card border border-line bg-surface px-6 py-5 shadow-card">
+            <span class="anno -top-3 -right-3">2</span>
+            <div><p class="text-xs font-semibold tracking-wider text-muted uppercase">Contexte</p><p class="mt-1.5">Un créneau réservé depuis un autre fuseau horaire tombe dans la mauvaise grille : 23:30 à Paris est 22:30 à Londres, donc facturé en heures pleines.</p></div>
+            <div><p class="text-xs font-semibold tracking-wider text-muted uppercase">Décision</p><p class="mt-1.5">Convertir le créneau dans le fuseau du club avant le calcul, et garder l'heure d'origine dans la réservation.</p></div>
+            <div><p class="text-xs font-semibold tracking-wider text-muted uppercase">Conséquences</p>
+              <ul class="mt-1.5 list-disc space-y-1 pl-5"><li>Un même créneau a le même tarif, d'où qu'il soit réservé.</li><li>La réservation garde l'heure d'origine : seul le calcul utilise l'heure du club.</li></ul></div>
+            <div><p class="text-xs font-semibold tracking-wider text-muted uppercase">Alternatives écartées</p>
+              <ul class="mt-1.5 list-disc space-y-1 pl-5"><li>Calculer le tarif dans le fuseau de la personne : un même créneau aurait deux prix selon l'origine de la réservation.</li></ul></div>
+            <p class="flex items-center gap-1.5 border-t border-line pt-3 text-[13px] font-medium text-primary underline underline-offset-2"><i data-lucide="message-square" class="size-4"></i>Voir le moment de la proposition dans la session</p>
+          </div>
+
+          <div class="flex w-[300px] shrink-0 flex-col gap-4">
+            <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Si tu l'acceptes</p>
+              <ul class="mt-2 flex flex-col gap-2 text-[13px]"><li class="flex items-start gap-2"><i data-lucide="check" class="mt-0.5 size-4 shrink-0 text-success"></i>Transmise aux prochains agents d'api-tarifs</li><li class="flex items-start gap-2"><i data-lucide="minus" class="mt-0.5 size-4 shrink-0 text-muted"></i>Pas aux sessions déjà lancées</li></ul>
+              <span class="anno -top-3 -right-3">3</span></div>
+            <div class="rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Liée à</p>
+              <ul class="mt-2 flex flex-col gap-2 text-[13px]"><li class="flex items-center gap-2"><span class="font-mono text-xs">DEC-3</span><span class="badge badge-sm badge-ghost whitespace-nowrap">précise</span></li><li><p class="text-xs">Session « Monter TypeScript en version 6 »</p><p class="text-xs text-muted">à l'origine de la proposition</p></li></ul></div>
+            <div class="relative rounded-card border border-line bg-surface px-4 py-3 shadow-card"><p class="text-xs font-semibold text-muted">Enregistrement</p>
+              <p class="mt-2 text-[13px]">Gardée dans Bosco avec son historique : proposée par l'agent, validée par toi.</p>
+              <span class="anno -top-3 -right-3">5</span></div>
+          </div>
+        </div>
+
+        <div class="-mx-8 flex items-center gap-3 border-t border-line bg-surface px-8 py-4">
+          <div class="relative"><button type="button" class="btn btn-outline whitespace-nowrap">Refuser</button><span class="anno -top-3 -right-3">4</span></div>
+          <span class="text-xs text-muted">Motif facultatif, noté dans l'historique</span>
+          <button type="button" class="btn btn-ghost ml-auto whitespace-nowrap text-muted"><i data-lucide="pencil" class="size-4"></i>Modifier avant d'accepter</button>
+          <div class="relative"><button type="button" class="btn btn-primary next-step whitespace-nowrap"><i data-lucide="check" class="size-4"></i>Accepter</button><span class="anno -top-3 -right-3">1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[auto_minmax(0,1fr)]">
+    <div class="min-w-0">
+      <p class="mb-1.5 font-mono text-xs text-doc-muted">Mobile · 390 × 844</p>
+      <div class="overflow-x-auto p-2">
+        <div data-frame="e9b-mobile" class="relative h-[844px] w-[390px] overflow-hidden rounded-[2rem] bg-canvas font-sans text-sm text-ink ring-8 ring-zinc-900" data-use="mobile-pushed" data-slot-back="api-tarifs" data-slot-title="DEC-6">
+          <div class="h-full overflow-hidden pb-24" data-clip-ok>
+            <div class="border-b border-line bg-surface px-4 py-3"><div class="flex items-center gap-2"><span class="badge badge-sm badge-soft badge-warning gap-1.5 whitespace-nowrap"><span class="size-1.5 rounded-full bg-warning"></span>Proposée</span><span class="font-mono text-[11px] whitespace-nowrap text-muted">api-tarifs · session TypeScript 6 · 14:54</span></div><p class="mt-2 font-medium">Normaliser les fuseaux horaires avant le calcul du tarif</p></div>
+            <div class="relative mx-3 mt-3 divide-y divide-line rounded-card border border-line bg-surface">
+              <span class="anno -top-3 -right-1">2</span>
+              <div class="px-3 py-2.5"><p class="flex h-6 items-center text-xs font-semibold tracking-wider text-muted uppercase">Contexte<i data-lucide="chevron-up" class="ml-auto size-4"></i></p><p class="mt-1 text-[13px]">Un créneau réservé depuis un autre fuseau horaire tombe dans la mauvaise grille : 23:30 à Paris est 22:30 à Londres, donc facturé en heures pleines.</p></div>
+              <div class="px-3 py-2.5"><p class="flex h-6 items-center text-xs font-semibold tracking-wider text-muted uppercase">Décision<i data-lucide="chevron-up" class="ml-auto size-4"></i></p><p class="mt-1 text-[13px]">Convertir le créneau dans le fuseau du club avant le calcul, et garder l'heure d'origine dans la réservation.</p></div>
+              <p class="flex h-11 items-center px-3 text-xs font-semibold tracking-wider text-muted uppercase">Conséquences<i data-lucide="chevron-down" class="ml-auto size-4"></i></p>
+              <p class="flex h-11 items-center px-3 text-xs font-semibold tracking-wider text-muted uppercase">Alternatives écartées<i data-lucide="chevron-down" class="ml-auto size-4"></i></p>
+            </div>
+            <div class="relative mx-3 mt-3 rounded-card border border-line bg-surface-alt px-3 py-2.5 text-xs text-muted"><p class="font-medium text-ink">Si tu l'acceptes</p><p class="mt-1">Transmise aux prochains agents d'api-tarifs, pas aux sessions déjà lancées.</p><span class="anno -top-3 -right-1">3</span></div>
+            <p class="mx-3 mt-3 flex items-center gap-1.5 text-[13px] font-medium text-primary underline underline-offset-2"><i data-lucide="message-square" class="size-4"></i>Voir le moment dans la session</p>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 flex gap-2 border-t border-line bg-surface p-3">
+            <div class="relative flex-1"><button type="button" class="btn btn-outline btn-block h-11">Refuser</button><span class="anno -top-3 -right-1">4</span></div>
+            <div class="relative flex-1"><button type="button" class="btn btn-primary btn-block next-step h-11"><i data-lucide="check" class="size-4"></i>Accepter</button><span class="anno -top-3 -right-1">1</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ol class="flex flex-col gap-3 text-[15px] text-doc-muted">
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">1</b><span>Seul un humain accepte : l'agent propose, il ne peut ni accepter sa décision, ni la modifier une fois acceptée (règle 2). « Accepter » enregistre la décision comme acceptée et ramène au contexte du projet (<a href="#e9a" class="text-doc-accent hover:underline">E9a</a>), où le bandeau disparaît.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">2</b><span>La décision garde le format habituel des décisions : contexte, décision, conséquences, alternatives écartées. « Modifier avant d'accepter » rouvre ces champs ; la version acceptée est celle que tu as relue.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">3</b><span>Une fois acceptée, la décision est transmise au lancement des prochains agents d'api-tarifs. Les agents déjà en cours ne la reçoivent pas (règle 1).</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">4</b><span>« Refuser » (avec un motif facultatif) passe la décision à « Refusée » : elle n'est jamais transmise et l'agent n'est pas relancé. Le motif est conservé avec la décision.</span></li>
+        <li class="flex gap-3"><b class="grid size-6 flex-none place-items-center rounded-full bg-anno text-xs font-semibold text-anno-ink">5</b><span>La décision est gardée dans Bosco avec son historique : auteur (l'agent de la session « Monter TypeScript en version 6 »), date de proposition, puis ta validation. Bosco ne garde pas de copie à part.</span></li>
+      </ol>
+      <p class="mt-5 text-sm text-doc-muted"><b class="font-semibold text-doc-fg">Mobile</b> : écran poussé, sections repliables (Contexte et Décision ouvertes), barre basse « Refuser » / « Accepter » en 44 px. « Modifier avant d'accepter » et le motif de refus se font sur le poste.</p>
+    </div>
+  </div>
+</section>
