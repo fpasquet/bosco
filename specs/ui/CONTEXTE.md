@@ -1,9 +1,12 @@
 # CONTEXTE · Bosco
 
 Mémoire du projet de specs UI. À lire en premier à chaque reprise, à mettre à jour à la fin de chaque étape.
-Moins de 200 lignes : renvoyer vers les sources plutôt que recopier. Dernière mise à jour : 18/11/2026.
+Moins de 200 lignes : renvoyer vers les sources plutôt que recopier. Dernière mise à jour : 06/12/2026.
 
 ## État
+
+- **Emplacement** : `specs/` de l'application `fpasquet/bosco` (PR de specs, puis PR de code empilée), importé le 06/12/2026 depuis le dépôt de specs `fpasquet/specs` (dossier `bosco/`, commit `2c24e9d2`).
+- **Publication** : artifact.
 
 Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1 (aussi dans `sources/site.json`).
 
@@ -17,13 +20,14 @@ Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/
 
 - **Implémentation** (dépôt `fpasquet/bosco`, PR fusionnées en squash sur `main`, branches supprimées à la fusion) : les trois lots sont développés et tous les écrans livrés, dépôts découverts (E4d), annulation défaite (E13c), socles modifiables (E14c), secrets du worker et comptes par dépôt (E11b, E8a), lecture Jira et Confluence par les agents (E11b, règle 14) compris. Statut et écarts de chaque écran dans `lot.json` → `status`, affichés sur les pages. Document de cadrage : https://claude.ai/artifact/5zNvQgowE6pa2zYRTJwh4J
 
-**Cahier des charges** : https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4 (`bosco/requirements/`, version 0.36 du 17/11/2026).
+**Cahier des charges** : https://claude.ai/artifact/8ze73zWxiHUVDx99xfQqC4 (`specs/requirements/`, version 0.36 du 17/11/2026).
 
 **Prochaine étape** : relire la refonte « projets, groupes et navigation » (lots 1, 3, 5 ; DT-41, DT-42), puis la développer. Avant : stabiliser les sessions pilotées et leur bac à sable (DT-40, livré dans fpasquet/bosco#47). Le retour des tâches (PR brouillon fpasquet/bosco#48) se reprendra sur un bac à sable de session (DT-37) ; ticket GitHub comme consigne (E6a, règle 9) en attente avec lui. Fusionnés sur `main` : PR #2 à #47 ; #48 reste en brouillon et ne se fusionne pas en l'état. Les écarts restent notés dans le statut de chaque écran.
 
 ## Décisions
 
 - 06/11/2026 · Projet de specs dans le dépôt de specs, dossier `bosco/ui/`.
+- 06/12/2026 · Specs et cahier des charges déplacés dans l'application, dossier `specs/` (copie sans historique).
 - 06/11/2026 · Proposition A retenue (disposition « Tour de contrôle », thème « Atelier clair »).
 - 06/11/2026 · Repris de B : colonnes par état + mini-fil des 3 dernières actions, comme regroupement « État » de la vue d'ensemble (règle 6, E1d).
 - 06/11/2026 · **Claude Code seulement** (l'utilisateur et ses équipes n'utilisent que lui) : filtre par profil (pro, perso, worker), coût toujours estimé (règle 5).
