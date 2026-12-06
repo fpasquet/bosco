@@ -8,7 +8,7 @@
 | Specs UI | [artifact des specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) |
 | Cadrage | [document de cadrage](https://claude.ai/artifact/5zNvQgowE6pa2zYRTJwh4J) |
 | Prototype | aucun |
-| Rédigé à partir de | specs du 07/11/2026 : 3 lots, 14 écrans, 40 états |
+| Rédigé à partir de | specs du 07/11/2026 : 4 fonctionnalités, 14 écrans, 40 états |
 
 **Sommaire**
 
@@ -23,10 +23,10 @@
   - [2.1 Personas](#21-personas)
   - [2.2 Rôles et permissions](#22-roles-et-permissions)
 - [3. Spécifications fonctionnelles et UI](#3-specifications-fonctionnelles-et-ui)
-  - [3.1 Lot 1 · Sessions](#31-lot-1-sessions)
-  - [3.2 Lot 3 · Projets, groupes et contexte](#32-lot-3-projets-groupes-et-contexte)
-  - [3.3 Lot 4 · Applications](#33-lot-4-applications)
-  - [3.4 Lot 5 · Réglages](#34-lot-5-reglages)
+  - [3.1 Sessions](#31-sessions)
+  - [3.2 Projets, groupes et contexte](#32-projets-groupes-et-contexte)
+  - [3.3 Applications](#33-applications)
+  - [3.4 Réglages](#34-reglages)
 - [4. Interface et identité visuelle](#4-interface-et-identite-visuelle)
   - [4.1 Principes](#41-principes)
   - [4.2 Logo](#42-logo)
@@ -61,12 +61,6 @@
   - [8.8 Sauvegardes et reprise](#88-sauvegardes-et-reprise)
   - [8.9 Sécurité de l'infrastructure](#89-securite-de-linfrastructure)
   - [8.10 Coûts estimés](#810-couts-estimes)
-- [9. Découpage en lots et estimations](#9-decoupage-en-lots-et-estimations)
-  - [9.1 Principes](#91-principes)
-  - [9.2 Lots](#92-lots)
-  - [9.3 Synthèse des charges](#93-synthese-des-charges)
-  - [9.4 Hypothèses d'estimation](#94-hypotheses-destimation)
-  - [9.5 Planning indicatif](#95-planning-indicatif)
 - [10. Risques et points ouverts](#10-risques-et-points-ouverts)
   - [10.1 Risques](#101-risques)
   - [10.2 Points ouverts des specs](#102-points-ouverts-des-specs)
@@ -144,11 +138,11 @@ Bosco n'a pas de comptes. La distinction qui compte oppose l'utilisateur aux age
 
 ## <a id="3-specifications-fonctionnelles-et-ui"></a>3. Spécifications fonctionnelles et UI
 
-Cette partie reprend les specs UI, lot par lot. Chaque écran renvoie à sa page dans les specs, où se trouvent les maquettes desktop et mobile. Les règles fonctionnelles du lot (**RF-…**) et les règles de chaque écran sont celles des specs. Les critères d'acceptation (**CA-…**) les traduisent en vérifications pour la recette.
+Cette partie reprend les specs UI, fonctionnalité par fonctionnalité. Chaque écran renvoie à sa page dans les specs, où se trouvent les maquettes desktop et mobile. Les règles fonctionnelles de la fonctionnalité (**RF-…**) et les règles de chaque écran sont celles des specs. Les critères d'acceptation (**CA-…**) les traduisent en vérifications pour la recette.
 
-### <a id="31-lot-1-sessions"></a>3.1 Lot 1 · Sessions
+### <a id="31-sessions"></a>3.1 Sessions
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-SESS-01** · **1. Une session est découverte sans action de ta part** : toute session Claude Code écrite dans un dossier de configuration surveillé apparaît dans Bosco, avec son projet, sa branche et son profil (pro ou perso, ou les bacs à sable tenus par Bosco). Elle se range dans le projet qui contient son dossier de travail, sinon sous « Hors projet » ([E20a](#e20a)). Bosco lit ces fichiers sans jamais les modifier.
 - **RF-SESS-02** · **2. Une session a un seul état** : T'attend (autorisation demandée, ou tour terminé : l'agent a rendu la main), En cours, Inactive (aucun événement depuis 15 min sans être close ; délai réglable dans les sources). Un tour terminé resté sans réponse devient lui aussi Inactive après ce délai. Sans suivi en direct, Bosco ne peut pas savoir qu'une session attend : seuls En cours et Inactive sont disponibles, Terminée et En échec. T'attend passe toujours en premier.
@@ -186,7 +180,7 @@ Règles de l'écran :
 1. Bienvenue : le logo, ce que fait Bosco en une phrase et ses trois usages (sessions qui t'attendent, autorisations, bacs à sable), au-dessus du choix des profils, sans fenêtre à fermer (règle 11). Le même texte, avec l'origine du nom, se rouvre à tout moment depuis le logo de la barre latérale ou de l'en-tête du téléphone (« À propos de Bosco »).
 2. Détection automatique des dossiers de configuration de Claude Code présents sur le poste : le dossier par défaut et ceux des autres profils (règle 1). Les deux sont cochés d'office ; en décocher un l'exclut de la surveillance.
 3. Rien n'est lu avant « Surveiller ces profils ». Bosco lit les sessions sans jamais modifier les fichiers des profils (règles 1 et 7) ; les nombres de dossiers et la date de la dernière session viennent d'un simple aperçu des dossiers.
-4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](#e4i), règle 5 du lot 5). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
+4. Sessions passées importées : celles des 30 derniers jours par défaut, ou tout l'historique encore présent dans les profils, rejoignent l'historique ([E3a](#e3a)) ; le choix se change ensuite dans l'onglet Données des Réglages ([E4i](#e4i), règle 5 de la fonctionnalité « Réglages »). Les sessions encore ouvertes apparaissent dans la vue d'ensemble.
 5. Le suivi en direct est facultatif, mais indispensable pour savoir qu'une session t'attend : sans lui, Bosco lit les sessions mais ne voit pas les attentes en temps réel, et le bandeau T'attend n'apparaît pas. L'installation se fait par profil dans [E4b](#e4b) ; « Plus tard » masque l'encart, qui reste disponible dans les sources.
 
 **Mobile** : le même bloc en pleine largeur, avec le bouton principal collé en bas (44 px). L'ajout d'un autre dossier se fait depuis le poste, comme l'installation du suivi en direct.
@@ -464,47 +458,6 @@ Règles de l'écran :
 
 Ancien onglet « Coûts » de l'historique : un total, un coût par jour empilé par projet, puis la répartition par projet et par modèle. L'identifiant est gardé pour ne pas le réutiliser.
 
-#### <a id="e23"></a>E23 · Usage
-
-[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
-
-##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
-
-La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
-
-- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
-- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
-2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
-3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
-4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
-5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
-6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
-7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
-8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
-
-**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
-
-##### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
-
-La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
-
-- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
-- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](#e11c) au clic sur « Seuils »
-
-Règles de l'écran :
-
-1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
-2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
-3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
-4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
-5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
-
-**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
-
 #### <a id="e15"></a>E15 · Notifications
 
 [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e15.html` · implémentation : **Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.)**
@@ -528,7 +481,7 @@ Règles de l'écran :
 
 ##### <a id="e15b"></a>E15b · Réglages : notifications
 
-L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([lot 5](#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
+L'onglet « Notifications » des Réglages, à côté de Sources, Téléphone, Abonnement Claude et Bac à sable ([E4a](#e4a)). Ce qui mérite une notification : une question qui t'attend, un travail fini. Chaque cas se coupe ou se garde ; une fin de tour ne notifie que si l'agent a travaillé longtemps. L'aperçu montre la notification du bureau.
 
 - **Depuis** « Réglages » en bas de la barre latérale, onglet « Notifications » · « Réglages des notifications » de [E15a](#e15a)
 - **Ensuite** [E15a](#e15a), qui suit les mêmes réglages
@@ -651,6 +604,47 @@ Règles de l'écran :
 
 **Mobile** : la confirmation est une feuille du bas, avec le même texte ; « Donner l'accès complet » est en tête, pleine largeur.
 
+#### <a id="e23"></a>E23 · Usage
+
+[specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` · implémentation : **Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).)**
+
+##### <a id="e23a"></a>E23a · Usage : 30 derniers jours
+
+La page qui répond à « qu’ont consommé mes sessions ? » : l’activité de Bosco, les tokens et le coût estimé, un graphique par jour, le quota de chaque abonnement et la répartition par projet, par modèle et par profil. Une seule ligne de filtres vaut pour toute la page, sauf pour le quota.
+
+- **Depuis** l’entrée « Usage » de la navigation · « Usage » du menu ⋯ d’un projet ou d’un groupe, déjà filtrée ([E20d](#e20d), [E23b](#e23b)) · le téléphone, onglet Historique › Usage
+- **Ensuite** [E23b](#e23b) dès qu’un filtre de projet ou de groupe est choisi, ou au clic sur un projet de la répartition · [E11c](#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. Les chiffres viennent des transcripts des sessions, relus par Bosco : tokens d’entrée, de sortie, de lecture et d’écriture du cache, tours et modèle (règle 18). Les données ne remontent pas avant l’historique conservé ; le sous-titre dit depuis quand.
+2. Une seule ligne de filtres : période (7 j, 30 j par défaut, 90 j, depuis le début), profil, projet ou groupe, modèle. Ils valent pour toute la page, sauf le quota, qui se lit par abonnement. Les choix sont gardés d’une visite à l’autre. « Voir en tableau » ouvre les mêmes données, une ligne par jour.
+3. Cinq tuiles disent ce que Bosco a fait : sessions pilotées lancées, temps de travail des agents (durée cumulée des tours), bacs à sable créés, branches récupérées et PR créées. Les PR sont repérées dans le fil des sessions, par la commande qui en crée une et l’adresse qu’elle rend : une PR créée hors d’une session n’est pas comptée.
+4. La réutilisation du cache est la lecture du cache divisée par l’entrée plus la lecture du cache ; « tours sans lecture du cache » compte les tours qui n’ont rien relu. Le coût est estimé au tarif public de l’API, même sous abonnement (règle 5) : un modèle sans tarif connu est exclu du total et signalé sous le chiffre.
+5. Un seul axe vertical, gradué en millions de tokens ; les quatre séries sont empilées dans un ordre fixe (lecture du cache en bas, entrée en haut), séparées de 2 px, et la légende reste toujours affichée. Le total n’est inscrit que sur le pic et sur le dernier jour, marqué « en cours ». Au survol d’un jour, les autres barres s’estompent et une info-bulle détaille les quatre séries, le total et le coût estimé. « Coût estimé » remplace les tokens par le coût sur le même axe unique : jamais deux mesures sur deux axes. Un segment trop fin pour se voir garde 2 px de haut.
+6. Une ligne par abonnement : la part utilisée de la fenêtre de 5 h et de la semaine, telle que Claude Code la donne à chaque tour (règle 13), et l’heure de remise à zéro. Deux repères marquent le seuil d’attente et le seuil d’arrêt. La jauge passe en orange au-delà du seuil d’attente, avec l’icône « main » et la conséquence : les messages aux sessions retenues attendent. « Seuils » ouvre le réglage.
+7. Les plus gros d’abord. « Par projet » liste tous les projets, sans « autres » : les dix premiers d’emblée, les suivants sous « Afficher les 10 autres » ; une session hors projet compte pour son dossier (« ~/scripts hors projet »), jamais dans un seul bloc (18/11/2026). Ailleurs, les petits sont regroupés en « autres » ; la barre est la part du total, d’une seule couleur car c’est une grandeur et non une identité. Un clic sur un projet filtre toute la page sur lui. Un modèle sans tarif connu s’y affiche « non chiffré ». « Sessions et sous-agents » sépare ce que coûtent les sessions elles-mêmes de ce que coûtent leurs sous-agents.
+8. Les sous-agents d’une session (outil Agent de Claude Code) comptent dans ses tokens et son coût, chacun au tarif de son propre modèle : leurs transcripts sont lus à côté de celui de la session. Leur part se lit sous le coût, et dans le détail de la session (« dont sous-agents »). Les tours restent ceux des sessions.
+
+**Mobile** : l’onglet Historique s’ouvre sur la bascule « Sessions | Usage », avec « Usage » actif. Les filtres sont des puces défilantes, les tuiles passent sur deux colonnes, le graphique se limite aux 7 derniers jours avec une barre lisible par jour (toucher une barre ouvre son détail) ; le quota et la répartition suivent en dessous, la page défile.
+
+##### <a id="e23b"></a>E23b · Usage : filtrée sur un groupe, survol d’un jour
+
+La même page limitée à un groupe sur 7 jours : les filtres affichent leur valeur, la puce du groupe se retire d’un clic ou toute la ligne se réinitialise, et le survol du dernier jour détaille ses quatre séries. Le quota ne bouge pas : il vaut pour l’abonnement entier.
+
+- **Depuis** « Usage » du menu ⋯ du groupe Club des Trois Lacs ([E20d](#e20d)) · un filtre de groupe ou de projet choisi dans [E23a](#e23a) · un clic sur un projet de la répartition
+- **Ensuite** [E23a](#e23a) avec « Réinitialiser » · [E11c](#e11c) au clic sur « Seuils »
+
+Règles de l'écran :
+
+1. On arrive déjà filtré depuis le menu ⋯ d’un groupe ou d’un projet (« Usage »), ou en choisissant un groupe ou un projet dans le filtre de [E23a](#e23a). Le groupe se lit dans la puce et dans les chiffres : tout ce qui suit ne porte que sur ses projets.
+2. La puce « Groupe : Club des Trois Lacs » se retire d’un clic sur la croix ; « Réinitialiser » remet tous les filtres à leur valeur par défaut (30 j, tous). Les filtres restent gardés d’une visite à l’autre.
+3. Le quota ne se filtre pas : il vaut pour tout l’abonnement, quel que soit le groupe, et il est toujours montré en entier. Le graphique couvre 7 jours ; le survol du 17 nov. donne ses quatre séries (18,2 M de tokens), le total et le coût estimé (7,90 $).
+4. Une session qui touche plusieurs projets du groupe compte pour chacun de ces projets dans la répartition, mais une seule fois dans les totaux du groupe : la somme des projets peut dépasser le total.
+5. La répartition par projet se limite aux projets du groupe : api-tarifs, creneaux et site-clubs. Un clic sur l’un d’eux remplace le groupe par ce projet dans le filtre.
+
+**Mobile** : même logique que [E23a](#e23a) : la puce du groupe s’ajoute aux puces défilantes (toucher la croix la retire) et le graphique garde 7 jours.
+
 #### Critères d'acceptation
 
 ##### E1 · Vue d'ensemble
@@ -717,34 +711,6 @@ Règles de l'écran :
 - **CA-SESS-147** · [E2a](#e2a) · Étant donné le détail d'une session, quand la personne clique sur le projet du fil d'Ariane (« Projets › creneaux »), alors la page du projet s'ouvre sur son onglet Sessions ([E21c](#e21c)) ; quelle que soit l'entrée (barre latérale, tableau, notification), le fil est le même (RF-SESS-15).
 - **CA-SESS-148** · [E2a](#e2a) · Étant donné le téléphone, quand la personne ouvre le détail d'une session, alors l'écran est poussé et le fil d'Ariane devient le retour au projet (« creneaux ») (RF-SESS-15).
 
-##### E3 · Historique
-
-- **CA-SESS-47** · [E3a](#e3a) · Étant donné la liste de l'historique, quand la personne tape un mot du titre, d'un message ou d'une commande, alors la liste se filtre pendant la frappe, et le raccourci « / » place le curseur dans le champ de recherche.
-- **CA-SESS-48** · [E3a](#e3a) · Étant donné plusieurs filtres en puces (période, projet, profil, état), quand la personne les pose, alors ils se cumulent et se retirent un par un.
-- **CA-SESS-49** · [E3a](#e3a) · Étant donné la liste, quand la personne la parcourt, alors les jours se suivent du plus récent au plus ancien, chacun avec son total (nombre de sessions et coût estimé), et la liste se charge par jour au défilement (RF-SESS-05).
-- **CA-SESS-50** · [E3a](#e3a) · Étant donné une session « En échec », quand la personne regarde sa ligne, alors la raison est visible sous le titre et au survol du badge, et la ligne ouvre la session ; une session toujours ouverte garde son état actuel.
-- **CA-SESS-51** · [E3a](#e3a) · Étant donné une session plus vieille que la rétention de Claude Code, quand la personne la consulte, alors elle reste lisible mais sans reprise (RF-SESS-10).
-- **CA-SESS-52** · ~~[E3b](#e3b) · Étant donné l'onglet « Coûts », quand la personne l'ouvre, alors le total et la moyenne couvrent la période choisie, la moyenne ne comptant que les jours ouvrés, et tous les montants sont présentés comme des estimations (RF-SESS-05).~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-53** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne le lit, alors il montre une barre par jour ouvré empilée par projet, sur un axe de 0 à 8 $, avec aujourd'hui surligné et son total.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-54** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne survole un jour, alors le coût et les sessions par projet de ce jour s'affichent.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-55** · ~~[E3b](#e3b) · Étant donné le tableau « Par projet », quand la personne clique sur un projet, alors la liste [E3a](#e3a) s'ouvre déjà filtrée sur ce projet et sur la période ; le tableau se trie par colonne.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
-- **CA-SESS-149** · [E3a](#e3a) · Étant donné la page d'un projet, quand la personne clique sur « Voir l'historique », alors l'historique s'ouvre déjà filtré sur le projet, avec les sessions terminées du projet ([E21c](#e21c)).
-- **CA-SESS-127** · [E3a](#e3a) · Étant donné un filtre « groupe » posé dans l'historique, quand la personne regarde la liste, alors elle garde les sessions de tous les projets du groupe, celles à plusieurs projets comprises, et le filtre se cumule avec les autres puces (RF-SESS-14).
-- **CA-SESS-175** · [E3a](#e3a) · Étant donné l'historique, quand la personne le regarde, alors il ne propose plus que la recherche des sessions, sans onglet « Coûts » : l'usage a sa page, ouverte par « Usage » dans la barre latérale ([E23a](#e23a)), et sur le téléphone par la bascule « Sessions | Usage » en tête de l'onglet (RF-SESS-18).
-
-##### E15 · Notifications
-
-- **CA-SESS-83** · [E15b](#e15b) · Étant donné les réglages par défaut, quand une autorisation est demandée, que l'agent pose une question ou qu'une fin de tour finit par une question, alors une notification part ; une session terminée ne notifie pas tant que son réglage est coupé, et seuls les événements nouveaux notifient, jamais l'historique relu (RF-SESS-08).
-- **CA-SESS-84** · [E15b](#e15b) · Étant donné une fin de tour sans question, quand le réglage vaut « Après un long tour », alors elle ne notifie que si le tour, de la demande à la main rendue, a duré au moins le seuil (2 min par défaut, de 1 à 30) ; « Toujours » notifie chaque fin de tour, « Jamais » aucune (RF-SESS-08).
-- **CA-SESS-85** · [E15b](#e15b) · Étant donné une notification du bureau, quand elle s'affiche, alors elle porte l'icône de Bosco, son type et le projet en titre (« Question · reservations »), puis la session en gras, coupée à la fin d'un mot, et un extrait : les dernières phrases entières du message, sans mise en forme ; « Ouvrir » ouvre la session dans Bosco ; la suivante d'une même session la remplace ; une question ou une autorisation passe en priorité haute (RF-SESS-08).
-- **CA-SESS-86** · [E15b](#e15b) · Étant donné l'onglet Bosco au premier plan sur le poste, quand une notification arrive, alors elle s'affiche en message bref dans Bosco au lieu de la notification du bureau, tant que ce réglage est activé (RF-SESS-08).
-- **CA-SESS-150** · [E15b](#e15b) · Étant donné « Réglages » en bas de la barre latérale, quand la personne ouvre l'onglet « Notifications » ou clique sur « Réglages des notifications » du tiroir, alors le fil d'Ariane est « Réglages › Notifications », « Réglages » est actif dans la barre latérale et l'onglet est à côté de Sources, Téléphone, Abonnement Claude et Bac à sable (RF-SESS-15).
-- **CA-SESS-151** · [E15b](#e15b) · Étant donné le téléphone, quand la personne ouvre les réglages des notifications depuis « Réglages », alors l'écran est en lecture seule avec la mention « Modifiable depuis le poste » (RF-SESS-08).
-- **CA-SESS-87** · [E15a](#e15a) · Étant donné des notifications reçues, quand la personne ouvre la cloche, alors un tiroir les liste sur 7 jours, rangées par jour, les non lues comptées sur la cloche ; « À traiter » ne garde que ce qui attend encore une réponse, et « Tout marquer comme lu » vide le compteur sans rien effacer.
-- **CA-SESS-88** · [E15a](#e15a) · Étant donné une autorisation en attente dans le tiroir, quand la personne clique sur « Autoriser » ou « Refuser », alors la réponse part comme depuis le bandeau T'attend et la notification dit « autorisé dans Bosco » ; un clic sur une notification ouvre sa session et la marque lue (RF-SESS-03).
-- **CA-SESS-89** · [E15c](#e15c) · Étant donné un message bref, quand il s'affiche, alors il a la couleur de son sens, un titre et un extrait, une action au plus et une croix ; il se ferme seul après 5 s (8 s avec une action), reste ouvert au survol, et une question reste affichée jusqu'à ce qu'on l'ouvre ou la ferme ; trois messages au plus.
-- **CA-SESS-90** · [E15a](#e15a) · Étant donné le téléphone, quand la personne touche la cloche de la barre du haut, alors l'écran des notifications s'ouvre, avec les mêmes filtres, et une autorisation s'y répond.
-
 ##### E2e à E2h, E16 · Sessions pilotées par Bosco
 
 - **CA-SESS-91** · [E16a](#e16a) · ~~Étant donné un projet, un abonnement Claude (celui du groupe choisi, sinon l'abonnement par défaut) et un premier message, quand la personne clique sur « Démarrer », alors la session démarre sur le poste, dans le dossier du projet principal, avec le mode d'autorisations, le modèle et l'effort choisis ; elle s'ouvre dans Bosco et apparaît dans la vue d'ensemble avec l'icône des sessions pilotées. Une session déjà ouverte dans ce dossier, dans un terminal, est signalée sans bloquer (RF-SESS-04).~~ Retiré (17/11/2026, profil et valeurs par défaut en cascade, CA-SESS-155).
@@ -773,6 +739,57 @@ Règles de l'écran :
 - **CA-SESS-159** · [E16a](#e16a) · Étant donné un modèle qui ne permet pas « Approuver pour moi », quand la personne ouvre le menu des autorisations, alors ce mode est grisé avec sa raison (« Pas disponible avec ce modèle ») (RF-SESS-17).
 - **CA-SESS-160** · [E16a](#e16a) · Étant donné un mode, un modèle ou un effort choisi pour la session, quand la personne démarre, alors son choix l'emporte sur tous les niveaux de valeurs par défaut et se change ensuite entre deux tours depuis la session ([E2e](#e2e)) (RF-SESS-16).
 
+##### E2i, E4f · Canal de Bosco
+
+- **CA-SESS-101** · [E2i](#e2i) · Étant donné une session ouverte dans un terminal, lancée avec le canal de Bosco, quand la personne lui écrit depuis Bosco, alors le texte arrive dans le terminal comme une saisie et l'agent y répond ; une image est refusée (« texte seulement ») ; sans canal, Bosco refuse et la bande « Ouverte dans un terminal » demeure (RF-SESS-09).
+- **CA-SESS-103** · [E2i](#e2i) · Étant donné une session dont le canal est ouvert, quand la personne ouvre son détail, alors l'en-tête porte « Canal de Bosco », la zone de message est réduite (texte seulement, sans réglages ni « Arrêter »), et ses demandes envoyées par le canal s'affichent dans le fil « depuis Bosco ».
+- **CA-SESS-104** · [E2a](#e2a) · Étant donné une session ouverte dans un terminal sans canal, quand la personne ouvre son détail, alors la bande « Ouverte dans un terminal » mène à l'installation du canal sur le profil de la session (E4f).
+
+##### E2k, E16c, E16d · Sessions à plusieurs projets
+
+- **CA-SESS-132** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » choisi, quand la personne regarde le champ, alors ses projets le remplissent, le projet principal en tête, et retirer un projet par sa croix ou en ajouter par « + Projet » ne vaut que pour cette session sans changer le groupe (RF-SESS-14).
+- **CA-SESS-133** · [E16c](#e16c) · Étant donné plusieurs projets choisis, quand la personne clique sur l'étoile d'un autre projet, alors il devient le projet principal, dossier de travail de la session, qui voit les autres et peut les lire et les modifier (RF-SESS-14).
+- **CA-SESS-134** · [E16c](#e16c) · Étant donné une session déjà ouverte dans un terminal dans le dossier d'un des projets, quand la personne prépare la session, alors un avertissement non bloquant le signale pour ce projet et « Voir la session » ouvre l'autre session (RF-SESS-14).
+- **CA-SESS-135** · [E16c](#e16c) · ~~Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec l'abonnement « défaut du groupe », à défaut l'abonnement par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14).~~ Retiré (17/11/2026, profil proposé selon la cascade, CA-SESS-163).
+- **CA-SESS-163** · [E16c](#e16c) · Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec le profil « défaut du groupe », à défaut celui du projet principal, à défaut le profil par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14, RF-SESS-16).
+- **CA-SESS-164** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » qui règle les autorisations mais ni le modèle ni l'effort, quand la personne regarde la barre d'outils, alors elle montre « Approuver pour moi · défaut du groupe », « Défaut : Sonnet 5.5 » et « Défaut : effort élevé », leur menu disant « défaut du projet api-tarifs » sous l'option cochée, le mode Approuver pour moi étant coché et grisé avec sa raison si le modèle choisi ne le permet pas (RF-SESS-16, RF-SESS-17).
+- **CA-SESS-136** · [E16d](#e16d) · Étant donné un groupe lancé en « Bac à sable », quand la personne regarde le tableau, alors une copie par projet est prévue, toutes sur la même branche de session créée depuis la branche de départ de chacun, sans les fichiers modifiés non commités du poste ; un nom de branche déjà pris dans l'un des projets est refusé (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-137** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne lit le récapitulatif, alors la sortie réseau réunit les domaines de la liste générale et ceux de chaque projet (11 domaines, ouverts par « Voir » dans [E11a](#e11a)), les accès et les fichiers du poste restant hors du bac à sable (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-165** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne regarde les puces, alors un mode réglé par le groupe (« Approuver pour moi », « Accès complet ») s'applique sans confirmation, et « Défaut : Accepter les modifications », « défaut en bac à sable », ne vaut que si aucun niveau ne règle les autorisations (RF-SESS-12, RF-SESS-16, RF-SESS-17).
+- **CA-SESS-138** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne ouvre son détail, alors la carte « Projets » montre le projet principal, marqué d'une étoile, où elle tourne, et les autres qu'elle voit, chacun avec sa branche et ses fichiers modifiés ; « Voir le diff » les réunit un par un (RF-SESS-14).
+- **CA-SESS-139** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne regarde la vue d'ensemble, la page de ses projets et les groupes, alors elle est rangée sous son projet principal (« api-tarifs +2 »), apparaît dans la page de chacun de ses projets, sous « Aussi dans ce projet » ([E21c](#e21c)), et dans les groupes qui les contiennent (RF-SESS-06, RF-SESS-14, RF-SESS-15).
+- **CA-SESS-140** · [E2k](#e2k) · Étant donné une session pilotée à plusieurs projets entre deux tours, quand la personne copie la commande de reprise, alors elle ajoute les autres projets, précédée de `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` ; elle n'apparaît pas pendant un tour, et une session lancée dans un terminal n'a qu'un projet, celui de son dossier (RF-SESS-09, RF-SESS-14).
+- **CA-SESS-141** · [E2k](#e2k) · Étant donné une session à plusieurs projets en bac à sable, quand la personne ouvre son détail, alors la carte devient « Branches », une ligne par projet avec ce que la branche contient, et « Récupérer les branches » rapatrie celles qui ont du travail, un projet à la fois ou toutes, les projets sans changement étant laissés (RF-SESS-12, RF-SESS-14).
+- **CA-SESS-142** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand l'agent reçoit son contexte, alors celui de chaque projet lui est transmis, le projet principal d'abord : instructions de « Tous les projets » et des groupes, puis décisions du projet ([E9f](#e9f)) (RF-SESS-14).
+
+##### E3 · Historique
+
+- **CA-SESS-47** · [E3a](#e3a) · Étant donné la liste de l'historique, quand la personne tape un mot du titre, d'un message ou d'une commande, alors la liste se filtre pendant la frappe, et le raccourci « / » place le curseur dans le champ de recherche.
+- **CA-SESS-48** · [E3a](#e3a) · Étant donné plusieurs filtres en puces (période, projet, profil, état), quand la personne les pose, alors ils se cumulent et se retirent un par un.
+- **CA-SESS-49** · [E3a](#e3a) · Étant donné la liste, quand la personne la parcourt, alors les jours se suivent du plus récent au plus ancien, chacun avec son total (nombre de sessions et coût estimé), et la liste se charge par jour au défilement (RF-SESS-05).
+- **CA-SESS-50** · [E3a](#e3a) · Étant donné une session « En échec », quand la personne regarde sa ligne, alors la raison est visible sous le titre et au survol du badge, et la ligne ouvre la session ; une session toujours ouverte garde son état actuel.
+- **CA-SESS-51** · [E3a](#e3a) · Étant donné une session plus vieille que la rétention de Claude Code, quand la personne la consulte, alors elle reste lisible mais sans reprise (RF-SESS-10).
+- **CA-SESS-52** · ~~[E3b](#e3b) · Étant donné l'onglet « Coûts », quand la personne l'ouvre, alors le total et la moyenne couvrent la période choisie, la moyenne ne comptant que les jours ouvrés, et tous les montants sont présentés comme des estimations (RF-SESS-05).~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-53** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne le lit, alors il montre une barre par jour ouvré empilée par projet, sur un axe de 0 à 8 $, avec aujourd'hui surligné et son total.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-54** · ~~[E3b](#e3b) · Étant donné le graphique, quand la personne survole un jour, alors le coût et les sessions par projet de ce jour s'affichent.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-55** · ~~[E3b](#e3b) · Étant donné le tableau « Par projet », quand la personne clique sur un projet, alors la liste [E3a](#e3a) s'ouvre déjà filtrée sur ce projet et sur la période ; le tableau se trie par colonne.~~ Retiré (17/11/2026, E3b remplacé par la page Usage (E23)).
+- **CA-SESS-149** · [E3a](#e3a) · Étant donné la page d'un projet, quand la personne clique sur « Voir l'historique », alors l'historique s'ouvre déjà filtré sur le projet, avec les sessions terminées du projet ([E21c](#e21c)).
+- **CA-SESS-127** · [E3a](#e3a) · Étant donné un filtre « groupe » posé dans l'historique, quand la personne regarde la liste, alors elle garde les sessions de tous les projets du groupe, celles à plusieurs projets comprises, et le filtre se cumule avec les autres puces (RF-SESS-14).
+- **CA-SESS-175** · [E3a](#e3a) · Étant donné l'historique, quand la personne le regarde, alors il ne propose plus que la recherche des sessions, sans onglet « Coûts » : l'usage a sa page, ouverte par « Usage » dans la barre latérale ([E23a](#e23a)), et sur le téléphone par la bascule « Sessions | Usage » en tête de l'onglet (RF-SESS-18).
+
+##### E15 · Notifications
+
+- **CA-SESS-83** · [E15b](#e15b) · Étant donné les réglages par défaut, quand une autorisation est demandée, que l'agent pose une question ou qu'une fin de tour finit par une question, alors une notification part ; une session terminée ne notifie pas tant que son réglage est coupé, et seuls les événements nouveaux notifient, jamais l'historique relu (RF-SESS-08).
+- **CA-SESS-84** · [E15b](#e15b) · Étant donné une fin de tour sans question, quand le réglage vaut « Après un long tour », alors elle ne notifie que si le tour, de la demande à la main rendue, a duré au moins le seuil (2 min par défaut, de 1 à 30) ; « Toujours » notifie chaque fin de tour, « Jamais » aucune (RF-SESS-08).
+- **CA-SESS-85** · [E15b](#e15b) · Étant donné une notification du bureau, quand elle s'affiche, alors elle porte l'icône de Bosco, son type et le projet en titre (« Question · reservations »), puis la session en gras, coupée à la fin d'un mot, et un extrait : les dernières phrases entières du message, sans mise en forme ; « Ouvrir » ouvre la session dans Bosco ; la suivante d'une même session la remplace ; une question ou une autorisation passe en priorité haute (RF-SESS-08).
+- **CA-SESS-86** · [E15b](#e15b) · Étant donné l'onglet Bosco au premier plan sur le poste, quand une notification arrive, alors elle s'affiche en message bref dans Bosco au lieu de la notification du bureau, tant que ce réglage est activé (RF-SESS-08).
+- **CA-SESS-150** · [E15b](#e15b) · Étant donné « Réglages » en bas de la barre latérale, quand la personne ouvre l'onglet « Notifications » ou clique sur « Réglages des notifications » du tiroir, alors le fil d'Ariane est « Réglages › Notifications », « Réglages » est actif dans la barre latérale et l'onglet est à côté de Sources, Téléphone, Abonnement Claude et Bac à sable (RF-SESS-15).
+- **CA-SESS-151** · [E15b](#e15b) · Étant donné le téléphone, quand la personne ouvre les réglages des notifications depuis « Réglages », alors l'écran est en lecture seule avec la mention « Modifiable depuis le poste » (RF-SESS-08).
+- **CA-SESS-87** · [E15a](#e15a) · Étant donné des notifications reçues, quand la personne ouvre la cloche, alors un tiroir les liste sur 7 jours, rangées par jour, les non lues comptées sur la cloche ; « À traiter » ne garde que ce qui attend encore une réponse, et « Tout marquer comme lu » vide le compteur sans rien effacer.
+- **CA-SESS-88** · [E15a](#e15a) · Étant donné une autorisation en attente dans le tiroir, quand la personne clique sur « Autoriser » ou « Refuser », alors la réponse part comme depuis le bandeau T'attend et la notification dit « autorisé dans Bosco » ; un clic sur une notification ouvre sa session et la marque lue (RF-SESS-03).
+- **CA-SESS-89** · [E15c](#e15c) · Étant donné un message bref, quand il s'affiche, alors il a la couleur de son sens, un titre et un extrait, une action au plus et une croix ; il se ferme seul après 5 s (8 s avec une action), reste ouvert au survol, et une question reste affichée jusqu'à ce qu'on l'ouvre ou la ferme ; trois messages au plus.
+- **CA-SESS-90** · [E15a](#e15a) · Étant donné le téléphone, quand la personne touche la cloche de la barre du haut, alors l'écran des notifications s'ouvre, avec les mêmes filtres, et une autorisation s'y répond.
+
 ##### E16e · Accès complet sur le poste
 
 - **CA-SESS-170** · [E16e](#e16e) · Étant donné une session qui démarre sur le poste en « Accès complet », y compris quand ce mode vient d'un réglage par défaut (profil, projet ou groupe), quand la personne clique sur « Démarrer », alors une confirmation s'ouvre à chaque session, jamais une fois pour toutes (RF-SESS-17, RF-SESS-16).
@@ -780,12 +797,6 @@ Règles de l'écran :
 - **CA-SESS-172** · [E16e](#e16e) · Étant donné la confirmation, quand la personne clique sur « Annuler », alors elle se ferme et le formulaire reprend le mode précédent (RF-SESS-17).
 - **CA-SESS-173** · [E16e](#e16e) · Étant donné la confirmation, quand la personne clique sur « Donner l'accès complet », alors elle se ferme, la puce reste orange et « Démarrer » lance la session dont la barre d'outils montre la puce orange ; sur le téléphone, la confirmation est une feuille du bas où ce bouton est en tête, pleine largeur (RF-SESS-17, RF-SESS-07).
 - **CA-SESS-174** · [E16e](#e16e) · Étant donné une session lancée en bac à sable en « Accès complet », quand la personne la démarre, alors aucune confirmation n'est demandée, le bac à sable étant isolé du poste (RF-SESS-17).
-
-##### E2i, E4f · Canal de Bosco
-
-- **CA-SESS-101** · [E2i](#e2i) · Étant donné une session ouverte dans un terminal, lancée avec le canal de Bosco, quand la personne lui écrit depuis Bosco, alors le texte arrive dans le terminal comme une saisie et l'agent y répond ; une image est refusée (« texte seulement ») ; sans canal, Bosco refuse et la bande « Ouverte dans un terminal » demeure (RF-SESS-09).
-- **CA-SESS-103** · [E2i](#e2i) · Étant donné une session dont le canal est ouvert, quand la personne ouvre son détail, alors l'en-tête porte « Canal de Bosco », la zone de message est réduite (texte seulement, sans réglages ni « Arrêter »), et ses demandes envoyées par le canal s'affichent dans le fil « depuis Bosco ».
-- **CA-SESS-104** · [E2a](#e2a) · Étant donné une session ouverte dans un terminal sans canal, quand la personne ouvre son détail, alors la bande « Ouverte dans un terminal » mène à l'installation du canal sur le profil de la session (E4f).
 
 ##### E16b, E2j · Sessions en bac à sable
 
@@ -804,23 +815,6 @@ Règles de l'écran :
 - **CA-SESS-161** · [E16b](#e16b) · Étant donné « Bac à sable » choisi, quand ni le profil, ni le groupe, ni le projet ne règlent les autorisations, alors le mode passe à « Accepter les modifications » : la puce affiche « Défaut : Accepter les modifications », et le menu dit « défaut en bac à sable » sous cette option (RF-SESS-12, RF-SESS-16).
 - **CA-SESS-162** · [E16b](#e16b) · Étant donné « Bac à sable » choisi et un niveau (profil, groupe ou projet) qui règle les autorisations, quand la personne regarde la puce, alors ce mode l'emporte, y compris « Approuver pour moi » ou « Accès complet », sans confirmation puisque le bac à sable est isolé du poste, et les cinq modes restent possibles (RF-SESS-12, RF-SESS-17).
 - **CA-SESS-185** · [E16b](#e16b) · Étant donné « Bac à sable » choisi, quand la personne démarre la session avec un nom de branche hors du préfixe `bosco/s-`, alors le démarrage est refusé et le formulaire le dit (RF-SESS-12).
-
-##### E2k, E16c, E16d · Sessions à plusieurs projets
-
-- **CA-SESS-132** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » choisi, quand la personne regarde le champ, alors ses projets le remplissent, le projet principal en tête, et retirer un projet par sa croix ou en ajouter par « + Projet » ne vaut que pour cette session sans changer le groupe (RF-SESS-14).
-- **CA-SESS-133** · [E16c](#e16c) · Étant donné plusieurs projets choisis, quand la personne clique sur l'étoile d'un autre projet, alors il devient le projet principal, dossier de travail de la session, qui voit les autres et peut les lire et les modifier (RF-SESS-14).
-- **CA-SESS-134** · [E16c](#e16c) · Étant donné une session déjà ouverte dans un terminal dans le dossier d'un des projets, quand la personne prépare la session, alors un avertissement non bloquant le signale pour ce projet et « Voir la session » ouvre l'autre session (RF-SESS-14).
-- **CA-SESS-135** · [E16c](#e16c) · ~~Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec l'abonnement « défaut du groupe », à défaut l'abonnement par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14).~~ Retiré (17/11/2026, profil proposé selon la cascade, CA-SESS-163).
-- **CA-SESS-163** · [E16c](#e16c) · Étant donné un groupe choisi, quand la personne clique sur « Démarrer », alors la session démarre sur le poste avec le profil « défaut du groupe », à défaut celui du projet principal, à défaut le profil par défaut, et [E2k](#e2k) s'ouvre ; la même démarche est permise sur le téléphone (RF-SESS-13, RF-SESS-14, RF-SESS-16).
-- **CA-SESS-164** · [E16c](#e16c) · Étant donné le groupe « Club des Trois Lacs » qui règle les autorisations mais ni le modèle ni l'effort, quand la personne regarde la barre d'outils, alors elle montre « Approuver pour moi · défaut du groupe », « Défaut : Sonnet 5.5 » et « Défaut : effort élevé », leur menu disant « défaut du projet api-tarifs » sous l'option cochée, le mode Approuver pour moi étant coché et grisé avec sa raison si le modèle choisi ne le permet pas (RF-SESS-16, RF-SESS-17).
-- **CA-SESS-136** · [E16d](#e16d) · Étant donné un groupe lancé en « Bac à sable », quand la personne regarde le tableau, alors une copie par projet est prévue, toutes sur la même branche de session créée depuis la branche de départ de chacun, sans les fichiers modifiés non commités du poste ; un nom de branche déjà pris dans l'un des projets est refusé (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-137** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne lit le récapitulatif, alors la sortie réseau réunit les domaines de la liste générale et ceux de chaque projet (11 domaines, ouverts par « Voir » dans [E11a](#e11a)), les accès et les fichiers du poste restant hors du bac à sable (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-165** · [E16d](#e16d) · Étant donné un groupe en bac à sable, quand la personne regarde les puces, alors un mode réglé par le groupe (« Approuver pour moi », « Accès complet ») s'applique sans confirmation, et « Défaut : Accepter les modifications », « défaut en bac à sable », ne vaut que si aucun niveau ne règle les autorisations (RF-SESS-12, RF-SESS-16, RF-SESS-17).
-- **CA-SESS-138** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne ouvre son détail, alors la carte « Projets » montre le projet principal, marqué d'une étoile, où elle tourne, et les autres qu'elle voit, chacun avec sa branche et ses fichiers modifiés ; « Voir le diff » les réunit un par un (RF-SESS-14).
-- **CA-SESS-139** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand la personne regarde la vue d'ensemble, la page de ses projets et les groupes, alors elle est rangée sous son projet principal (« api-tarifs +2 »), apparaît dans la page de chacun de ses projets, sous « Aussi dans ce projet » ([E21c](#e21c)), et dans les groupes qui les contiennent (RF-SESS-06, RF-SESS-14, RF-SESS-15).
-- **CA-SESS-140** · [E2k](#e2k) · Étant donné une session pilotée à plusieurs projets entre deux tours, quand la personne copie la commande de reprise, alors elle ajoute les autres projets, précédée de `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` ; elle n'apparaît pas pendant un tour, et une session lancée dans un terminal n'a qu'un projet, celui de son dossier (RF-SESS-09, RF-SESS-14).
-- **CA-SESS-141** · [E2k](#e2k) · Étant donné une session à plusieurs projets en bac à sable, quand la personne ouvre son détail, alors la carte devient « Branches », une ligne par projet avec ce que la branche contient, et « Récupérer les branches » rapatrie celles qui ont du travail, un projet à la fois ou toutes, les projets sans changement étant laissés (RF-SESS-12, RF-SESS-14).
-- **CA-SESS-142** · [E2k](#e2k) · Étant donné une session à plusieurs projets, quand l'agent reçoit son contexte, alors celui de chaque projet lui est transmis, le projet principal d'abord : instructions de « Tous les projets » et des groupes, puis décisions du projet ([E9f](#e9f)) (RF-SESS-14).
 
 ##### E23 · Usage
 
@@ -845,9 +839,9 @@ Règles de l'écran :
 - **CA-SESS-197** · [E16b](#e16b) · Étant donné une session en bac à sable, quand la personne choisit un worktree dans « Partir de », alors la copie part de la branche du worktree (de son commit s'il est détaché) et l'aide le dit ; sans choix, de la branche de départ réglée pour le projet, sinon de la branche active (RF-SESS-19, RF-SESS-12).
 - **CA-SESS-198** · [E16a](#e16a) · Étant donné une nouvelle session dont la personne n'a choisi ni les autorisations, ni le modèle, ni l'effort, quand elle ouvre leur menu, alors la première option, « Défaut : Demander », « Défaut : Sonnet 5.5 » ou « Défaut : élevé », est cochée, avec dessous le niveau de Bosco qui la règle (« défaut du groupe », « défaut du projet api-tarifs », « défaut en bac à sable ») et sans origine pour une valeur lue dans le profil Claude Code, rien ne s'écrivant à côté des puces ; choisir une autre valeur en fait le choix de la session, et revenir à « Défaut » rend la valeur par défaut (RF-SESS-16).
 
-### <a id="32-lot-3-projets-groupes-et-contexte"></a>3.2 Lot 3 · Projets, groupes et contexte
+### <a id="32-projets-groupes-et-contexte"></a>3.2 Projets, groupes et contexte
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-CONT-01** · **1. Chaque agent reçoit le contexte de son projet** au lancement : les instructions de « Tous les projets », celles de chacun des groupes du projet, puis les décisions acceptées du projet, qui l'emportent, et sa place dans l'architecture. Pour une session à plusieurs projets, le contexte de chaque projet est transmis, le projet principal d'abord. Les décisions seulement proposées ne sont pas transmises. Pour une session interactive, cela demande le suivi en direct, et le texte est limité à 10 000 caractères.
 - **RF-CONT-02** · **2. Un agent propose, un humain décide** : un agent peut proposer une décision pendant son travail, jamais l'accepter, la modifier une fois acceptée ni changer un statut.
@@ -870,7 +864,7 @@ Règles de l'écran :
 - **RF-CONT-19** · **19. Un groupe réunit des projets**, et un projet peut être dans plusieurs groupes. Il sert à filtrer et à regrouper la vue d'ensemble et l'historique, à démarrer une session sur ses projets (le projet principal en tête) et à transmettre des instructions à leurs agents. Il remplace les socles : « Tous les projets » remplace le socle commun.
 - **RF-CONT-20** · **20. Les instructions d'un groupe s'ajoutent au contexte de chacun de ses projets**, après celles de « Tous les projets » ; une décision acceptée du projet l'emporte. Changer les instructions d'un groupe, ou ses projets quand il a des instructions, demande une confirmation qui compte les projets touchés ; les agents déjà lancés ne sont pas touchés.
 - **RF-CONT-21** · **21. Retirer un projet ne touche à rien sur le poste** : ses sessions passent sous « Hors projet », ses décisions sont gardées et reviennent s'il est ajouté de nouveau, et il sort de ses groupes. Son dossier rejoint les dossiers ignorés, pour qu'une nouvelle session ne le fasse pas revenir ; « Ne plus ignorer » le rétablit. Supprimer un groupe ne retire aucun projet.
-- **RF-CONT-22** · **22. Une nouvelle session reprend des valeurs par défaut pour son profil, ses autorisations, son modèle et son effort**, dans cet ordre : le choix de la session, le groupe choisi au démarrage, le projet principal, le profil réglé dans Bosco ([E4g](#e4a)), puis ce que dit le profil Claude Code ; pour le profil lui-même : la session, le groupe, le projet, le profil par défaut. Chaque champ dit d'où vient sa valeur (« défaut du groupe », « défaut du projet api-tarifs »), et Bosco garde ces réglages sans modifier le profil Claude Code. Sans valeur à aucun niveau, un bac à sable démarre en « Accepter les modifications ». « Où elle tourne » reprend le dernier choix du projet principal. L'ordre complet est la règle 16 du lot 1 ; ils se règlent dans [E21a](#e21a) et [E22a](#e22a).
+- **RF-CONT-22** · **22. Une nouvelle session reprend des valeurs par défaut pour son profil, ses autorisations, son modèle et son effort**, dans cet ordre : le choix de la session, le groupe choisi au démarrage, le projet principal, le profil réglé dans Bosco ([E4g](#e4a)), puis ce que dit le profil Claude Code ; pour le profil lui-même : la session, le groupe, le projet, le profil par défaut. Chaque champ dit d'où vient sa valeur (« défaut du groupe », « défaut du projet api-tarifs »), et Bosco garde ces réglages sans modifier le profil Claude Code. Sans valeur à aucun niveau, un bac à sable démarre en « Accepter les modifications ». « Où elle tourne » reprend le dernier choix du projet principal. L'ordre complet est la règle 16 de la fonctionnalité « Sessions » ; ils se règlent dans [E21a](#e21a) et [E22a](#e22a).
 - **RF-CONT-23** · **23. Au passage à cette version**, chaque dépôt découvert et affiché devient un projet, et les dépôts masqués deviennent des suggestions ignorées. Le socle commun devient « Tous les projets » ; chaque socle partagé devient un groupe, dont les décisions deviennent les instructions, et les projets d'un socle qui en héritait rejoignent aussi le groupe parent. Une exception devient une décision ordinaire du projet.
 - **RF-CONT-24** · **24. Projets et groupes se règlent par toi seul**, depuis le poste : le téléphone les lit, et peut démarrer une session avec un groupe.
 - **RF-CONT-25** · **25. Chaque dépôt git où une session a tourné devient un projet** (18/11/2026, DT-47) : dès que Bosco lit la session, au démarrage, après une réinitialisation ou pendant qu'elle tourne, le dépôt (celui d'origine pour un worktree) rejoint la liste, non épinglé, sans groupe, avec les valeurs par défaut, et ses sessions s'y rangent. Jamais le dossier personnel lui-même, les dossiers temporaires, ceux de Bosco, un dossier ignoré ou un dépôt qui n'existe plus : leurs sessions restent « Hors projet ». Un dossier sans git reste une suggestion : en faire un projet rangerait sous lui tout ce qu'il contient. La barre latérale ne change pas : elle montre les projets épinglés et ceux qui ont une session ouverte ; « Tous les projets » et les listes de choix les montrent tous.
@@ -961,7 +955,7 @@ Le premier onglet de la page d'un projet, ici creneaux : ses sessions, son bande
 Règles de l'écran :
 
 1. On arrive ici par le nom du projet dans la barre latérale, par « Tous les projets », par le fil d'Ariane d'une session (« Projets › creneaux ») ou par le menu ⋯ : dans tous les cas, la page dit sa place (« Projets › creneaux ») et la ligne du projet est active dans la barre latérale. Sessions est l'onglet par défaut ; le compteur de « Contexte » apparaît quand une décision attend ta validation (aucune ici).
-2. Le bandeau T'attend et les indicateurs ne comptent que les sessions de ce projet, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 du lot 1) ; le coût du jour reste estimé (règle 5 du lot 1), terminées comprises. Les sessions terminées aujourd'hui, des plus récentes aux plus anciennes, mènent à l'historique déjà filtré sur le projet ([E3a](#e3a)).
+2. Le bandeau T'attend et les indicateurs ne comptent que les sessions de ce projet, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 de la fonctionnalité « Sessions ») ; le coût du jour reste estimé (règle 5 de la fonctionnalité « Sessions »), terminées comprises. Les sessions terminées aujourd'hui, des plus récentes aux plus anciennes, mènent à l'historique déjà filtré sur le projet ([E3a](#e3a)).
 3. La colonne « Dossier » indique le sous-dossier où tourne la session : utile pour un monodépôt, où plusieurs paquets vivent côte à côte. Il n'y a pas d'intertitre de projet, puisqu'il n'y en a qu'un.
 4. « Aussi dans ce projet » liste les sessions à plusieurs projets dont creneaux est un projet ajouté, et non le principal : elles comptent une seule fois, dans la page de leur projet principal, dont le nom suit la session avec le nombre de projets ajoutés ([E2k](#e2k)). La ligne n'apparaît que s'il y en a.
 5. « Nouvelle session » part de ce projet : le formulaire s'ouvre avec creneaux déjà choisi ([E16a](#e16a)). Le bouton ⋯ à côté ouvre le même menu que dans la barre latérale ([E20d](#e20d)).
@@ -979,7 +973,7 @@ Règles de l'écran :
 
 1. L'en-tête est celui de toute page de projet : fil d'Ariane « Projets › api-tarifs », nom, chemin et branche, puce « git » (absente d'un dossier sans git), « Nouvelle session » et le menu ⋯ ([E20d](#e20d)). Les onglets sont Sessions ([E21c](#e21c)), Contexte ([E9a](#e9a), avec le compteur des décisions proposées par un agent qui attendent ta validation) et Réglages, celui-ci.
 2. Un projet peut être dans plusieurs groupes. « Ajouter à un groupe » ouvre un menu des autres groupes, avec « Nouveau groupe… ». Ajouter le projet à un groupe qui a des instructions demande la confirmation d'E22b.
-3. Ce sont les valeurs par défaut d'une nouvelle session dans ce projet (règle 22). Chaque ligne a un sélecteur dont la première option est « Hériter » : la valeur vient alors du profil, et la ligne dit d'où (« défaut du profil pro »). Ici, Modèle et Effort sont réglés pour le projet. L'ordre complet est celui de la règle 16 du lot 1 ; un groupe choisi au démarrage l'emporte sur le projet. « Où elle tourne » reprend le dernier choix fait ici, et le bac à sable est grisé, avec sa raison, pour un projet sans git. La branche de départ est celle que le bac à sable copie.
+3. Ce sont les valeurs par défaut d'une nouvelle session dans ce projet (règle 22). Chaque ligne a un sélecteur dont la première option est « Hériter » : la valeur vient alors du profil, et la ligne dit d'où (« défaut du profil pro »). Ici, Modèle et Effort sont réglés pour le projet. L'ordre complet est celui de la règle 16 de la fonctionnalité « Sessions » ; un groupe choisi au démarrage l'emporte sur le projet. « Où elle tourne » reprend le dernier choix fait ici, et le bac à sable est grisé, avec sa raison, pour un projet sans git. La branche de départ est celle que le bac à sable copie.
 4. Les domaines du projet s'ajoutent à la liste générale du bac à sable (E11a) pour ses sessions. Une session sur plusieurs projets réunit ceux de tous ses projets.
 5. « Retirer le projet » est volontairement discret : il ouvre la confirmation d'E21b.
 
@@ -1014,7 +1008,7 @@ Le premier onglet de la page d'un groupe, ici Club des Trois Lacs : les sessions
 
 Règles de l'écran :
 
-1. Les sessions de tous les projets du groupe, une fois chacune : une session à plusieurs projets ne figure qu'une fois, même si plusieurs de ses projets sont dans le groupe. Le bandeau T'attend et les indicateurs ne comptent que ces sessions, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 du lot 1) ; le coût du jour (3,15 $) reste estimé.
+1. Les sessions de tous les projets du groupe, une fois chacune : une session à plusieurs projets ne figure qu'une fois, même si plusieurs de ses projets sont dans le groupe. Le bandeau T'attend et les indicateurs ne comptent que ces sessions, avec les mêmes boutons et les mêmes règles que la vue d'ensemble (règles 3 et 4 de la fonctionnalité « Sessions ») ; le coût du jour (3,15 $) reste estimé.
 2. La colonne « Projet » indique le projet principal de la session, suivi du nombre de projets ajoutés (« api-tarifs +2 », [E2k](#e2k)) ; un clic sur le nom ouvre la page de ce projet ([E21c](#e21c)).
 3. « Nouvelle session dans ce groupe » ouvre le formulaire avec le groupe déjà choisi et son projet principal en tête ([E16c](#e16c)). Cette action est aussi possible depuis le téléphone.
 4. On arrive ici par le nom du groupe dans la barre latérale, par le menu ⋯ du groupe, ou par « Tous les projets » ; dans tous les cas la page dit sa place (« Groupes › Club des Trois Lacs ») et la ligne du groupe est active dans la barre latérale. Un groupe masqué de la barre latérale s'ouvre depuis « Tous les projets ».
@@ -1030,8 +1024,8 @@ L'onglet « Réglages » de la page d'un groupe : son nom, ses projets dans l'or
 
 Règles de l'écran :
 
-1. Un groupe réunit des projets, dans un ordre (règle 19). Le projet principal, marqué d'une étoile, est le dossier de travail des sessions démarrées avec le groupe (règle 14 du lot 1) ; « Définir comme principal » le change. « Ajouter des projets » propose les projets connus, puis « Parcourir les dossiers… » (E20b).
-2. Ces valeurs s'appliquent à une nouvelle session démarrée avec ce groupe et l'emportent sur celles des projets du groupe (règle 22 ; ordre complet : règle 16 du lot 1). Ici, le profil pro et le mode « Approuver pour moi » sont réglés pour le groupe ; Modèle et Effort héritent, et chaque ligne dit d'où vient sa valeur (« défaut du projet principal »). La première option de chaque sélecteur est « Hériter ».
+1. Un groupe réunit des projets, dans un ordre (règle 19). Le projet principal, marqué d'une étoile, est le dossier de travail des sessions démarrées avec le groupe (règle 14 de la fonctionnalité « Sessions ») ; « Définir comme principal » le change. « Ajouter des projets » propose les projets connus, puis « Parcourir les dossiers… » (E20b).
+2. Ces valeurs s'appliquent à une nouvelle session démarrée avec ce groupe et l'emportent sur celles des projets du groupe (règle 22 ; ordre complet : règle 16 de la fonctionnalité « Sessions »). Ici, le profil pro et le mode « Approuver pour moi » sont réglés pour le groupe ; Modèle et Effort héritent, et chaque ligne dit d'où vient sa valeur (« défaut du projet principal »). La première option de chaque sélecteur est « Hériter ».
 3. Un groupe masqué de la barre latérale reste utilisable depuis « Tous les projets » et dans les filtres ; seule sa ligne de la barre latérale disparaît.
 4. « Nouvelle session dans ce groupe » ouvre le formulaire de nouvelle session avec ce groupe déjà choisi ; le bouton ⋯ à côté ouvre le menu du groupe ([E20d](#e20d)). Cette action est aussi possible depuis le téléphone.
 5. Supprimer un groupe ne retire aucun projet (règle 21) : ils restent dans Bosco, avec leurs sessions et leurs décisions.
@@ -1099,7 +1093,7 @@ Règles de l'écran :
 Une décision écrite par l'agent de la session « Monter TypeScript en version 6 » (en bac à sable) pendant son travail. Elle n'est transmise à personne tant que tu ne l'as pas acceptée, modifiée ou refusée.
 
 - **Depuis** [E9a](#e9a) avec « Examiner »
-- **Ensuite** [E9a](#e9a) une fois acceptée ou refusée · [Lot 1 · E2a](#e2a) avec le lien vers la session
+- **Ensuite** [E9a](#e9a) une fois acceptée ou refusée · [E2a](#e2a) avec le lien vers la session
 
 Règles de l'écran :
 
@@ -1347,16 +1341,16 @@ Remplacé par les groupes (E22) ; E14a, E14b et E14c sont gardés pour ne pas ê
 - ~~**CA-CONT-65** · E14c · Étant donné un socle existant, quand la personne clique sur « Modifier le socle », alors le formulaire du nouveau socle s'ouvre prérempli (nom, portée, héritage, dépôts) ; une fois enregistré, les prochains agents des dépôts qu'il couvre désormais reçoivent ses décisions (RF-CONT-03).~~ Retiré (17/11/2026, socles remplacés par les groupes, lot 5).
 - ~~**CA-CONT-66** · E14c · Étant donné une décision d'un socle écrite et acceptée d'emblée, ou changée par une nouvelle version, quand la personne enregistre, alors la même confirmation compte les dépôts concernés, socles qui en héritent compris ; une décision seulement proposée s'enregistre sans confirmation (RF-CONT-03, RF-CONT-11).~~ Retiré (17/11/2026, socles remplacés par les groupes, lot 5).
 
-### <a id="33-lot-4-applications"></a>3.3 Lot 4 · Applications
+### <a id="33-applications"></a>3.3 Applications
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-APPS-01** · **1. Une seule interface** : les applications montrent l'interface de Bosco telle qu'elle est, sur ordinateur et sur téléphone ; tout écran existe une fois. Seuls la barre système, les notifications, l'appairage et le certificat sont propres à une application.
 - **RF-APPS-02** · **2. L'application du poste est facultative** : Bosco se lance toujours comme avant, en service ouvert dans le navigateur, sur Linux comme sur macOS (où il n'y a pas d'application). Sur Linux, l'application fait tourner Bosco : l'ouvrir démarre le service, la fermer le garde dans la barre système ; « Quitter Bosco » l'arrête ; elle peut se lancer à l'ouverture de session. Si un service Bosco tourne déjà sur le poste, l'application s'y relie par défaut, ou le remplace si on le choisit. Elle s'installe par un paquet pour Debian et Ubuntu, qui contient tout Bosco : rien d'autre à installer. Un paquet plus récent installé pendant que Bosco tourne se signale, et Bosco ne passe à la nouvelle version que quand on le relance ; une version plus ancienne ne démarre jamais sur les données qu'une plus récente a mises à jour.
-- **RF-APPS-03** · **3. Rien ne quitte le réseau local** (règle 7 du lot 1) : le téléphone parle au poste sur le réseau local, sans service de notification d'Apple ou de Google. Les notifications du téléphone n'arrivent que tant que l'application est ouverte, ou connectée en arrière-plan si on l'a choisi (option désactivée par défaut, avec une notification permanente).
+- **RF-APPS-03** · **3. Rien ne quitte le réseau local** (règle 7 de la fonctionnalité « Sessions ») : le téléphone parle au poste sur le réseau local, sans service de notification d'Apple ou de Google. Les notifications du téléphone n'arrivent que tant que l'application est ouverte, ou connectée en arrière-plan si on l'a choisi (option désactivée par défaut, avec une notification permanente).
 - **RF-APPS-04** · **4. L'appairage se fait par le QR code du poste** ([E4c](#e4c)) : il porte l'adresse, le code et l'empreinte du certificat de Bosco ; l'application ne fait confiance qu'à ce certificat, sans avertissement de sécurité. Le téléphone garde son accès dans le trousseau du système.
 - **RF-APPS-05** · **5. Les versions se publient depuis un workflow** : le workflow « Release » de GitHub, lancé à la main sur le canal stable ou bêta (X.Y.Z-beta.N, en pre-release), calcule la version depuis les Conventional Commits de main (une nouveauté monte la version mineure, une correction le correctif, avant la 1.0), l'écrit dans le service et les deux applications (avec un versionCode Android toujours croissant), régénère le journal des versions et construit le paquet .deb, l'AppImage, leurs fichiers de mise à jour et l'APK signé avec la clé de release. Une fois tout construit, il pousse le commit et l'étiquette vX.Y.Z, puis crée la release avec les notes de la version, les fichiers et leurs sommes SHA-256. Un essai à blanc construit tout sans rien publier.
-- **RF-APPS-06** · **6. L'AppImage se met à jour seule** : une fois par jour au plus, sur le canal choisi dans [E4k](#e4k), elle cherche une version plus récente dans les releases, la télécharge en arrière-plan, puis la barre système propose « Relancer pour mettre à jour · version X » et une notification le dit. Le paquet .deb et l'APK ne se mettent pas à jour seuls : Bosco signale la nouvelle version (règle 10 du lot 5), et un paquet installé par-dessus se signale comme avant ([E17c](#e17c)).
+- **RF-APPS-06** · **6. L'AppImage se met à jour seule** : une fois par jour au plus, sur le canal choisi dans [E4k](#e4k), elle cherche une version plus récente dans les releases, la télécharge en arrière-plan, puis la barre système propose « Relancer pour mettre à jour · version X » et une notification le dit. Le paquet .deb et l'APK ne se mettent pas à jour seuls : Bosco signale la nouvelle version (règle 10 de la fonctionnalité « Réglages »), et un paquet installé par-dessus se signale comme avant ([E17c](#e17c)).
 
 #### <a id="e17"></a>E17 · Application desktop
 
@@ -1477,9 +1471,9 @@ Les réglages propres à l'application : le poste appairé et les notifications.
 Règles de l'écran :
 
 1. « Oublier ce poste » retire l'accès du trousseau du téléphone et révoque l'appairage côté poste aussi : le téléphone doit être appairé de nouveau pour revenir ([E18a](#e18a)).
-2. « Rester connecté en arrière-plan » garde une connexion au poste pour notifier application fermée, tant que le téléphone est sur le réseau du poste. C'est une option, désactivée par défaut (point ouvert du lot) : rien ne quitte le réseau local.
+2. « Rester connecté en arrière-plan » garde une connexion au poste pour notifier application fermée, tant que le téléphone est sur le réseau du poste. C'est une option, désactivée par défaut : rien ne quitte le réseau local.
 3. Tant que l'option est active, Android affiche une notification permanente « Bosco suit tes sessions », avec le nombre de sessions qui t'attendent.
-4. « Autoriser » depuis la notification demande la confirmation du téléphone, comme dans Bosco (règle 7 du lot 1, [E2b](#e2b)). « Ouvrir » ouvre la session.
+4. « Autoriser » depuis la notification demande la confirmation du téléphone, comme dans Bosco (règle 7 de la fonctionnalité « Sessions », [E2b](#e2b)). « Ouvrir » ouvre la session.
 5. Ce qui notifie (autorisations, questions, fins de tour) se règle dans Bosco ([E15b](#e15b)).
 
 #### Critères d'acceptation
@@ -1505,18 +1499,18 @@ Règles de l'écran :
 - **CA-APPS-08** · [E18d](#e18d) · Étant donné « Rester connecté en arrière-plan » activé (désactivé par défaut), quand l'application est fermée sur le réseau du poste, alors une notification permanente « Bosco suit tes sessions » le signale et les notifications de Bosco arrivent ; « Autoriser » depuis une notification demande la confirmation du téléphone ; « Oublier ce poste » révoque l'accès, sur le poste aussi.
 - **CA-APPS-12** · [E18b](#e18b) · Étant donné l'application Android, quand elle ouvre l'interface, alors elle donne sa version à la page (« BoscoAndroid/0.3.0 »), que l'onglet À propos affiche, et ses réglages la montrent.
 
-### <a id="34-lot-5-reglages"></a>3.4 Lot 5 · Réglages
+### <a id="34-reglages"></a>3.4 Réglages
 
-#### Règles fonctionnelles du lot
+#### Règles fonctionnelles de la fonctionnalité
 
 - **RF-REGL-01** · **Un seul endroit** : les réglages globaux de Bosco sont réunis sous « Réglages », en bas de la barre latérale, en sept onglets : Sources, Téléphone, Notifications, Abonnement Claude, Bac à sable, Données, À propos. Ce qui ne concerne qu'un projet ou un groupe se règle dans sa page, jamais ici.
-- **RF-REGL-02** · **Réservés à toi** : les réglages sont réservés à toi et valent tout de suite ; sur le téléphone ils se lisent seulement, sauf ce que chaque écran permet (règle 7 du lot 1).
-- **RF-REGL-03** · **Réglages d'un profil** : chaque profil surveillé règle dans Bosco les autorisations, le modèle et l'effort par défaut des sessions qu'on y lance avec lui ([E4g](#e4g)). Sans réglage, chaque champ coche « Défaut : … », la valeur que dit le profil Claude Code (« Défaut : Sonnet 5.5 ») ; Bosco garde ces réglages sans modifier le profil. Ils cèdent à ceux du projet, du groupe et de la session (règle 16 du lot 1).
+- **RF-REGL-02** · **Réservés à toi** : les réglages sont réservés à toi et valent tout de suite ; sur le téléphone ils se lisent seulement, sauf ce que chaque écran permet (règle 7 de la fonctionnalité « Sessions »).
+- **RF-REGL-03** · **Réglages d'un profil** : chaque profil surveillé règle dans Bosco les autorisations, le modèle et l'effort par défaut des sessions qu'on y lance avec lui ([E4g](#e4g)). Sans réglage, chaque champ coche « Défaut : … », la valeur que dit le profil Claude Code (« Défaut : Sonnet 5.5 ») ; Bosco garde ces réglages sans modifier le profil. Ils cèdent à ceux du projet, du groupe et de la session (règle 16 de la fonctionnalité « Sessions »).
 - **RF-REGL-04** · **Retirer une source** : « Retirer la source », dans le menu ⋯ de la ligne d'un profil ([E4h](#e4h)), arrête sa lecture et fait oublier à Bosco ses sessions (historique, usage, notifications) et ses réglages ; ce que Bosco avait installé dans le profil en est retiré, réglages d'avant remis. Les groupes et les sessions en bac à sable qui l'utilisaient reprennent l'abonnement par défaut. Rien n'est supprimé dans le dossier de Claude Code, et le profil se rajoute avec « Ajouter un dossier ». Impossible tant qu'un tour d'une session de ce profil tourne, pour la source « Bacs à sable » et depuis le téléphone.
 - **RF-REGL-05** · **Historique importé** : Bosco importe les sessions des 30 derniers jours des profils surveillés, ou tout leur historique encore présent sur le poste, au choix, au premier lancement ([E1a](#e1a)) ou dans l'onglet Données ([E4i](#e4i)). Le choix vaut pour tous les profils, ceux ajoutés ensuite et chaque redémarrage ; passer à tout l'historique lit les sessions plus anciennes en arrière-plan, revenir aux 30 jours garde ce qui est déjà importé.
 - **RF-REGL-06** · **Réinitialiser Bosco** : depuis l'onglet Données, après avoir écrit « RÉINITIALISER » ([E4j](#e4j)), Bosco efface tout ce qu'il a gardé (sources, projets et groupes, sessions lues et pilotées, usage, notifications, contexte, téléphones appairés, réglages), retire de chaque profil ce qu'il y avait installé, arrête les bacs à sable et supprime leurs copies, puis revient au premier lancement. Les dossiers et les sessions de Claude Code ne sont jamais touchés ; une branche de bac à sable pas encore récupérée est signalée avant. Réservé au poste.
 - **RF-REGL-07** · **Accès à l'abonnement** : un profil accède à son abonnement par sa connexion Claude (/login, qui écrit .credentials.json dans le profil) ou par un jeton longue durée (claude setup-token), que Claude Code reçoit par la variable CLAUDE_CODE_OAUTH_TOKEN et ne range dans aucun fichier du profil. Le jeton se déclare dans les réglages du profil ([E4g](#e4g)) : la personne y choisit le fichier où elle l'a rangé ; Bosco ne garde que son chemin, jamais le jeton, vérifie seulement que le fichier se lit et n'est pas vide, puis le lit au lancement de chaque tour et le passe à Claude Code par son environnement, sur le poste comme en bac à sable, sans le copier. Un jeton déclaré l'emporte sur la connexion du profil ; « Retirer » revient à la connexion. Un profil avec un accès est un abonnement comme un autre (nouvelle session, abonnement par défaut, groupes, projets, quota) ; sans accès, ou avec un fichier devenu illisible, il reste visible mais grisé, avec la raison et le chemin vers ses réglages.
-- **RF-REGL-08** · **Version** : l'onglet À propos ([E4k](#e4k)) dit la version de Bosco qui tourne, une beta marquée « bêta », une version construite hors d'une release avec son commit, et la façon dont Bosco est installé (paquet .deb, AppImage, depuis le dépôt) ; sur le téléphone, aussi la version de l'application Android. La version vient du dépôt (package.json), écrite par le workflow Release (règle 5 du lot 4).
+- **RF-REGL-08** · **Version** : l'onglet À propos ([E4k](#e4k)) dit la version de Bosco qui tourne, une beta marquée « bêta », une version construite hors d'une release avec son commit, et la façon dont Bosco est installé (paquet .deb, AppImage, depuis le dépôt) ; sur le téléphone, aussi la version de l'application Android. La version vient du dépôt (package.json), écrite par le workflow Release (règle 5 de la fonctionnalité « Applications »).
 - **RF-REGL-09** · **Mises à jour** : Bosco cherche une version plus récente dans les releases publiées sur GitHub, une fois par jour au plus, par un appel en lecture sans identifiant (NF-20). La recherche est active par défaut et se coupe ; le canal « Stable » ne propose que les versions stables, « Bêta » aussi les betas (par défaut, celui de la version qui tourne). « Vérifier maintenant » cherche tout de suite. Rien ne s'installe sans la personne : le paquet .deb et l'APK se téléchargent, seule l'AppImage se met à jour d'elle-même, à la relance.
 - **RF-REGL-10** · **Bandeau** : après une mise à jour, le bandeau « Bosco X installé » s'affiche une fois, jusqu'à ce qu'on le ferme ; sinon, une version disponible s'annonce par « Version X disponible », avec le fichier à télécharger, jusqu'à ce qu'on ferme l'avis de cette version. « Voir les nouveautés » mène à l'onglet À propos.
 - **RF-REGL-11** · **Nouveautés** : le journal des versions (CHANGELOG.md), tiré des Conventional Commits de main et embarqué avec chaque version, s'affiche dans l'onglet À propos ; la release d'une version en reprend la section.
@@ -1537,17 +1531,17 @@ Règles de l'écran :
 1. Une source est un dossier de configuration de Claude Code, ou la source « Bacs à sable » (pastille 10). Désactiver l'interrupteur arrête la lecture de ce dossier sans rien effacer : les sessions déjà lues restent dans l'historique. Bosco ne modifie jamais les fichiers lus (règles 1 et 7). Si une version de Claude Code change le format des sessions, la source passe « À mettre à jour » : Bosco ne lit plus ses nouvelles sessions tant qu'il n'est pas mis à jour.
 2. Le suivi en direct s'installe profil par profil. Quand il manque, la ligne propose « Installer », qui ouvre [E4b](#e4b) ; sinon, le lien « Vérifier le suivi en direct » y mène aussi. Sans lui, Bosco ne peut pas savoir qu'une session t'attend, et « Autoriser » reste indisponible (règles 2 et 3).
 3. Le seuil d'inactivité, 15 minutes par défaut, fixe le délai sans événement après lequel une session passe à « Inactive » (règle 2). Réglable de 5 à 60 minutes.
-4. L'accès depuis le téléphone n'est plus réglé ici : il a son onglet « Téléphone » ([E4c](#e4c)), avec l'adresse, les téléphones appairés et l'appairage (règle 7 du lot 1).
-5. Les notifications ont leur onglet des Réglages ([E15b](#e15b)) : ce qui notifie, et la notification du bureau, envoyée même quand Bosco n'est pas au premier plan (règle 8 du lot 1).
+4. L'accès depuis le téléphone n'est plus réglé ici : il a son onglet « Téléphone » ([E4c](#e4c)), avec l'adresse, les téléphones appairés et l'appairage (règle 7 de la fonctionnalité « Sessions »).
+5. Les notifications ont leur onglet des Réglages ([E15b](#e15b)) : ce qui notifie, et la notification du bureau, envoyée même quand Bosco n'est pas au premier plan (règle 8 de la fonctionnalité « Sessions »).
 6. « Ajouter un dossier » ajoute une source : un autre dossier de configuration de Claude Code, à surveiller comme un profil. Il n'existe que sur le poste : sur le téléphone, la liste renvoie à l'ordinateur (pastille 6 du mobile).
 7. Bosco garde sa propre copie des sessions : Claude Code efface ses fichiers après 30 jours par défaut, mais l'historique reste lisible dans Bosco. Une session effacée par Claude Code ne se reprend plus (règle 10).
 8. Le canal de Bosco, lui aussi installé profil par profil, permet d'écrire depuis Bosco à une session ouverte dans un terminal. « Installer » ouvre [E4f](#e4f).
 9. Sur le téléphone, « Réglages » est un onglet de la barre du bas, dont cet écran est la racine : la liste des sept onglets des Réglages (Sources, Téléphone, Notifications, Abonnement Claude, Bac à sable, Données, À propos) puis « Conteneurs en cours » ([E19a](#e19a)), chacun ouvrant son écran en lecture seule. Le contenu de Sources suit la liste. Les projets et les groupes ont leur propre onglet « Projets » ([E20a](#e20a)).
 10. La source « Bacs à sable » est tenue par Bosco : il l'ajoute au premier bac à sable et elle porte le fil des sessions en bac à sable. La désactiver les ferait disparaître, d'où l'absence d'interrupteur et de « Gérer ». Elle n'a ni suivi en direct à installer ni canal : c'est Bosco qui lance ces sessions, d'où « Piloté par Bosco ».
 11. « Gérer » sur la ligne d'un profil (pro, perso) ouvre ses réglages ([E4g](#e4g)) : compte, autorisations, modèle et effort par défaut des sessions. La ligne « Bacs à sable » n'a pas de « Gérer » : Bosco la tient lui-même.
-12. « ⋯ » sur la ligne d'un profil ouvre « Plus d'actions », dont « Retirer la source » (en rouge), qui ouvre la confirmation [E4h](#e4h) (règle 4 du lot). Contrairement à l'interrupteur, qui met la lecture en pause, retirer une source fait oublier à Bosco le dossier et ses sessions. La ligne « Bacs à sable » n'a pas ce menu, et le téléphone non plus.
+12. « ⋯ » sur la ligne d'un profil ouvre « Plus d'actions », dont « Retirer la source » (en rouge), qui ouvre la confirmation [E4h](#e4h) (règle 4). Contrairement à l'interrupteur, qui met la lecture en pause, retirer une source fait oublier à Bosco le dossier et ses sessions. La ligne « Bacs à sable » n'a pas ce menu, et le téléphone non plus.
 
-**Mobile** : racine de l'onglet « Réglages » du téléphone (pastille 9). Les sources deviennent des cartes, les réglages une liste d'options à ouvrir, en lecture seule (règle 2 du lot). L'ajout d'un dossier n'existe que sur le poste, avec un renvoi explicite à l'ordinateur (pastille 6) ; l'appairage d'un téléphone et le retrait d'une source se font aussi depuis le poste.
+**Mobile** : racine de l'onglet « Réglages » du téléphone (pastille 9). Les sources deviennent des cartes, les réglages une liste d'options à ouvrir, en lecture seule (règle 2). L'ajout d'un dossier n'existe que sur le poste, avec un renvoi explicite à l'ordinateur (pastille 6) ; l'appairage d'un téléphone et le retrait d'une source se font aussi depuis le poste.
 
 ##### <a id="e4b"></a>E4b · Sources : installation du suivi en direct
 
@@ -1611,10 +1605,10 @@ La page d'un profil surveillé : son compte, et les valeurs par défaut des sess
 
 Règles de l'écran :
 
-1. Les autorisations par défaut des sessions de ce profil : un des cinq modes (Demander, Accepter les modifications, Plan, Approuver pour moi, Accès complet), chacun avec son icône. « Accès complet » choisi ici demande quand même une confirmation à chaque session sur le poste (règle 17 du lot 1). « Approuver pour moi » est grisé, avec sa raison, quand le modèle par défaut ne le permet pas.
-2. Le modèle par défaut. Sans réglage, le champ coche « Défaut : Sonnet 5.5 » : la valeur que dit le profil Claude Code, lue sans être modifiée, ou « Défaut » seul quand il ne dit rien. Choisir une valeur ici ne touche jamais aux fichiers du profil : Bosco garde ses réglages à lui (règle 3 du lot).
+1. Les autorisations par défaut des sessions de ce profil : un des cinq modes (Demander, Accepter les modifications, Plan, Approuver pour moi, Accès complet), chacun avec son icône. « Accès complet » choisi ici demande quand même une confirmation à chaque session sur le poste (règle 17 de la fonctionnalité « Sessions »). « Approuver pour moi » est grisé, avec sa raison, quand le modèle par défaut ne le permet pas.
+2. Le modèle par défaut. Sans réglage, le champ coche « Défaut : Sonnet 5.5 » : la valeur que dit le profil Claude Code, lue sans être modifiée, ou « Défaut » seul quand il ne dit rien. Choisir une valeur ici ne touche jamais aux fichiers du profil : Bosco garde ses réglages à lui (règle 3).
 3. L'effort par défaut, sur le même principe : « Défaut : moyen » sans réglage, et valeur choisie ici gardée par Bosco. Les autorisations aussi : leur menu commence par « Défaut : Demander ».
-4. L'ordre de priorité : le choix de la session l'emporte sur le groupe choisi, puis sur le projet principal, puis sur ces réglages, puis sur ce que dit le profil Claude Code (règle 16 du lot 1). Dans une nouvelle session, l'option « Défaut : … » du modèle et de l'effort dit sous elle le niveau qui la règle (« défaut du profil pro »), et la puce des autorisations l'écrit à côté.
+4. L'ordre de priorité : le choix de la session l'emporte sur le groupe choisi, puis sur le projet principal, puis sur ces réglages, puis sur ce que dit le profil Claude Code (règle 16 de la fonctionnalité « Sessions »). Dans une nouvelle session, l'option « Défaut : … » du modèle et de l'effort dit sous elle le niveau qui la règle (« défaut du profil pro »), et la puce des autorisations l'écrit à côté.
 5. « Utilisé par » liste les groupes (ici Club des Trois Lacs et Gîtes du Haut-Vallon) pour lesquels ce profil est le profil par défaut et le nombre de sessions ouvertes. Enregistrer ne change pas ces sessions ouvertes : les réglages valent pour les suivantes ; un choix se change entre deux tours depuis la session elle-même (E2e).
 6. Sur le téléphone, écran poussé en lecture seule depuis la ligne du profil : les valeurs s'affichent, « Défaut : … » pour celles du profil Claude Code, sans sélecteur ni bouton ; le renvoi dit « Modifiable depuis le poste ».
 7. L'accès du profil à son abonnement (règle 7). « Connexion Claude (/login) » quand le profil est connecté. Sans connexion : « Aucun accès », avec les deux voies : se connecter avec /login dans ce profil, ou « Utiliser un jeton longue durée » (claude setup-token), qui ouvre le navigateur de fichiers (fichiers cachés visibles) pour choisir le fichier où la personne a rangé son jeton. Une fois déclaré, la ligne dit « Jeton longue durée (claude setup-token) » avec le chemin du fichier écrit comme dans le terminal, et l'emporte sur la connexion du profil ; « Retirer » oublie le chemin. Bosco ne garde que le chemin, jamais le jeton, et vérifie seulement que le fichier se lit et n'est pas vide. Sans adresse connue du compte, la ligne du compte dit « Jeton longue durée ». Fichier devenu absent, illisible ou vide : la raison s'affiche sous l'accès, en orange. Sur le téléphone, l'accès se lit seulement.
@@ -1630,14 +1624,14 @@ La confirmation avant de retirer un profil des sources. Contrairement à l'inter
 
 Règles de l'écran :
 
-1. Retirer une source arrête sa lecture et fait oublier à Bosco ses sessions : historique, usage, notifications (règle 4 du lot). C'est ce qui la distingue de l'interrupteur d'[E4a](#e4a), qui met la lecture en pause en gardant tout. Le nombre de sessions est celui que Bosco a lues dans ce profil.
+1. Retirer une source arrête sa lecture et fait oublier à Bosco ses sessions : historique, usage, notifications (règle 4). C'est ce qui la distingue de l'interrupteur d'[E4a](#e4a), qui met la lecture en pause en gardant tout. Le nombre de sessions est celui que Bosco a lues dans ce profil.
 2. Ce que Bosco a installé dans le profil en est retiré, comme avec « Désinstaller » ([E4b](#e4b), [E4f](#e4f)) : suivi en direct, canal et serveur de Bosco, avec les réglages d'avant remis. La ligne n'apparaît que si quelque chose était installé.
 3. Les groupes dont ce profil était le profil par défaut ([E22a](#e22a)) reprennent l'abonnement par défaut de Bosco ([E11c](#e11c)), comme les sessions en bac à sable qui l'utilisaient. Si c'était l'abonnement par défaut, le profil surveillé suivant le devient, et la ligne le dit. Ses réglages ([E4g](#e4g)) sont oubliés.
-4. Rien n'est supprimé sur le poste : Bosco ne modifie jamais les sessions de Claude Code (règle 1 du lot 1). « Ajouter un dossier » rajoute le profil, et son historique est relu selon la période choisie dans l'onglet Données ([E4i](#e4i)).
+4. Rien n'est supprimé sur le poste : Bosco ne modifie jamais les sessions de Claude Code (règle 1 de la fonctionnalité « Sessions »). « Ajouter un dossier » rajoute le profil, et son historique est relu selon la période choisie dans l'onglet Données ([E4i](#e4i)).
 5. Une session de ce profil dont un tour tourne dans Bosco empêche de le retirer : le bouton est grisé et une ligne dit « Une session de ce profil tourne : arrête-la d'abord ». Il n'y en a pas dans cet exemple. Après le retrait, la liste d'[E4a](#e4a) s'affiche sans la source ; si c'était la dernière, Bosco revient au premier lancement ([E1a](#e1a)).
 6. Sur le téléphone, les sources se lisent seulement : pas de menu ⋯ ni de retrait, le renvoi dit « Modifiable depuis le poste ».
 
-**Mobile** : pas de retrait depuis le téléphone (règle 2 du lot) : la maquette est la liste des sources en lecture seule, sans menu ⋯.
+**Mobile** : pas de retrait depuis le téléphone (règle 2) : la maquette est la liste des sources en lecture seule, sans menu ⋯.
 
 ##### <a id="e4i"></a>E4i · Données : historique importé et réinitialisation
 
@@ -1648,12 +1642,12 @@ Sixième onglet des Réglages : ce que Bosco garde de tes sessions et où. On y 
 
 Règles de l'écran :
 
-1. « Données » est le sixième onglet des Réglages, après « Bac à sable », avec le fil d'Ariane « Réglages › Données » (règle 1 du lot).
-2. La période importée vaut pour tous les profils surveillés : « 30 derniers jours » par défaut, ou « Tout l'historique », choisi aussi au premier lancement ([E1a](#e1a)). Elle vaut tout de suite, pour les profils ajoutés ensuite et à chaque redémarrage (règle 5 du lot).
-3. Le nombre de sessions importées et la date de la plus ancienne disent ce que Bosco a déjà lu ; la ligne suivante, ce que « Tout l'historique » ajouterait : les sessions plus anciennes encore présentes dans les profils (Claude Code efface les siennes après 30 jours par défaut, règle 10 du lot 1).
+1. « Données » est le sixième onglet des Réglages, après « Bac à sable », avec le fil d'Ariane « Réglages › Données » (règle 1).
+2. La période importée vaut pour tous les profils surveillés : « 30 derniers jours » par défaut, ou « Tout l'historique », choisi aussi au premier lancement ([E1a](#e1a)). Elle vaut tout de suite, pour les profils ajoutés ensuite et à chaque redémarrage (règle 5).
+3. Le nombre de sessions importées et la date de la plus ancienne disent ce que Bosco a déjà lu ; la ligne suivante, ce que « Tout l'historique » ajouterait : les sessions plus anciennes encore présentes dans les profils (Claude Code efface les siennes après 30 jours par défaut, règle 10 de la fonctionnalité « Sessions »).
 4. Passer à « Tout l'historique » lit en arrière-plan les sessions plus anciennes, les plus récentes d'abord : elles rejoignent l'historique et l'usage au fil de la lecture, avec le bandeau d'import ([E1e](#e1e)). Revenir à « 30 derniers jours » garde ce qui est déjà importé : seules les lectures suivantes s'en tiennent aux 30 derniers jours.
 5. La base de Bosco : son dossier, écrit comme dans le terminal, et sa taille, bacs à sable compris. Bosco garde sa propre copie des sessions qu'il a lues.
-6. « Réinitialiser Bosco… » ouvre la confirmation [E4j](#e4j) (règle 6 du lot). La carte dit, avant tout clic, ce qui est effacé, ce qui est retiré des profils et ce qui reste : les dossiers et les sessions de Claude Code ne sont jamais touchés.
+6. « Réinitialiser Bosco… » ouvre la confirmation [E4j](#e4j) (règle 6). La carte dit, avant tout clic, ce qui est effacé, ce qui est retiré des profils et ce qui reste : les dossiers et les sessions de Claude Code ne sont jamais touchés.
 7. Sur le téléphone, écran poussé en lecture seule : la période, le nombre de sessions, la plus ancienne et la base. Ni choix de la période ni réinitialisation : « Modifiable depuis le poste ».
 
 **Mobile** : écran poussé en lecture seule (pastille 7), sans la carte « Réinitialiser Bosco ».
@@ -1667,7 +1661,7 @@ La confirmation avant de tout effacer. Elle chiffre ce qui part, prévient de ce
 
 Règles de l'écran :
 
-1. Tout ce que Bosco a gardé est effacé, chiffré pour qu'on sache ce qui part : sources, projets et groupes, sessions lues et leur usage, sessions pilotées, notifications, contexte des projets, téléphones appairés et réglages (règle 6 du lot).
+1. Tout ce que Bosco a gardé est effacé, chiffré pour qu'on sache ce qui part : sources, projets et groupes, sessions lues et leur usage, sessions pilotées, notifications, contexte des projets, téléphones appairés et réglages (règle 6).
 2. Ce que Bosco a installé dans chaque profil en est retiré, comme avec « Désinstaller » ([E4b](#e4b), [E4f](#e4f)), réglages d'avant remis : un profil ne garde rien qui pointe vers un Bosco vidé. La ligne nomme les profils concernés.
 3. Les bacs à sable sont arrêtés et leurs copies supprimées. Une branche pas encore récupérée ([E2j](#e2j)) serait perdue : l'avertissement la nomme, et n'apparaît que s'il y en a une.
 4. Pour confirmer, on écrit « RÉINITIALISER » (sans tenir compte des majuscules ni des accents) : un clic de trop ne suffit pas à tout effacer.
@@ -1685,12 +1679,12 @@ Septième onglet des Réglages : la version de Bosco qui tourne, la recherche d'
 
 Règles de l'écran :
 
-1. « À propos » est le septième onglet des Réglages, après « Données », avec le fil d'Ariane « Réglages › À propos » (règle 1 du lot). La fenêtre À propos du logo y mène par « Version, mises à jour et nouveautés ».
-2. La version qui tourne et la façon dont Bosco est installé : paquet .deb, AppImage (mise à jour automatique) ou depuis le dépôt. Une beta se lit « 0.3.0-beta.1 · bêta » ; une version construite hors d'une release (make beta, make dev) porte son commit, « 0.2.0 · 3118cb5 » (règle 8 du lot).
-3. Bosco cherche une version plus récente une fois par jour au plus, dans les releases publiées sur GitHub, par un appel en lecture sans identifiant (NF-20). La recherche se coupe ; le canal « Stable » ne propose que les versions stables, « Bêta » aussi les betas. « Vérifier maintenant » cherche tout de suite ; un échec s'affiche avec son message (règle 9 du lot).
+1. « À propos » est le septième onglet des Réglages, après « Données », avec le fil d'Ariane « Réglages › À propos » (règle 1). La fenêtre À propos du logo y mène par « Version, mises à jour et nouveautés ».
+2. La version qui tourne et la façon dont Bosco est installé : paquet .deb, AppImage (mise à jour automatique) ou depuis le dépôt. Une beta se lit « 0.3.0-beta.1 · bêta » ; une version construite hors d'une release (make beta, make dev) porte son commit, « 0.2.0 · 3118cb5 » (règle 8).
+3. Bosco cherche une version plus récente une fois par jour au plus, dans les releases publiées sur GitHub, par un appel en lecture sans identifiant (NF-20). La recherche se coupe ; le canal « Stable » ne propose que les versions stables, « Bêta » aussi les betas. « Vérifier maintenant » cherche tout de suite ; un échec s'affiche avec son message (règle 9).
 4. La version disponible, plus récente que celle qui tourne sur le canal choisi : ses notes, telles que la release les donne, le paquet .deb à télécharger (l'APK sur le téléphone) et la release sur GitHub. L'AppImage n'a rien à télécharger : elle se met à jour seule, puis la barre système propose « Relancer pour mettre à jour » ([E17a](#e17a)).
-5. Le journal des versions embarqué avec la version qui tourne (CHANGELOG.md, tiré des commits de main) : une section par version, les changements groupés par type, chaque ligne liée à sa PR, et le comparatif complet (règle 11 du lot).
-6. Le bandeau, en haut de toute page sauf celle-ci : « Bosco 0.3.0 installé » une fois après une mise à jour, sinon « Version 0.3.0 disponible » avec le fichier à télécharger. « Voir les nouveautés » mène à cet onglet ; fermé, le bandeau ne revient plus pour cette version (règle 10 du lot).
+5. Le journal des versions embarqué avec la version qui tourne (CHANGELOG.md, tiré des commits de main) : une section par version, les changements groupés par type, chaque ligne liée à sa PR, et le comparatif complet (règle 11).
+6. Le bandeau, en haut de toute page sauf celle-ci : « Bosco 0.3.0 installé » une fois après une mise à jour, sinon « Version 0.3.0 disponible » avec le fichier à télécharger. « Voir les nouveautés » mène à cet onglet ; fermé, le bandeau ne revient plus pour cette version (règle 10).
 7. Sur le téléphone, écran poussé en lecture seule : la version de Bosco, celle de l'application Android (qu'elle donne à la page), la dernière recherche et son canal, la version disponible avec l'APK, et les nouveautés. Ni réglage ni « Vérifier maintenant ».
 
 **Mobile** : écran poussé en lecture seule (pastille 7) ; la version disponible propose l'APK.
@@ -1727,7 +1721,7 @@ L'abonnement proposé à chaque nouvelle session et le quota qui retient ou arr�
 
 Règles de l'écran :
 
-1. L'abonnement par défaut est proposé à chaque nouvelle session ; on peut en choisir un autre au démarrage ([E16b](#e16b)). « Modifier » ouvre un choix parmi les profils surveillés qui ont un accès, avec leur compte, puis « Enregistrer ». Sans aucun accès, la carte le dit et renvoie à une connexion dans un profil surveillé. Cet abonnement est le **profil par défaut** de Bosco : ses autorisations, son modèle et son effort par défaut se règlent dans [E4g](#e4g). Un projet ou un groupe peut choisir un autre profil, et la session a le dernier mot (règle 16 du lot 1).
+1. L'abonnement par défaut est proposé à chaque nouvelle session ; on peut en choisir un autre au démarrage ([E16b](#e16b)). « Modifier » ouvre un choix parmi les profils surveillés qui ont un accès, avec leur compte, puis « Enregistrer ». Sans aucun accès, la carte le dit et renvoie à une connexion dans un profil surveillé. Cet abonnement est le **profil par défaut** de Bosco : ses autorisations, son modèle et son effort par défaut se règlent dans [E4g](#e4g). Un projet ou un groupe peut choisir un autre profil, et la session a le dernier mot (règle 16 de la fonctionnalité « Sessions »).
 2. Deux seuils par fenêtre (5 h et semaine). Au-delà du seuil d'attente, un message à une session retenue est refusé avec la raison (« Quota de l'abonnement : 5 h à 52 %, reprise vers 16:00 ») et un message en attente n'est pas envoyé. Au-delà du seuil d'arrêt, le tour en cours s'interrompt et le fil dit « Tour arrêté : Quota de l'abonnement atteint : fenêtre de 5 h à 81 % ». L'attente reste sous l'arrêt, de 1 à 100 % (CA-CONT-99).
 3. Le quota se lit par abonnement : part utilisée de la fenêtre de 5 h et de la semaine, avec l'heure de remise à zéro. Il est lu à chaque tour d'une session pilotée de l'abonnement ; un abonnement jamais lu est considéré libre jusqu'au premier tour, et une fenêtre dont l'heure de remise à zéro est passée repart de 0 %. Les sessions lancées dans un terminal ne sont jamais arrêtées par Bosco.
 4. Par défaut, les seuils ne retiennent que les sessions en bac à sable : le poste est laissé tranquille (CA-SESS-116). La seconde option étend la retenue aux sessions pilotées sur le poste (CA-SESS-117). Le choix vaut pour les messages suivants.
@@ -1864,6 +1858,17 @@ Règles de l'écran :
 - **CA-REGL-11** · [E11a](#e11a) · Étant donné le téléphone, quand la personne ouvre l'onglet « Bac à sable » depuis Réglages, alors l'écran est poussé en lecture seule, le tableau devient une liste, sans champ d'ajout ni croix, avec la mention « Modifiable depuis le poste » (RF-REGL-02).
 - **CA-CONT-108** · [E11a](#e11a) · Étant donné les domaines propres à un projet ([E21a](#e21a)), quand une session tourne en bac à sable, alors ils s'ajoutent à la liste générale pour les bacs à sable de ce projet, une session à plusieurs projets réunit ceux de ses projets, et un domaine ajouté vaut tout de suite sans relancer les bacs à sable déjà démarrés (RF-CONT-07).
 
+##### E11c · Abonnement Claude
+
+- **CA-SESS-116** · [E11c](#e11c) · Étant donné l'abonnement d'une session au-delà de son seuil d'attente, et les seuils réglés pour les sessions en bac à sable, quand la personne démarre une session en bac à sable ou lui écrit, alors le message est refusé avec la raison (« Quota de l'abonnement : 5 h à 52 %, reprise vers 16:00 »), et une session pilotée sur le poste démarre comme avant (RF-SESS-13).
+- **CA-SESS-117** · [E11c](#e11c) · Étant donné les seuils réglés pour les sessions en bac à sable et pilotées sur le poste, quand l'abonnement dépasse le seuil d'attente, alors une session pilotée sur le poste est aussi retenue ; au-delà du seuil d'arrêt, le tour en cours s'interrompt et le fil dit « Tour arrêté » avec la raison (RF-SESS-13).
+- **CA-REGL-12** · [E11c](#e11c) · Étant donné l'onglet « Abonnement Claude » des Réglages, quand la personne l'ouvre, alors il vient après Notifications, le fil d'Ariane est « Réglages › Abonnement Claude » et la carte propose l'abonnement par défaut de chaque nouvelle session ; « Modifier » ouvre un choix parmi les profils surveillés qui ont un accès, avec leur compte, puis « Enregistrer », et sans aucun accès la carte le dit et renvoie à une connexion dans un profil surveillé (RF-SESS-13, RF-REGL-01).
+- **CA-REGL-13** · [E11c](#e11c) · Étant donné un abonnement jamais lu, quand la personne consulte le quota, alors il est considéré libre jusqu'au premier tour d'une session pilotée de cet abonnement, et les sessions lancées dans un terminal ne sont jamais arrêtées par Bosco (RF-SESS-13).
+- **CA-REGL-14** · [E11c](#e11c) · Étant donné le téléphone, quand la personne ouvre l'onglet « Abonnement Claude » depuis Réglages, alors l'écran est poussé en lecture seule : jauges, seuils et portée s'affichent sans champ ni bouton, le choix de l'abonnement et les seuils se modifiant depuis le poste (RF-REGL-02).
+- **CA-REGL-23** · [E11c](#e11c) · Étant donné l'abonnement par défaut de l'onglet « Abonnement Claude », quand la personne le consulte, alors il est le profil par défaut de Bosco, ses autorisations, son modèle et son effort par défaut se règlent dans [E4g](#e4g), et un projet ou un groupe peut choisir un autre profil, la session ayant le dernier mot (RF-SESS-13, RF-SESS-16).
+- **CA-CONT-181** · [E19a](#e19a) · Étant donné une session en bac à sable dont un tour est en cours, quand la personne lit le panneau, alors la session n'apparaît que sous « Bacs à sable », jamais parmi les « Tours sur le poste » ni avec « Arrêter le tour » (RF-CONT-13).
+- **CA-CONT-182** · [E19a](#e19a) · Étant donné un bac à sable dont le projet a des services de données, quand la personne lit le panneau, alors chaque service s'affiche sous son bac à sable avec son image, son état et ce qu'il consomme contre son plafond, et compte dans le total (RF-CONT-13).
+
 ##### E19a · Conteneurs en cours : panneau déplié
 
 - **CA-CONT-70** · [E19a](#e19a) · Étant donné que rien ne tourne, quand la personne regarde le bas de la barre latérale, alors « Conteneurs » n'y figure pas ; dès qu'un bac à sable ou un tour de session pilotée tourne, il apparaît avec le nombre de bacs à sable, de tours sur le poste et la mémoire au total, mis à jour toutes les 5 s (RF-CONT-13).
@@ -1879,17 +1884,6 @@ Règles de l'écran :
 - **CA-CONT-80** · [E19c](#e19c) · Étant donné que Docker ne répond plus, quand la personne regarde la barre latérale, alors « Conteneurs » reste affiché, en orange, avec « Docker ne répond pas ».
 - **CA-CONT-81** · [E19c](#e19c) · Étant donné le panneau ouvert pendant la panne, quand la personne le lit, alors un encadré dit depuis quand Docker ne répond pas et ce qui ne marche plus, et les dernières mesures restent visibles, grisées et datées, leurs actions désactivées.
 - **CA-CONT-82** · [E19c](#e19c) · Étant donné la panne, quand la personne clique sur « Réessayer », alors la connexion est retentée tout de suite ; sinon Bosco réessaie toutes les 30 s, et dès que Docker répond, le panneau revient à [E19a](#e19a) avec des valeurs à jour.
-
-##### E11c · Abonnement Claude
-
-- **CA-SESS-116** · [E11c](#e11c) · Étant donné l'abonnement d'une session au-delà de son seuil d'attente, et les seuils réglés pour les sessions en bac à sable, quand la personne démarre une session en bac à sable ou lui écrit, alors le message est refusé avec la raison (« Quota de l'abonnement : 5 h à 52 %, reprise vers 16:00 »), et une session pilotée sur le poste démarre comme avant (RF-SESS-13).
-- **CA-SESS-117** · [E11c](#e11c) · Étant donné les seuils réglés pour les sessions en bac à sable et pilotées sur le poste, quand l'abonnement dépasse le seuil d'attente, alors une session pilotée sur le poste est aussi retenue ; au-delà du seuil d'arrêt, le tour en cours s'interrompt et le fil dit « Tour arrêté » avec la raison (RF-SESS-13).
-- **CA-REGL-12** · [E11c](#e11c) · Étant donné l'onglet « Abonnement Claude » des Réglages, quand la personne l'ouvre, alors il vient après Notifications, le fil d'Ariane est « Réglages › Abonnement Claude » et la carte propose l'abonnement par défaut de chaque nouvelle session ; « Modifier » ouvre un choix parmi les profils surveillés qui ont un accès, avec leur compte, puis « Enregistrer », et sans aucun accès la carte le dit et renvoie à une connexion dans un profil surveillé (RF-SESS-13, RF-REGL-01).
-- **CA-REGL-13** · [E11c](#e11c) · Étant donné un abonnement jamais lu, quand la personne consulte le quota, alors il est considéré libre jusqu'au premier tour d'une session pilotée de cet abonnement, et les sessions lancées dans un terminal ne sont jamais arrêtées par Bosco (RF-SESS-13).
-- **CA-REGL-14** · [E11c](#e11c) · Étant donné le téléphone, quand la personne ouvre l'onglet « Abonnement Claude » depuis Réglages, alors l'écran est poussé en lecture seule : jauges, seuils et portée s'affichent sans champ ni bouton, le choix de l'abonnement et les seuils se modifiant depuis le poste (RF-REGL-02).
-- **CA-REGL-23** · [E11c](#e11c) · Étant donné l'abonnement par défaut de l'onglet « Abonnement Claude », quand la personne le consulte, alors il est le profil par défaut de Bosco, ses autorisations, son modèle et son effort par défaut se règlent dans [E4g](#e4g), et un projet ou un groupe peut choisir un autre profil, la session ayant le dernier mot (RF-SESS-13, RF-SESS-16).
-- **CA-CONT-181** · [E19a](#e19a) · Étant donné une session en bac à sable dont un tour est en cours, quand la personne lit le panneau, alors la session n'apparaît que sous « Bacs à sable », jamais parmi les « Tours sur le poste » ni avec « Arrêter le tour » (RF-CONT-13).
-- **CA-CONT-182** · [E19a](#e19a) · Étant donné un bac à sable dont le projet a des services de données, quand la personne lit le panneau, alors chaque service s'affiche sous son bac à sable avec son image, son état et ce qu'il consomme contre son plafond, et compte dans le total (RF-CONT-13).
 
 ## <a id="4-interface-et-identite-visuelle"></a>4. Interface et identité visuelle
 
@@ -2519,249 +2513,6 @@ Exigences NF-11 à NF-16. Agents sans droits, `no-new-privileges`, capacités re
 
 Aucun coût d'hébergement. Le worker consomme l'abonnement Claude existant, sans facturation supplémentaire, dans ses limites.
 
-## <a id="9-decoupage-en-lots-et-estimations"></a>9. Découpage en lots et estimations
-
-### <a id="91-principes"></a>9.1 Principes
-
-L'ordre suit la dépendance réelle : observer avant d'agir. Le lot 0 pose le dépôt et le socle, le lot 1 livre l'usage quotidien, le lot 2 confie du travail, le lot 3 l'encadre. L'isolation (E11, E12) est spécifiée au lot 3, mais elle est développée avec le worker, au lot 2 : aucun agent ne tourne sans elle.
-
-### <a id="92-lots"></a>9.2 Lots
-
-#### Lot 0 · Socle
-
-- **Objectif** : dépôt dédié et application vide qui démarre.
-- **Périmètre** : dépôt, monorepo ESM (pnpm et Turborepo, `turbo.json`, `.gitignore` des fichiers générés), configurations partagées de `packages/configs` (TypeScript, ESLint avec les frontières de l'architecture, Vitest, Prettier), husky, lint-staged et commitlint (DT-23), règles pour les agents : `AGENTS.md`, `.claude/rules/` et sous-agent de relecture des specs (DT-24), design system du web avec daisyUI sur les tokens, shadcn/ui et Storybook, posé par le skill `design-system` (DT-25), outillage de tests repris de l'essai (DT-21), CI, service systemd, structure hexagonale, MikroORM et migrations, API, coquille web, tokens, déplacement des specs (DT-01, DT-14 à DT-16, DT-19, DT-21 à DT-25). Rejouer en premier l'essai de compatibilité de DT-18 avec les versions figées, puis le garder en CI (RQ-10).
-- **Critères de fin** : `bosco start` ouvre la coquille ; la CI passe (`turbo run lint typecheck test build`, les deux suites e2e) ; le lint refuse un import de framework dans le domaine ou l'application d'un contexte, et un import entre contextes ; `AGENTS.md` et les règles de `.claude/rules/` sont en place.
-- **Estimation** : 1 à 1,5 j.
-
-#### Lot 1a · Première version
-
-- **Objectif** : savoir qui attend et répondre, sur le poste. Échéance : 2 à 3 jours.
-- **Périmètre** : [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E2a](#e2a), [E2b](#e2b), E2c, E2d, [E4a](#e4a), [E4b](#e4b). Règles RF-SESS-01 à RF-SESS-09 sauf RF-SESS-07 pour le téléphone.
-- **Dépendances** : lot 0, DT-05, DT-06, DT-07.
-- **Livrables** : ingestion, hooks, états, autorisations, notifications, écrans desktop.
-- **Critères de fin** : critères des écrans du périmètre passés, NF-01, NF-05, NF-06, NF-09.
-- **Estimation** : 2 à 2,5 j.
-
-#### Lot 1b · Suite des sessions
-
-- **Objectif** : historique, coûts, téléphone.
-- **Périmètre** : [E1f](#e1f), [E3a](#e3a), [E3b](#e3b), [E4c](#e4c), mobile du lot 1.
-- **Dépendances** : lot 1a, DT-10.
-- **Critères de fin** : critères du périmètre, NF-02, NF-03, NF-14, NF-17, essai sur un vrai téléphone.
-- **Estimation** : 1,5 à 2 j.
-
-#### Lot 2 · Tâches et worker
-
-- **Statut** : mis de côté le 17/11/2026 (DT-40, fpasquet/bosco#47) ; retour préparé dans fpasquet/bosco#48. L'isolation (E11a) et le quota restent, recentrés sur les bacs à sable.
-- **Objectif** : confier du travail et le relire, en isolation.
-- **Périmètre** : E5, E6, E7, E8, E13, ainsi que [E11a](#e11a), E11b, E12a du lot 3. Règles RF-TACH, RF-CONT-06 à RF-CONT-09, RF-CONT-12.
-- **Dépendances** : lot 1a, Docker, DT-03, DT-08, DT-09, DT-11.
-- **Livrables** : worker, proxy, services de test, serveur MCP, revue, PR.
-- **Critères de fin** : critères du périmètre, NF-07, NF-10, NF-11, NF-12, une tâche réelle sur `api-tarifs` et sur `api-contenus`.
-- **Estimation** : 3 à 5 j.
-
-#### Lot 3 · Contexte et isolation
-
-- **Objectif** : décisions, socles, liens enrichis.
-- **Périmètre** : E9, E10, E14. Règles RF-CONT-01 à RF-CONT-05, RF-CONT-10, RF-CONT-11.
-- **Dépendances** : lot 2.
-- **Critères de fin** : critères du périmètre, contexte reçu par une session et par un agent.
-- **Estimation** : 1,5 à 2,5 j.
-
-#### Lot 4 · Applications
-
-- **Objectif** : Bosco installé sur le poste Linux et sur Android, autour de l'interface existante.
-- **Périmètre** : E17, E18. Critères CA-APPS-01 à CA-APPS-10 (DT-33).
-- **Dépendances** : lots 1 (accès téléphone, notifications).
-- **Critères de fin** : critères du périmètre, application du poste lancée depuis le dépôt (`make desktop`, `make desktop-install`) et installée par son paquet .deb (`make desktop-package`, mis à jour par `make desktop-update`, essayé sur une branche avec `make beta`), APK construit localement (`make android`).
-- **Estimation** : 2 à 4 j.
-
-#### Lot 5 · Ressources du worker et enchaînement dessiné
-
-- **Statut** : en partie mis de côté le 17/11/2026 (DT-40) : le panneau des conteneurs (E19a, E19c) reste, recentré sur les bacs à sable et les tours pilotés ; E19b, E19d, E13d et l'enchaînement dessiné partent avec les tâches.
-- **Objectif** : voir ce que Bosco fait tourner et ce que chaque tâche consomme ; lire l'enchaînement d'un coup d'œil.
-- **Périmètre** : [E19a](#e19a), E19b, [E19c](#e19c), E19d, E13d, évolutions d'E5b, E5c et E6a. Règle RF-CONT-13. Critères CA-CONT-70 à critère CONT-85 des tâches, critère 73 des tâches à critère 82 des tâches.
-- **Dépendances** : lot 2 (worker, services de test), lot 1 pour les sessions pilotées, DT-34, DT-35.
-- **Livrables** : mesure des conteneurs, panneau des conteneurs, nettoyage des conteneurs restés, ressources d'une tâche, enchaînement dessiné, capacité dans le formulaire.
-- **Critères de fin** : critères du périmètre ; une vraie tâche avec ses services de test mesurée, un service redémarré, Docker arrêté puis revenu.
-- **Estimation** : 1,5 à 2,5 j.
-
-#### Lot 6 · Sessions en bac à sable
-
-- **Objectif** : piloter une session isolée du poste, avec la sortie réseau du dépôt, sans perdre l'interface des sessions.
-- **Périmètre** : [E16b](#e16b), [E2j](#e2j), évolution d'[E16a](#e16a). Règle RF-SESS-12. Critères CA-SESS-106 à CA-SESS-115 (DT-37).
-- **Dépendances** : lot 1 (sessions pilotées), lot 2 (worker, image, proxy), lot 5 (mesure des conteneurs).
-- **Livrables** : port et adaptateur Docker du bac à sable, volume de la session, cycle de vie du conteneur, refus réseau dans le fil, récupération de la branche, suppression.
-- **Critères de fin** : critères du périmètre ; une vraie session en bac à sable sur un dépôt du poste, un refus réseau vu dans le fil, le conteneur arrêté puis relancé sans perte, la branche récupérée.
-- **Estimation** : 2 à 3 j.
-
-#### Lot 7 · Une tâche se lit comme une session
-
-- **Statut** : livré, puis mis de côté le 17/11/2026 avec les tâches (DT-40).
-- **Objectif** : voir tout ce que fait l'agent d'une tâche, comme pour une session, et lui demander une correction à la relecture.
-- **Périmètre** : évolutions d'E13a, E13b, E13c, E13d, E7a, E7b. Règle règle 10 des tâches. Critères critère 86 des tâches à critère 95 des tâches (DT-38).
-- **Dépendances** : lot 1 (lecture du fil), lot 2 (worker, revue).
-- **Livrables** : écran unique de la tâche sur les composants du détail d'une session, consigne transmise gardée, reprise de l'agent par un message à la relecture, rejet sans relance.
-- **Critères de fin** : critères du périmètre ; une vraie tâche relue dans son fil, corrigée par un message, puis validée.
-- **Estimation** : 1,5 à 2,5 j.
-
-#### Lot 8 · Quota de l'abonnement
-
-- **Statut** : livré, puis repris par le lot 9 : le quota retient désormais les sessions pilotées (DT-40).
-- **Objectif** : protéger les sessions interactives par le quota de l'abonnement plutôt qu'un budget en dollars par tâche.
-- **Périmètre** : évolutions d'E5b, E6a, E6b, E7a, E8a, [E11a](#e11a), E13b, E13d. Règle règle 05 des tâches. Critères critère 96 des tâches à critère 102 des tâches, CA-CONT-98 et CA-CONT-99 (DT-39).
-- **Dépendances** : lot 2 (worker), lot 7 (reprise d'une tâche).
-- **Livrables** : lecture du quota dans le flux des tours, seuils d'attente et d'arrêt, réglages, retrait du budget, plafond de tours global.
-- **Critères de fin** : critères du périmètre ; une vraie tâche retenue par le quota puis lancée, le champ vérifié par `make claude-compat`.
-- **Estimation** : 1 à 2 j.
-
-#### Lot 9 · Les sessions d'abord
-
-- **Statut** : livré le 17/11/2026 (fpasquet/bosco#47) ; le retour des tâches reste en brouillon dans fpasquet/bosco#48.
-- **Objectif** : stabiliser Bosco autour des sessions pilotées et de leur bac à sable, les tâches mises de côté.
-- **Périmètre** : retrait des écrans E5 à E8, E13, E19b, E19d (DT-40) ; [E11a](#e11a) recentré sur le bac à sable, [E11c](#e11c) nouveau (abonnement par défaut, quota et portée des seuils), [E19a](#e19a) et [E19c](#e19c) recentrés. Règle RF-SESS-13. Critères CA-SESS-116 et CA-SESS-117.
-- **Dépendances** : lots 6 (bac à sable) et 8 (quota).
-- **Livrables** : contexte d'isolation séparé du worker, abonnement par défaut, quota appliqué aux tours pilotés, panneau des conteneurs sur les bacs à sable, serveur MCP réduit au contexte, PR de retour des tâches en brouillon.
-- **Critères de fin** : critères du périmètre ; scénarios de l'API et du web verts ; aucune table retirée de la base.
-- **Estimation** : 1 j.
-
-#### Lot 10 · Projets, groupes et navigation
-
-- **Statut** : proposé le 17/11/2026 (DT-41, DT-42), livré le 18/11/2026 (fpasquet/bosco#51 à #55, écarts fermés dans #59 et #60). Specs : lot 3 « Projets, groupes et contexte », lot 5 « Réglages », évolutions du lot 1.
-- **Objectif** : choisir ses projets au lieu de dépôts découverts, les réunir en groupes (un client, une technologie), démarrer une session sur plusieurs projets, et une navigation où chaque page dit où elle est.
-- **Périmètre** : [E20a](#e20a) à [E20d](#e20d), [E21a](#e21a) à [E21c](#e21c), [E22a](#e22a) à [E22d](#e22d) ; évolutions de la barre latérale et des fils d'Ariane (tous les écrans), d'[E1b](#e1b), [E1d](#e1d), [E1g](#e1g), [E2k](#e2k), [E3a](#e3a), [E15b](#e15b), [E16a](#e16a) à [E16d](#e16d), [E9a](#e9a) à [E9f](#e9f), [E4a](#e4a), [E4c](#e4c), [E11a](#e11a), [E11c](#e11c) ; retrait d'[E1c](#e1c), [E4d](#e4d) et [E14a](#e14a). Règles RF-CONT-16 à RF-CONT-24, RF-SESS-14, RF-SESS-15, RF-CONT-15, RF-REGL-01 et RF-REGL-02 ; RF-CONT-03 retirée.
-- **Dépendances** : lots 1b (sessions pilotées), 3 (contexte), 6 (bac à sable).
-- **Livrables** : renommage `repository` → `project` dans un changement à part ; table des projets et migration des dépôts affichés ; route du navigateur de dossiers ; groupes, instructions et migration des socles ; barre latérale (groupes, projets épinglés ou actifs, menu d'actions, Réglages en pied), pages d'un projet et d'un groupe, fils d'Ariane, réglages en cinq onglets (six depuis le lot 13) ; session pilotée à plusieurs projets, sur le poste puis en bac à sable.
-- **Critères de fin** : critères du périmètre ; essai préalable de DT-41 (instructions des dossiers ajoutés, reprise) consigné ; une vraie session démarrée avec un groupe de trois projets, sur le poste puis en bac à sable, branches récupérées ; chaque page atteinte par la barre latérale montre son fil d'Ariane et son entrée active.
-- **Estimation** : 4 à 6 j.
-
-#### Lot 11 · Valeurs par défaut des sessions et modes d'autorisation
-
-- **Statut** : proposé le 17/11/2026 (DT-44), livré le 18/11/2026 (fpasquet/bosco#56) ; un mode choisi pendant un tour vaut pour ce tour depuis fpasquet/bosco#67 (DT-48).
-- **Objectif** : régler une fois le profil, les autorisations, le modèle et l'effort d'une session, par profil, projet ou groupe, et choisir parmi cinq modes d'autorisation.
-- **Périmètre** : [E4g](#e4g), [E16e](#e16e) ; évolutions d'[E4a](#e4a), [E11c](#e11c), [E16a](#e16a) à [E16d](#e16d), [E2e](#e2e), [E21a](#e21a), [E22a](#e22a). Règles RF-SESS-04, RF-SESS-12, RF-SESS-16, RF-SESS-17, RF-CONT-22, RF-REGL-03.
-- **Dépendances** : lot 10 (projets et groupes).
-- **Livrables** : résolution des valeurs par défaut avec leur origine, réglages d'un profil, sélecteurs à héritage du projet et du groupe, menu des cinq modes, confirmation de l'accès complet sur le poste, ligne du fil quand « Approuver pour moi » est suspendu ; essai de `auto` et `bypassPermissions` en tour piloté ajouté à `make claude-compat`.
-- **Critères de fin** : critères du périmètre ; une session lancée avec le groupe Club des Trois Lacs part en « Approuver pour moi » avec le modèle du projet, chaque valeur affichant son origine.
-- **Estimation** : 2 à 3 j.
-
-#### Lot 12 · Usage
-
-- **Statut** : proposé le 17/11/2026 (DT-45), livré le 18/11/2026 (fpasquet/bosco#57) ; usage des sous-agents dans fpasquet/bosco#64.
-- **Objectif** : voir ce que consomment les sessions et ce que fait Bosco, sur une période, par projet, groupe, modèle et profil.
-- **Périmètre** : [E23a](#e23a), [E23b](#e23b) ; évolution d'[E3a](#e3a) ; retrait d'[E3b](#e3b). Règle RF-SESS-18.
-- **Dépendances** : lot 10 (projets et groupes), lot 8 (quota de l'abonnement).
-- **Livrables** : agrégats d'usage par jour et par dimension, repérage des PR dans les fils, page Usage avec filtres, graphique quotidien accessible (légende, info-bulle, vue en tableau), quota et répartition, entrée de navigation et bascule du téléphone.
-- **Critères de fin** : critères du périmètre ; les totaux d'une période égalent la somme des sessions de l'historique sur la même période.
-- **Estimation** : 2 à 3 j.
-
-#### Lot 13 · Sources, historique importé et réinitialisation
-
-- **Statut** : proposé le 18/11/2026 (demande de l'utilisateur, selon la recommandation), livré le 18/11/2026 (fpasquet/bosco#63).
-- **Objectif** : retirer une source dont on ne veut plus, importer tout l'historique encore présent sur le poste au lieu des seuls 30 derniers jours, et repartir de zéro en réinitialisant Bosco, sans jamais toucher aux dossiers de Claude Code.
-- **Périmètre** : [E4h](#e4h), [E4i](#e4i), [E4j](#e4j) ; évolutions d'[E4a](#e4a) (menu ⋯, sixième onglet) d'[E1a](#e1a) (période importée) et d'[E4g](#e4g) (accès par jeton longue durée). Règles RF-REGL-04 à RF-REGL-07.
-- **Dépendances** : lots 10 (projets et groupes), 11 (valeurs par défaut), 12 (usage).
-- **Livrables** : retrait d'une source (sessions, usage, notifications et réglages du profil oubliés, désinstallation du suivi en direct, du canal et du serveur de Bosco, repli des groupes sur l'abonnement par défaut) ; période importée gardée en réglage, lecture en arrière-plan des transcripts plus anciens et compte de ceux qui restent ; onglet Données (taille de la base) ; réinitialisation (arrêt des tours et des bacs à sable, désinstallation dans chaque profil, effacement de la base, retour au premier lancement) ; choix de la période au premier lancement.
-- **Critères de fin** : critères du périmètre ; après une réinitialisation, les profils n'ont plus aucun réglage de Bosco et leurs fichiers de sessions sont intacts ; les essais automatisés ne touchent jamais la base du poste.
-- **Estimation** : 1,5 à 2,5 j.
-
-#### Lot 14 · Projets adoptés et usage par projet
-
-- **Statut** : proposé le 18/11/2026 (demande de l'utilisateur, selon la recommandation), livré le 18/11/2026 (fpasquet/bosco#66).
-- **Objectif** : voir l'usage global par projet sans rien ajouter à la main : chaque dépôt git où une session a tourné devient un projet, et ce qui reste hors projet se lit par dossier.
-- **Périmètre** : évolutions d'[E20a](#e20a), [E20c](#e20c), [E21b](#e21b) et [E23a](#e23a). Règles RF-CONT-25, RF-CONT-16, RF-CONT-18 et RF-CONT-21 amendées, RF-SESS-18 complétée.
-- **Dépendances** : lots 10 (projets et groupes), 12 (usage), 13 (réinitialisation).
-- **Livrables** : adoption des dépôts au démarrage, après une réinitialisation et à la lecture de chaque session ; dossier d'un projet retiré ignoré ; répartition par projet sans « autres », repliée au-delà de dix lignes, hors projet détaillé par dossier.
-- **Critères de fin** : critères du périmètre ; sur une base existante, les dépôts des sessions déjà lues deviennent des projets au premier démarrage, sans action de la personne.
-- **Estimation** : 0,5 à 1 j.
-
-#### Lot 15 · Versions, releases et mises à jour
-
-- **Statut** : proposé le 18/11/2026 (demande de l'utilisateur, selon la recommandation, DT-49), livré le 18/11/2026 (fpasquet/bosco#50, corrigé dans #68, accéléré dans #69) ; première bêta, v0.1.0-beta.1, publiée le 18/11/2026. Le site de documentation donne les fichiers de la dernière version stable et de la dernière bêta (page Télécharger, fpasquet/bosco#61 et #70).
-- **Objectif** : publier des versions de Bosco comme une application qu'on installe et met à jour : un workflow Release sur les canaux stable et bêta, un journal des versions tiré des commits, et dans Bosco la version, les nouveautés et l'arrivée d'une version plus récente.
-- **Périmètre** : [E4k](#e4k) ; évolutions d'[E4a](#e4a) (septième onglet), d'[E17a](#e17a) (relance pour mettre à jour) et d'[E18b](#e18b) (version de l'application Android). Règles RF-REGL-08 à RF-REGL-11, RF-APPS-05 et RF-APPS-06 ; NF-20.
-- **Dépendances** : lot 4 (applications), lot 13 (onglet Données, dont la barre d'onglets s'allonge).
-- **Livrables** : `cliff.toml` et `CHANGELOG.md` ; outil de version (`tools/release`) ; workflow Release (essai à blanc, beta, stable) ; AppImage, fichiers de mise à jour et APK signé ; contexte « about » du service (version, recherche des releases, bandeau) ; onglet À propos et bandeau de l'interface ; version dans l'agent utilisateur de l'application Android.
-- **Critères de fin** : critères du périmètre ; un essai à blanc du workflow construit tous les fichiers sans rien publier ; aucune étiquette ni release n'est créée sans la personne.
-- **Estimation** : 1 à 2 j.
-
-#### Lot 16 · Branche ou worktree d'une session
-
-- **Statut** : proposé le 19/11/2026 (demande de l'utilisateur, selon la recommandation, DT-50), développé dans fpasquet/bosco#72.
-- **Objectif** : choisir, pour chaque projet d'une session, la branche ou le worktree où elle travaille, sur le poste comme en bac à sable, sans jamais changer la branche du dossier où la personne travaille.
-- **Périmètre** : évolutions d'[E16a](#e16a) (« Branche ou worktree ») et d'[E16b](#e16b) (« Partir de » devient la même liste). Règle RF-SESS-19 ; critères CA-SESS-195 à CA-SESS-197.
-- **Dépendances** : lot 6 (bacs à sable), lot 10 (projets, worktrees rangés avec leur projet).
-- **Livrables** : lecture des branches et des worktrees d'un projet ; démarrage sur un worktree, ou sur une branche avec son worktree créé dans `.claude/worktrees` ; départ d'une copie depuis une branche ou un worktree ; liste groupée par type dans le formulaire.
-- **Critères de fin** : critères du périmètre ; la branche active reste le défaut, et le dossier du projet garde sa branche quel que soit le choix.
-- **Estimation** : 0,5 à 1 j.
-
-#### Lot 17 · Valeur par défaut dans les menus des autorisations, du modèle et de l'effort
-
-- **Statut** : proposé le 19/11/2026 (demande de l'utilisateur), développé dans fpasquet/bosco#74.
-- **Objectif** : montrer la valeur par défaut des autorisations, du modèle et de l'effort là où on la choisit, « Défaut : Sonnet 5.5 », plutôt qu'une phrase sur son origine à côté de la puce.
-- **Périmètre** : évolutions d'[E16a](#e16a) à [E16e](#e16e) et d'[E4g](#e4g). Règles RF-SESS-16 et RF-REGL-03 reformulées ; nouveau critère CA-SESS-198, et CA-SESS-157, CA-SESS-161, CA-SESS-164, CA-SESS-165, CA-REGL-19 et CA-REGL-20 reformulés.
-- **Dépendances** : lot 11 (valeurs par défaut des sessions).
-- **Livrables** : option « Défaut : … » cochée sans choix, avec l'origine dessous quand Bosco la règle ; plus de « choisi pour cette session » ni de « celui du profil Claude Code » à côté des puces ; page d'un profil sans « Celui du profil Claude Code ».
-- **Critères de fin** : critères du périmètre ; revenir à « Défaut » rend la valeur par défaut.
-- **Estimation** : 0,25 à 0,5 j.
-
-### <a id="93-synthese-des-charges"></a>9.3 Synthèse des charges
-
-Charge en journées de relecture et de validation humaines, Claude Code écrivant le code.
-
-| Lot | Complexité | Charge (jours) | Profils |
-|---|---|---|---|
-| Lot 0 · Socle | moyenne | 1 à 1,5 j | Claude Code, relecture |
-| Lot 1a · Première version | forte | 2 à 2,5 j | Claude Code, relecture |
-| Lot 1b · Suite des sessions | moyenne | 1,5 à 2 j | Claude Code, relecture |
-| Lot 2 · Tâches et worker | forte | 3 à 5 j | Claude Code, relecture |
-| Lot 3 · Contexte et isolation | moyenne | 1,5 à 2,5 j | Claude Code, relecture |
-| Lot 4 · Applications | moyenne | 2 à 4 j | Claude Code, relecture |
-| Lot 5 · Ressources du worker et enchaînement dessiné | moyenne | 1,5 à 2,5 j | Claude Code, relecture |
-| Lot 6 · Sessions en bac à sable | moyenne | 2 à 3 j | Claude Code, relecture |
-| Lot 7 · Une tâche se lit comme une session | moyenne | 1,5 à 2,5 j | Claude Code, relecture |
-| Lot 8 · Quota de l'abonnement | moyenne | 1 à 2 j | Claude Code, relecture |
-| Lot 9 · Les sessions d'abord | moyenne | 1 j | Claude Code, relecture |
-| Lot 10 · Projets, groupes et navigation | moyenne | 4 à 6 j | Claude Code, relecture |
-| Lot 11 · Valeurs par défaut des sessions et modes d'autorisation | moyenne | 2 à 3 j | Claude Code, relecture |
-| Lot 12 · Usage | moyenne | 2 à 3 j | Claude Code, relecture |
-| Lot 13 · Sources, historique importé et réinitialisation | moyenne | 1,5 à 2,5 j | Claude Code, relecture |
-| Lot 14 · Projets adoptés et usage par projet | faible | 0,5 à 1 j | Claude Code, relecture |
-| **Total** | | **28 à 44 j** | |
-
-### <a id="94-hypotheses-destimation"></a>9.4 Hypothèses d'estimation
-
-- Claude Code écrit le code et les tests ; le développeur relit, vérifie et valide. Le rythme dépend d'abord de sa disponibilité pour relire.
-- Inclus : tests automatisés, recette, documentation d'installation. Exclus : macOS, distribution aux équipes.
-- Ce sont des estimations indicatives, sans référence mesurée pour un développement entièrement mené par un agent.
-- Ce qui fait varier : le test de NF-09 peut révéler un changement de comportement (lot 1a) ; un dépôt aux services atypiques peut allonger le lot 2 ; un Wi-Fi qui isole les appareils remet en cause [E4c](#e4c).
-
-### <a id="95-planning-indicatif"></a>9.5 Planning indicatif
-
-Date de départ hypothétique : lundi 9 novembre 2026. L'échéance de 2 à 3 jours porte sur les lots 0 et 1a. Avec le socle de qualité et les règles pour les agents (DT-23, DT-24), ces deux lots font 3 à 4 jours : le porteur du projet a retenu le socle complet et accepte ce jour de plus (07/11/2026, RQ-12).
-
-```mermaid
-gantt
-  title Bosco
-  dateFormat YYYY-MM-DD
-  axisFormat %d/%m
-  section Première version
-  Lot 0 Socle :a0, 2026-11-09, 2d
-  Lot 1a Première version :a1, after a0, 2d
-  section Suite
-  Lot 1b Suite des sessions :a2, after a1, 2d
-  Lot 2 Tâches et worker :a3, after a1, 5d
-  Lot 3 Contexte et isolation :a4, after a3, 2d
-  Lot 4 Applications :a5, after a4, 3d
-  Lot 5 Ressources du worker :a6, after a5, 2d
-  Lot 6 Sessions en bac à sable :a7, after a6, 3d
-  Lot 7 Tâche lue comme une session :a8, after a6, 2d
-  Lot 8 Quota de l'abonnement :a9, after a8, 2d
-```
-
-Les lots 1b et 2 peuvent avancer en parallèle.
-
 ## <a id="10-risques-et-points-ouverts"></a>10. Risques et points ouverts
 
 ### <a id="101-risques"></a>10.1 Risques
@@ -2788,32 +2539,32 @@ Les lots 1b et 2 peuvent avancer en parallèle.
 
 ### <a id="102-points-ouverts-des-specs"></a>10.2 Points ouverts des specs
 
-| Lot | Question | Recommandé | À trancher par | Écrans |
+| Fonctionnalité | Question | Recommandé | À trancher par | Écrans |
 |---|---|---|---|---|
-| Lot 1 · Sessions | Comment relire les modifications d'une session (diff des fichiers, branche d'un bac à sable) ? L'écran qui les montrait (E2c) est parti avec les tâches, et « Voir le diff » avec lui. | Un onglet « Modifications » sur le détail d'une session, à côté du fil, comme pour une tâche : fichiers modifiés et diff, projet par projet pour une session à plusieurs projets ; à maquetter dans une prochaine itération. | Toi | [E2j](#e2j), [E2k](#e2k) |
+| Sessions | Comment relire les modifications d'une session (diff des fichiers, branche d'un bac à sable) ? L'écran qui les montrait (E2c) est parti avec les tâches, et « Voir le diff » avec lui. | Un onglet « Modifications » sur le détail d'une session, à côté du fil, comme pour une tâche : fichiers modifiés et diff, projet par projet pour une session à plusieurs projets ; à maquetter dans une prochaine itération. | Toi | [E2j](#e2j), [E2k](#e2k) |
 
 ## <a id="11-annexes"></a>11. Annexes
 
 ### <a id="111-inventaire-des-ecrans"></a>11.1 Inventaire des écrans
 
-| Lot | Écran | Titre | États | Implémentation | Specs |
+| Fonctionnalité | Écran | Titre | États | Implémentation | Specs |
 |---|---|---|---|---|---|
-| Lot 1 · Sessions | E1 | Vue d'ensemble | [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E1f](#e1f), [E1g](#e1g) | Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e1.html` |
-| Lot 1 · Sessions | E2 | Détail d'une session | [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e2.html` |
-| Lot 1 · Sessions | E3 | Historique | [E3a](#e3a), [E3b](#e3b) | Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e3.html` |
-| Lot 1 · Sessions | E23 | Usage | [E23a](#e23a), [E23b](#e23b) | Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` |
-| Lot 1 · Sessions | E15 | Notifications | [E15a](#e15a), [E15b](#e15b), [E15c](#e15c) | Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e15.html` |
-| Lot 1 · Sessions | E16 | Nouvelle session | [E16a](#e16a), [E16b](#e16b), [E16c](#e16c), [E16d](#e16d), [E16e](#e16e) | Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e16.html` |
-| Lot 3 · Projets, groupes et contexte | E20 | Projets | [E20a](#e20a), [E20b](#e20b), [E20c](#e20c), [E20d](#e20d) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e20.html` |
-| Lot 3 · Projets, groupes et contexte | E21 | Page d'un projet | [E21c](#e21c), [E21a](#e21a), [E21b](#e21b) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e21.html` |
-| Lot 3 · Projets, groupes et contexte | E22 | Page d'un groupe | [E22d](#e22d), [E22a](#e22a), [E22b](#e22b), [E22c](#e22c) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e22.html` |
-| Lot 3 · Projets, groupes et contexte | E9 | Contexte d'un projet | [E9a](#e9a), [E9b](#e9b), [E9c](#e9c), [E9d](#e9d), [E9e](#e9e), [E9f](#e9f) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e9.html` |
-| Lot 3 · Projets, groupes et contexte | E14 | Socles (retiré) | [E14a](#e14a) | Livré (Retiré du code (feat/project-groups).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e14.html` |
-| Lot 4 · Applications | E17 | Application desktop | [E17a](#e17a), [E17b](#e17b), [E17c](#e17c), [E17d](#e17d) | Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e17.html` |
-| Lot 4 · Applications | E18 | Application Android | [E18a](#e18a), [E18b](#e18b), [E18c](#e18c), [E18d](#e18d) | Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e18.html` |
-| Lot 5 · Réglages | E4 | Sources, téléphone et données | [E4a](#e4a), [E4b](#e4b), [E4c](#e4c), [E4d](#e4d), [E4f](#e4f), [E4g](#e4g), [E4h](#e4h), [E4i](#e4i), [E4j](#e4j), [E4k](#e4k) | Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e4.html` |
-| Lot 5 · Réglages | E11 | Bac à sable et abonnement | [E11a](#e11a), [E11c](#e11c) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e11.html` |
-| Lot 5 · Réglages | E19 | Conteneurs en cours | [E19a](#e19a), [E19c](#e19c) | Livré | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e19.html` |
+| Sessions | E1 | Vue d'ensemble | [E1a](#e1a), [E1b](#e1b), [E1c](#e1c), [E1d](#e1d), [E1e](#e1e), [E1f](#e1f), [E1g](#e1g) | Livré (E1a : choix de la période importée, développé dans feat/data-management (fpasquet/bosco#63). Développé (feat/navigation-by-place, feat/multi-project-sessions) : barre latérale par lieu, clic sur un projet ou un groupe qui ouvre sa page, E1c retiré, vue d'ensemble par groupe (E1g), sessions à plusieurs projets rangées sous leur projet principal. Accepté (feat/session-defaults) : dans la vue par groupe, « api-tarifs +2 » suit le titre de la session, sur sa ligne. « À propos de Bosco » depuis le logo (règle 11), ajouté dans feat/finish-sandbox-and-sources.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e1.html` |
+| Sessions | E2 | Détail d'une session | [E2a](#e2a), [E2b](#e2b), [E2e](#e2e), [E2f](#e2f), [E2g](#e2g), [E2h](#e2h), [E2i](#e2i), [E2j](#e2j), [E2k](#e2k) | Livré (Développé (jusqu'à feat/finish-sandbox-and-sources) : fil d'Ariane, cinq modes, sessions à plusieurs projets, suivi en direct proposé depuis le détail, choix recommandé coché d'office, session effacée refusée, marque « Bac à sable », refus réseau à leur heure (une ligne par domaine et par tour, avec le nombre de tentatives), consommation du conteneur, onglet « Bac à sable » et aide sous la zone de message sur le téléphone. Acceptés : « Arrêter » en bouton contour ; serveur du canal `bosco-channel` ; sur le téléphone, fichiers dans l'onglet Usage, carte d'autorisation sans feuille du bas, pas de barre de branche au-dessus de la zone de message (« Récupérer » est dans l'onglet Bac à sable) ; la carte du bac à sable ne montre ni disque ni réseau.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e2.html` |
+| Sessions | E3 | Historique | [E3a](#e3a), [E3b](#e3b) | Livré (Développé (feat/usage-page) : onglet « Coûts » retiré, l'usage a sa page (E23) ; filtre par groupe. Écart : « Tout afficher » d'un jour chargé n'existe pas, toutes ses sessions sont montrées. CA-SESS-50 sans objet tant qu'une session n'a pas d'état « En échec » (parti avec E2d).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e3.html` |
+| Sessions | E15 | Notifications | [E15a](#e15a), [E15b](#e15b), [E15c](#e15c) | Livré (Développé : onglet Notifications, fil « Réglages › Notifications », lecture seule sur le téléphone. Accepté : le titre d'une session sans titre est sa première demande, coupée à la fin d'un mot.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e15.html` |
+| Sessions | E16 | Nouvelle session | [E16a](#e16a), [E16b](#e16b), [E16c](#e16c), [E16d](#e16d), [E16e](#e16e) | Livré (Développé (feat/multi-project-sessions, feat/session-defaults) : champ « Projets », valeurs par défaut avec leur origine, cinq modes, confirmation de l'accès complet sur le poste. Haiku 4.5, seul modèle sans « Approuver pour moi », figure au menu des modèles ; la confirmation de l'accès complet est demandée par l'interface, l'API ne la vérifie pas. Branche ou worktree de chaque projet (règle 19, fpasquet/bosco#72) : liste à la place du champ « Partir de » saisi, sur le poste comme en bac à sable. Sans choix, le modèle et l'effort affichent « Défaut : … », leur menu cochant cette option avec l'origine dessous (fpasquet/bosco#74).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e16.html` |
+| Sessions | E23 | Usage | [E23a](#e23a), [E23b](#e23b) | Livré (Développé (feat/usage-page) : filtres dans l'adresse, graphique quotidien en SVG (jours au clavier, vue en tableau), quota, répartition (cinq lignes puis « N autres »), PR créées ; sur le téléphone, le graphique montre les 7 derniers jours de la période. Sous-agents comptés (fix/subagent-usage) : leurs transcripts sont lus pour l'usage, « dont … de sous-agents » sous le coût, colonne « Sessions et sous-agents » dans la répartition, et « dont sous-agents » dans le détail d'une session. Tous les projets et hors projet par dossier (feat/auto-projects, fpasquet/bosco#66) : « Par projet » sans « autres », repliée au-delà de dix lignes, une session hors projet comptée pour son dossier (dossiers temporaires et de Bosco réunis).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `sessions/e23.html` |
+| Projets, groupes et contexte | E20 | Projets | [E20a](#e20a), [E20b](#e20b), [E20c](#e20c), [E20d](#e20d) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : E20a à E20d, puce « monodépôt » (pnpm-workspace.yaml, workspaces, turbo.json ou nx.json), choix du groupe dans le navigateur de dossiers, menu ⋯ avec Usage. Projets adoptés (feat/auto-projects, fpasquet/bosco#66) : chaque dépôt git d'une session devient un projet au démarrage, après une réinitialisation et à la lecture de chaque session ; les suggestions ne gardent que les dossiers sans git encore présents.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e20.html` |
+| Projets, groupes et contexte | E21 | Page d'un projet | [E21c](#e21c), [E21a](#e21a), [E21b](#e21b) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : page d'un projet (Sessions, Contexte, Réglages), « Aussi dans ce projet », domaines du projet, valeurs par défaut des sessions. Accepté : les menus des valeurs par défaut n'ont pas d'icône, les modes en ont dans la zone de message et E4g. Retirer un projet ignore son dossier, et la confirmation le dit (feat/auto-projects, fpasquet/bosco#66).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e21.html` |
+| Projets, groupes et contexte | E22 | Page d'un groupe | [E22d](#e22d), [E22a](#e22a), [E22b](#e22b), [E22c](#e22c) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions, réglages avec valeurs par défaut des sessions, nouveau groupe, aperçu, « Parcourir les dossiers… » qui ajoute au groupe.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e22.html` |
+| Projets, groupes et contexte | E9 | Contexte d'un projet | [E9a](#e9a), [E9b](#e9b), [E9c](#e9c), [E9d](#e9d), [E9e](#e9e), [E9f](#e9f) | Livré (Développé (jusqu'à feat/close-remaining-gaps) : instructions des groupes à la place des socles ; contexte transmis au lancement d'une session pilotée, sur le poste comme en bac à sable, celui de chaque projet, le principal d'abord ; auteur d'une décision proposée nommé avec un lien vers sa session, retrouvée comme la plus récemment active dans le dossier de l'appel ; notification « Décision proposée », sans réglage par type ; partie changée surlignée sous le champ. Accepté : sur le téléphone, les blocs ne se replient pas.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e9.html` |
+| Projets, groupes et contexte | E14 | Socles (retiré) | [E14a](#e14a) | Livré (Retiré du code (feat/project-groups).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `contexte/e14.html` |
+| Applications | E17 | Application desktop | [E17a](#e17a), [E17b](#e17b), [E17c](#e17c), [E17d](#e17d) | Livré (Écarts : E17b est une boîte de dialogue native ; lancée depuis le dépôt sans chrome-sandbox configuré (sudo), l'application se lance sans bac à sable. Versions et releases (règles 5 et 6, DT-49) développées dans ci/build-desktop-and-android (fpasquet/bosco#50) : workflow Release, AppImage qui se met à jour seule avec « Relancer pour mettre à jour » dans le menu de la barre système, APK signé avec la clé de release, version de l'application Android dans ses réglages et donnée à la page.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e17.html` |
+| Applications | E18 | Application Android | [E18a](#e18a), [E18b](#e18b), [E18c](#e18c), [E18d](#e18d) | Livré (Écarts : « Oublier ce poste » ne retire pas le téléphone côté poste (à faire dans Sources) ; la notification n'a pas encore le bouton « Autoriser » ; en arrière-plan sans l'option, Android gèle l'application et les notifications attendent son retour.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `apps/e18.html` |
+| Réglages | E4 | Sources, téléphone et données | [E4a](#e4a), [E4b](#e4b), [E4c](#e4c), [E4d](#e4d), [E4f](#e4f), [E4g](#e4g), [E4h](#e4h), [E4i](#e4i), [E4j](#e4j), [E4k](#e4k) | Livré (Développé (feat/data-management, fpasquet/bosco#63) : menu ⋯ « Retirer la source » (E4h), sixième onglet Données (E4i) avec période importée, taille du dossier de données et réinitialisation (E4j), lecture seule sur le téléphone.) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e4.html` |
+| Réglages | E11 | Bac à sable et abonnement | [E11a](#e11a), [E11c](#e11c) | Livré (Développé (feat/navigation-by-place, feat/multi-project-sessions, feat/session-defaults) : barre à cinq onglets, domaines propres à chaque projet, lien de l'abonnement par défaut vers les réglages du profil (E4g).) | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e11.html` |
+| Réglages | E19 | Conteneurs en cours | [E19a](#e19a), [E19c](#e19c) | Livré | [specs](https://claude.ai/artifact/Uxbwu4Wk8Qs3SVn4RjZFz1) · `reglages/e19.html` |
 
 ### <a id="112-decisions-produit"></a>11.2 Décisions produit
 
