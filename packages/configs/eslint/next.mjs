@@ -22,10 +22,10 @@ export function next(options) {
         // Les props React ne sont jamais modifiées : Readonly<> partout n'ajouterait que du bruit.
         'sonarjs/prefer-read-only-props': 'off',
         // Une zone qui défile doit se parcourir au clavier (axe : scrollable-region-focusable) : un journal (role="log"),
-        // comme le fil d'une session, peut donc prendre le focus
+        // comme le fil d'une session, ou une région nommée (role="region"), comme un tableau qui défile, peut donc prendre le focus
         'jsx-a11y/no-noninteractive-tabindex': [
           'error',
-          { tags: [], roles: ['tabpanel', 'log'], allowExpressionValues: true },
+          { tags: [], roles: ['tabpanel', 'log', 'region'], allowExpressionValues: true },
         ],
         // Les segments de route de Next.js ([id], (groupe)) gardent leur syntaxe ; le reste du code est en kebab-case
         'check-file/folder-naming-convention': [
