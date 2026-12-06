@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { UsageDayDto } from '@bosco/domain';
-import { cn } from '@/lib/cn';
 import { axisOf, labeledDays, segmentsOf, SERIES, totalOf, type UsageMeasure, valueOf } from '../../lib/chart';
 import { dayLabel, formatAxisTokens, formatAxisUsd, formatTokens, formatUsd } from '../../lib/format';
+import { ChartTooltip } from './chart-tooltip';
+import { FILL } from './series-classes';
 
 export interface UsageChartProps {
   days: UsageDayDto[];
@@ -14,25 +15,7 @@ export interface UsageChartProps {
   compact?: boolean;
 }
 
-/** Couleur de chaque série par son token, dans l'ordre fixe : jamais selon le rang. */
-const FILL = { 1: 'fill-series-1', 2: 'fill-series-2', 3: 'fill-series-3', 4: 'fill-series-4' } as const;
-const SWATCH = { 1: 'bg-series-1', 2: 'bg-series-2', 3: 'bg-series-3', 4: 'bg-series-4' } as const;
-
 const MONTH = new Intl.DateTimeFormat('fr', { month: 'short' });
-
-/** Légende, toujours affichée : la couleur de chaque série et son nom, en couleur de texte. */
-export function UsageLegend() {
-  return (
-    <ul aria-label="Légende" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-      {SERIES.map(({ color, key, label }) => (
-        <li key={key} className="flex items-center gap-1.5">
-          <span aria-hidden className={cn('size-2.5 rounded-sm', SWATCH[color])} />
-          {label}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function format(value: number, measure: UsageMeasure): string {
   return measure === 'tokens' ? formatTokens(value) : formatUsd(value);
@@ -43,37 +26,6 @@ function describe(day: UsageDayDto, measure: UsageMeasure, today: string): strin
   const series = SERIES.map(({ key, label }) => `${label} ${format(valueOf(day, key, measure), measure)}`).join(', ');
   const current = day.date === today ? ', en cours' : '';
   return `${dayLabel(day.date)}${current} : ${series}, total ${formatTokens(totalOf(day, 'tokens'))}, coût estimé ${formatUsd(totalOf(day, 'cost'))}`;
-}
-
-function Tooltip({ day, id, left, today }: { day: UsageDayDto; id: string; left: number; today: string }) {
-  return (
-    <div
-      id={id}
-      role="tooltip"
-      className="pointer-events-none absolute top-1 z-10 w-56 -translate-x-1/2 rounded-card border border-line bg-surface p-3 text-xs shadow-card"
-      style={{ left: `${Math.min(85, Math.max(15, left))}%` }}
-    >
-      <p className="mb-1.5 font-semibold text-ink">
-        {dayLabel(day.date)}
-        {day.date === today && <span className="font-normal text-muted"> · en cours</span>}
-      </p>
-      {SERIES.map(({ color, key, label }) => (
-        <p key={key} className="flex items-center gap-2 text-muted">
-          <span aria-hidden className={cn('size-2 rounded-sm', SWATCH[color])} />
-          <span className="flex-1">{label}</span>
-          <span className="font-mono text-ink tabular-nums">{formatTokens(day.tokens[key])}</span>
-        </p>
-      ))}
-      <p className="mt-1.5 flex border-t border-line pt-1.5 text-muted">
-        <span className="flex-1">Total</span>
-        <span className="font-mono text-ink tabular-nums">{formatTokens(totalOf(day, 'tokens'))}</span>
-      </p>
-      <p className="flex text-muted">
-        <span className="flex-1">Coût estimé</span>
-        <span className="font-mono text-ink tabular-nums">{formatUsd(totalOf(day, 'cost'))}</span>
-      </p>
-    </div>
-  );
 }
 
 /**
@@ -198,58 +150,8 @@ export function UsageChart({ compact = false, days, measure, today }: UsageChart
         ))}
       </div>
       {activeDay && active !== null && (
-        <Tooltip day={activeDay} id={tooltip} left={(xOf(active) / width) * 100} today={today} />
+        <ChartTooltip day={activeDay} id={tooltip} left={(xOf(active) / width) * 100} today={today} />
       )}
-    </div>
-  );
-}
-
-/** Vue en tableau du graphique : les mêmes données, une ligne par jour, accessible sans la couleur. */
-export function UsageTable({ days, today }: { days: UsageDayDto[]; today: string }) {
-  return (
-    // Le tableau défile au-delà de quelques semaines : la région se parcourt alors au clavier
-    <div
-      role="region"
-      aria-label="Utilisation quotidienne"
-      tabIndex={0}
-      className="max-h-96 overflow-auto rounded-card border border-line"
-    >
-      <table className="table table-sm">
-        <caption className="sr-only">Utilisation quotidienne, une ligne par jour</caption>
-        <thead className="text-xs text-muted">
-          <tr>
-            <th scope="col">Jour</th>
-            {SERIES.map(({ key, label }) => (
-              <th key={key} scope="col" className="text-right">
-                {label}
-              </th>
-            ))}
-            <th scope="col" className="text-right">
-              Total
-            </th>
-            <th scope="col" className="text-right">
-              Coût estimé
-            </th>
-          </tr>
-        </thead>
-        <tbody className="font-mono tabular-nums">
-          {days.toReversed().map((day) => (
-            <tr key={day.date}>
-              <th scope="row" className="font-sans font-normal">
-                {dayLabel(day.date)}
-                {day.date === today && <span className="text-muted"> · en cours</span>}
-              </th>
-              {SERIES.map(({ key }) => (
-                <td key={key} className="text-right">
-                  {formatTokens(day.tokens[key])}
-                </td>
-              ))}
-              <td className="text-right">{formatTokens(totalOf(day, 'tokens'))}</td>
-              <td className="text-right">{formatUsd(totalOf(day, 'cost'))}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }

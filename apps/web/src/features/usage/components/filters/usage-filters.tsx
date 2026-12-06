@@ -1,9 +1,9 @@
 'use client';
-import type { ReactNode } from 'react';
 import { RotateCcw, Table, X } from 'lucide-react';
 import { modelName } from '@/shared/lib/session-settings';
 import { Segmented } from '@/shared/ui/segmented';
 import { DEFAULT_FILTERS, type UsageFilters as Filters, isDefault, PERIODS } from '../../lib/filters';
+import { FilterSelect } from './filter-select';
 
 export interface UsageFiltersProps {
   filters: Filters;
@@ -15,31 +15,6 @@ export interface UsageFiltersProps {
   projects: { id: number; name: string }[];
   /** Vue en tableau ouverte */
   table: boolean;
-}
-
-function Select({
-  children,
-  label,
-  onChange,
-  value,
-}: {
-  children: ReactNode;
-  label: string;
-  onChange: (value: string) => void;
-  value: string;
-}) {
-  return (
-    <label className="flex shrink-0 items-center">
-      <select
-        aria-label={label}
-        className="select h-control select-sm"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-      >
-        {children}
-      </select>
-    </label>
-  );
 }
 
 /**
@@ -80,7 +55,7 @@ export function UsageFilters({
           </button>
         </span>
       ) : (
-        <Select
+        <FilterSelect
           label="Projet ou groupe"
           value=""
           onChange={(value) => {
@@ -107,24 +82,24 @@ export function UsageFilters({
               ))}
             </optgroup>
           )}
-        </Select>
+        </FilterSelect>
       )}
-      <Select label="Profil" value={filters.profile ?? ''} onChange={(value) => set({ profile: value || null })}>
+      <FilterSelect label="Profil" value={filters.profile ?? ''} onChange={(value) => set({ profile: value || null })}>
         <option value="">Tous les profils</option>
         {profiles.map(({ id, label }) => (
           <option key={id} value={id}>
             {label}
           </option>
         ))}
-      </Select>
-      <Select label="Modèle" value={filters.model ?? ''} onChange={(value) => set({ model: value || null })}>
+      </FilterSelect>
+      <FilterSelect label="Modèle" value={filters.model ?? ''} onChange={(value) => set({ model: value || null })}>
         <option value="">Tous les modèles</option>
         {[...new Set([...models, ...(filters.model ? [filters.model] : [])])].map((model) => (
           <option key={model} value={model}>
             {modelName(model)}
           </option>
         ))}
-      </Select>
+      </FilterSelect>
       <span className="flex shrink-0 items-center gap-1 md:ml-auto">
         {!isDefault(filters) && (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange(DEFAULT_FILTERS)}>

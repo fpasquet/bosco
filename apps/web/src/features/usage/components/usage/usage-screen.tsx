@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useNow } from '@/shared/hooks/use-now';
 import { groupsQuery, profilesQuery, projectsQuery, quotaQuery, usageQuery } from '../../api/usage';
 import { useUsageFilters } from '../../hooks/use-usage-filters';
-import { UsageView } from '../usage-view';
+import { UsageView } from './usage-view';
 
 /** Page Usage reliée à Bosco : les filtres viennent de l'adresse, les chiffres de l'API. */
 export function UsageScreen() {

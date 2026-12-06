@@ -7,12 +7,9 @@ import { Segmented } from '@/shared/ui/segmented';
 import type { UsageMeasure } from '../../lib/chart';
 import type { UsageFilters as Filters } from '../../lib/filters';
 import { sinceLabel } from '../../lib/format';
-import { ActivityTiles } from '../activity-tiles';
-import { QuotaCard } from '../quota-card';
-import { TokenTiles } from '../token-tiles';
-import { UsageBreakdown } from '../usage-breakdown';
-import { UsageChart, UsageLegend, UsageTable } from '../usage-chart';
-import { UsageFilters } from '../usage-filters';
+import { ActivityTiles, QuotaCard, TokenTiles, UsageBreakdown } from '../cards';
+import { UsageChart, UsageLegend, UsageTable } from '../charts';
+import { UsageFilters } from '../filters';
 
 export interface UsageViewProps {
   filters: Filters;
