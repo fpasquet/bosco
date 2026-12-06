@@ -74,7 +74,7 @@ src/
 
 ## Frontières vérifiées par le lint
 
-`packages/configs/eslint/next.mjs`, en avertissement tant que la refonte n'est pas finie, puis en erreur :
+`packages/configs/eslint/next.mjs`, en erreur :
 
 - rien n'importe `src/app` ; une fonctionnalité n'importe pas une autre fonctionnalité ;
 - `shared` et `lib` n'importent pas les fonctionnalités ; `shared/ui` n'importe rien d'autre de l'application que
