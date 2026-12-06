@@ -62,6 +62,10 @@ make changelog        # régénère CHANGELOG.md
 make desktop-release  # .deb, AppImage et fichiers de mise à jour, à la version exacte du dépôt (copie propre)
 ```
 
+## Contribuer
+
+Les tickets sont les issues du dépôt, suivies dans le [projet Bosco](https://github.com/users/fpasquet/projects/15) : les créer, les prendre et les livrer, dans [`CONTRIBUTING.md`](CONTRIBUTING.md). Une faille se signale en privé ([`SECURITY.md`](SECURITY.md)). Les conventions du code et des specs, pour les personnes comme pour les agents : [`AGENTS.md`](AGENTS.md) et [`.claude/rules/`](.claude/rules/).
+
 ## Dépôt
 
 | Dossier            | Contenu                                                                                                                                                                                 |
