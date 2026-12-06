@@ -2,8 +2,12 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import type { QuotaDto, QuotaScopeDto, QuotaThresholdsDto, QuotaWindowDto } from '@bosco/domain';
+import type { QuotaDto, QuotaScopeDto, QuotaThresholdsDto } from '@bosco/domain';
 import { Button } from '@/shared/ui/button';
+import { QuotaGauge } from './quota-gauge';
+import { SCOPES } from './quota-scopes';
+import { QuotaThreshold } from './quota-threshold';
+import { ReadOnlyThresholds } from './read-only-thresholds';
 
 const percent = z.number({ error: 'Un pourcentage.' }).int('Un pourcentage entier.').min(1).max(100);
 const schema = z.object({
@@ -20,70 +24,6 @@ export interface QuotaPanelProps {
   quota: QuotaDto;
   /** Sur le téléphone, jauges, seuils et portée se lisent sans champ ni bouton : ils se modifient depuis le poste */
   readOnly?: boolean;
-}
-
-const SCOPES: { label: string; value: QuotaScopeDto }[] = [
-  { value: 'sandbox', label: 'Sessions en bac à sable' },
-  { value: 'all', label: 'Sessions en bac à sable et pilotées sur le poste' },
-];
-
-const CLOCK = new Intl.DateTimeFormat('fr', { hour: '2-digit', minute: '2-digit' });
-const DAY = new Intl.DateTimeFormat('fr', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
-
-function Gauge({ label, week, window }: { label: string; week: boolean; window: null | QuotaWindowDto }) {
-  const resets = window && (week ? DAY : CLOCK).format(new Date(window.resetsAt));
-  const value = window ? `${window.usage} %` : 'pas encore lu';
-  const reset = week ? `remise à zéro ${resets ?? ''}` : `remise à zéro à ${resets ?? ''}`;
-  return (
-    <div className="flex flex-col gap-1">
-      <div className="flex items-baseline justify-between text-sm">
-        <span>{label}</span>
-        <span className="font-mono text-xs tabular-nums">{window ? `${window.usage} %` : '—'}</span>
-      </div>
-      <progress
-        className="progress w-full progress-primary"
-        value={window?.usage ?? 0}
-        max={100}
-        aria-label={`${label} : ${value}`}
-      />
-      <span className="text-xs text-muted">{window ? reset : 'lu au premier tour d’une session'}</span>
-    </div>
-  );
-}
-
-function Threshold({ label, name, register }: { label: string; name: string; register: () => object }) {
-  return (
-    <label className="flex items-center gap-2 text-sm">
-      <span className="w-20 text-muted">{label}</span>
-      <input type="number" min={1} max={100} className="input w-20 input-sm" aria-label={name} {...register()} />
-      <span className="text-muted">%</span>
-    </label>
-  );
-}
-
-/** Seuils et portée tels qu'on les lit sur le téléphone. */
-function ReadOnlyThresholds({ quota }: { quota: QuotaDto }) {
-  const { fiveHour, sevenDay } = quota.thresholds;
-  return (
-    <dl className="flex flex-col gap-2 text-sm">
-      <div>
-        <dt className="font-medium">Ne plus lancer de tour au-delà de</dt>
-        <dd className="text-muted">
-          5 h : {fiveHour.wait} % · semaine : {sevenDay.wait} %
-        </dd>
-      </div>
-      <div>
-        <dt className="font-medium">Arrêter le tour au-delà de</dt>
-        <dd className="text-muted">
-          5 h : {fiveHour.stop} % · semaine : {sevenDay.stop} %
-        </dd>
-      </div>
-      <div>
-        <dt className="font-medium">Les seuils retiennent</dt>
-        <dd className="text-muted">{SCOPES.find(({ value }) => value === quota.scope)?.label}</dd>
-      </div>
-    </dl>
-  );
 }
 
 /**
@@ -106,8 +46,8 @@ export function QuotaPanel({ busy, error, onScope, onThresholds, quota, readOnly
         {quota.subscriptions.map((subscription) => (
           <div key={subscription.path} className="flex min-w-0 flex-col gap-3">
             <p className="font-medium">Abonnement {subscription.label}</p>
-            <Gauge label="Fenêtre de 5 h" week={false} window={subscription.fiveHour} />
-            <Gauge label="Semaine" week window={subscription.sevenDay} />
+            <QuotaGauge label="Fenêtre de 5 h" week={false} window={subscription.fiveHour} />
+            <QuotaGauge label="Semaine" week window={subscription.sevenDay} />
           </div>
         ))}
         {readOnly ? (
@@ -116,12 +56,12 @@ export function QuotaPanel({ busy, error, onScope, onThresholds, quota, readOnly
           <form noValidate className="flex flex-col gap-3" onSubmit={(event) => void handleSubmit(onThresholds)(event)}>
             <fieldset className="flex flex-col gap-2">
               <legend className="text-sm font-medium">Ne plus lancer de tour au-delà de</legend>
-              <Threshold
+              <QuotaThreshold
                 label="5 h"
                 name="Attente, fenêtre de 5 h"
                 register={() => register('fiveHour.wait', { valueAsNumber: true })}
               />
-              <Threshold
+              <QuotaThreshold
                 label="semaine"
                 name="Attente, semaine"
                 register={() => register('sevenDay.wait', { valueAsNumber: true })}
@@ -129,12 +69,12 @@ export function QuotaPanel({ busy, error, onScope, onThresholds, quota, readOnly
             </fieldset>
             <fieldset className="flex flex-col gap-2">
               <legend className="text-sm font-medium">Arrêter le tour au-delà de</legend>
-              <Threshold
+              <QuotaThreshold
                 label="5 h"
                 name="Arrêt, fenêtre de 5 h"
                 register={() => register('fiveHour.stop', { valueAsNumber: true })}
               />
-              <Threshold
+              <QuotaThreshold
                 label="semaine"
                 name="Arrêt, semaine"
                 register={() => register('sevenDay.stop', { valueAsNumber: true })}

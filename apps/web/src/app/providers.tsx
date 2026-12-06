@@ -5,8 +5,7 @@ import { UpdateBannerSlot } from '@/features/about/components/update-banner';
 import { NotificationBellSlot } from '@/features/notifications/components/bell';
 import { NotificationsLiveSlot } from '@/features/notifications/components/drawer';
 import { ProjectActionsProvider } from '@/features/projects/components/project-actions';
-import { ContainersDock } from '@/features/sandbox/components/containers-dock';
-import { ContainersSummary } from '@/features/sandbox/components/containers-summary';
+import { ContainersDockSlot, ContainersSummarySlot } from '@/features/sandbox/components/containers';
 import { SourcesStatus } from '@/features/sessions/components/sidebar-status';
 import { ShellSlotsProvider } from '@/shared/layouts/app-shell';
 import { AppSidebar } from './app-sidebar';
@@ -19,8 +18,8 @@ export function Providers({ children }: { children: ReactNode }) {
       <ShellSlotsProvider
         banner={<UpdateBannerSlot />}
         bell={<NotificationBellSlot />}
-        containers={<ContainersSummary />}
-        dock={<ContainersDock />}
+        containers={<ContainersSummarySlot />}
+        dock={<ContainersDockSlot />}
         sidebar={<AppSidebar />}
         status={<SourcesStatus />}
       >

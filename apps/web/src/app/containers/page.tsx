@@ -1,4 +1,4 @@
-import { ContainersScreen } from '@/features/sandbox/components/containers-screen';
+import { ContainersScreen } from '@/features/sandbox/components/containers';
 import { AppShell } from '@/shared/layouts/app-shell';
 
 const TITLE = 'Conteneurs en cours';
