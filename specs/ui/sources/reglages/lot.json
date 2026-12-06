@@ -15,7 +15,7 @@
     "e4a": "done",
     "e4g": {
       "status": "done",
-      "note": "Accès à l’abonnement (règle 7, pastille 7) développé dans fix/token-profiles : « Connexion Claude (/login) », ou jeton longue durée déclaré par son fichier (navigateur de fichiers, fichiers cachés montrés), « Retirer » ; profil sans accès grisé dans la nouvelle session avec le lien vers ses réglages. Choix : un jeton déclaré l’emporte sur la connexion du profil."
+      "note": "Accès à l’abonnement (règle 7, pastille 7) développé dans fix/token-profiles : « Connexion Claude (/login) », ou jeton longue durée déclaré par son fichier (navigateur de fichiers, fichiers cachés montrés), « Retirer » ; profil sans accès grisé dans la nouvelle session avec le lien vers ses réglages. Choix : un jeton déclaré l’emporte sur la connexion du profil. « Défaut : … » remplace « Celui du profil Claude Code · … », sans ligne d'origine sous les champs (fpasquet/bosco#74)."
     },
     "e4c": "done",
     "e4d": "done",

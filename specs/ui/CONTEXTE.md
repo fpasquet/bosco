@@ -67,6 +67,7 @@ Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/
 - 18/11/2026 · **Modes en tour piloté** (essai sur Claude Code 2.1.327, selon la recommandation) : mode, modèle et effort se passent à chaque tour, reprise comprise ; « Approuver pour moi » grisé pour Haiku 4.5 seulement ; sa suspension se repère à la raison « classifier » de la demande d'autorisation.
 - 18/11/2026 · **AI SDK et ai-sdk-harness** (DT-46, selon la recommandation) : le moteur reste `claude -p` sur l'abonnement ; Bosco adopte `ai-sdk-harness-network` et `ai-sdk-harness-approval`, et ses manques deviennent des PR brouillon d'ai-sdk-harness (domaines par couche, quota, autorisations distantes, sandbox Docker Engine, dépôts montés au chemin du poste).
 - 18/11/2026 · **Retirer une source, historique importé, réinitialisation** (demande de l'utilisateur, selon la recommandation ; RF-REGL-04 à 06, lot 13) : « Retirer la source » (menu ⋯ d'E4a, E4h) fait oublier le profil et ses sessions, désinstalle ce que Bosco y avait mis, rien n'est touché dans Claude Code ; période importée « 30 derniers jours » ou « Tout l'historique » (E1a, onglet Données E4i) ; « Réinitialiser Bosco » (E4j, mot « RÉINITIALISER ») efface toute la base et revient à E1a. Fil rouge : perso 45 sessions ; 214 importées, la plus ancienne du 8 oct. 2026, 312 plus anciennes ; base 48,2 Mo.
+- 19/11/2026 · **« Défaut : … » dans les menus des autorisations, du modèle et de l'effort** (demande de l'utilisateur, fpasquet/bosco#74) : sans choix, la puce affiche « Défaut : Sonnet 5.5 » et le menu coche cette option, l'origine réglée dans Bosco passant dessous (« défaut du groupe », « défaut en bac à sable ») ; plus rien d'écrit à côté des puces, ni « choisi pour cette session » ni « celui du profil Claude Code ». La page d'un profil (E4g) dit « Défaut : … ».
 ## Hypothèses en cours
 
 
@@ -132,9 +133,9 @@ Site construit dans `site/`, publié comme un seul artifact : https://claude.ai/
 
 ## Faits du fil rouge · valeurs par défaut (DT-44)
 
-- Profil pro (`~/.claude`, camille@exemple.dev, profil par défaut de Bosco) : Demander · modèle « celui du profil Claude Code (Sonnet 5.5) » · effort « celui du profil Claude Code (moyen) ». Profil perso : Accepter les modifications · Opus 5.5 · élevé.
+- Profil pro (`~/.claude`, camille@exemple.dev, profil par défaut de Bosco) : Demander · modèle « Défaut : Sonnet 5.5 » · effort « Défaut : moyen » (valeurs du profil Claude Code). Profil perso : Accepter les modifications · Opus 5.5 · élevé.
 - Groupe Club des Trois Lacs : profil pro · Approuver pour moi · modèle et effort hérités. Projet api-tarifs : profil, autorisations hérités · Sonnet 5.5 · effort élevé.
-- E16c (session avec le groupe) : pro « défaut du groupe » · Approuver pour moi « défaut du groupe » · Sonnet 5.5 « défaut du projet api-tarifs » · élevé « défaut du projet api-tarifs ».
+- E16c (session avec le groupe) : pro « défaut du groupe » · Approuver pour moi « défaut du groupe » · « Défaut : Sonnet 5.5 » · « Défaut : effort élevé », « défaut du projet api-tarifs » sous l'option cochée de leur menu.
 
 ## Faits du fil rouge · usage (E23, 30 derniers jours au 17/11)
 

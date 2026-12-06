@@ -175,6 +175,16 @@ L'ordre suit la dépendance réelle : observer avant d'agir. Le lot 0 pose le d�
 - **Critères de fin** : critères du périmètre ; la branche active reste le défaut, et le dossier du projet garde sa branche quel que soit le choix.
 - **Estimation** : 0,5 à 1 j.
 
+#### Lot 17 · Valeur par défaut dans les menus des autorisations, du modèle et de l'effort
+
+- **Statut** : proposé le 19/11/2026 (demande de l'utilisateur), développé dans fpasquet/bosco#74.
+- **Objectif** : montrer la valeur par défaut des autorisations, du modèle et de l'effort là où on la choisit, « Défaut : Sonnet 5.5 », plutôt qu'une phrase sur son origine à côté de la puce.
+- **Périmètre** : évolutions d'[E16a](#e16a) à [E16e](#e16e) et d'[E4g](#e4g). Règles RF-SESS-16 et RF-REGL-03 reformulées ; nouveau critère CA-SESS-198, et CA-SESS-157, CA-SESS-161, CA-SESS-164, CA-SESS-165, CA-REGL-19 et CA-REGL-20 reformulés.
+- **Dépendances** : lot 11 (valeurs par défaut des sessions).
+- **Livrables** : option « Défaut : … » cochée sans choix, avec l'origine dessous quand Bosco la règle ; plus de « choisi pour cette session » ni de « celui du profil Claude Code » à côté des puces ; page d'un profil sans « Celui du profil Claude Code ».
+- **Critères de fin** : critères du périmètre ; revenir à « Défaut » rend la valeur par défaut.
+- **Estimation** : 0,25 à 0,5 j.
+
 ### 9.3 Synthèse des charges
 
 Charge en journées de relecture et de validation humaines, Claude Code écrivant le code.
